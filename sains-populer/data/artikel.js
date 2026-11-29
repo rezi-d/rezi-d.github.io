@@ -6,6 +6,95 @@
 
 const DAFTAR_ARTIKEL_SAINS = [
     {
+        "id": "art-2026-mat-001",
+        "slug": "matriks-transformasi-3d-grafis-game-modern",
+        "title": "Matriks Transformasi 3D: Matematika di Balik Grafik Realistis Game Modern",
+        "subtitle": "Bagaimana aljabar linier memutar, menggeser, dan merender dunia virtual dalam sepersekian detik.",
+        "category": "Matematika & Data",
+        "categoryColor": "rose",
+        "icon": "🎮",
+        "publishDate": "29 November 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-rose-600 via-pink-600 to-purple-700",
+            "badge": "Matematika & Game Dev",
+            "icon": "🎮"
+        },
+        "summary": "Ketika kamu menggerakkan kamera dalam game 3D modern, jutaan persamaan matematika diproses dalam sepersekian detik. Di balik visual yang memukau, matriks transformasi geometri bertugas memanipulasi koordinat objek dalam ruang tiga dimensi secara akurat.",
+        "tahukahKamu": "GPU (Graphics Processing Unit) pada konsol game modern dan kartu grafis komputer dirancang khusus untuk melakukan triliunan operasi perkalian matriks per detik secara paralel demi menghasilkan render 60 FPS atau lebih!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas XI",
+                "mapel": "[Matematika SMA]",
+                "bab": "Transformasi Geometri: Rotasi",
+                "url": "/matematika/kelas-11/transformasi-geometri/rotasi-perputaran-geometri.html",
+                "desc": "Konsep matriks rotasi digunakan oleh game engine untuk memutar karakter dan sudut pandang kamera terhadap sumbu koordinat dalam ruang 3D."
+            },
+            {
+                "kelas": "Kelas XI",
+                "mapel": "[Matematika SMA]",
+                "bab": "Matriks Transformasi & Komposisi",
+                "url": "/matematika/kelas-11/transformasi-geometri/matriks-transformasi-dan-komposisi-transformasi.html",
+                "desc": "Komposisi perkalian matriks menggabungkan transformasi translasi, rotasi, dan skala menjadi satu matriks transformasi tunggal yang efisien dihitung GPU."
+            }
+        ],
+        "contentHtml": "<p>Pernahkah kamu membayangkan bagaimana karakter game favoritmu bisa berputar, melompat, dan bergerak secara mulus di dalam layar datar komputermu? Semua aksi visual yang dramatis tersebut pada dasarnya adalah aplikasi murni dari aljabar linier dan <strong>matriks transformasi geometri</strong>.</p><h3>Dari Koordinat 3D ke Layar 2D</h3><p>Dalam dunia komputasi grafis, setiap karakter, kendaraan, hingga helai daun dibangun dari ribuan titik koordinat yang disebut <em>vertices</em>. Untuk memindahkan atau memutar karakter tersebut, komputasi tidak dilakukan dengan menggeser gambar pixel per pixel, melainkan dengan mengalikan vektor koordinat $(x, y, z)$ dengan matriks transformasi $4 \\times 4$.</p><h3>Rotasi dan Komposisi Matriks</h3><p>Ketika objek berputar terhadap sumbu tertentu, matriks rotasi berbasis fungsi trigonometri (sinus dan kosinus) diterapkan pada koordinat objek. Agar proses pergerakan cepat, beberapa operasi seperti rotasi, skalasi (pembesaran/pengecilan), dan translasi (pergeseran) digabungkan melalui <strong>komposisi matriks</strong>.</p><p>Dengan mengalikan matriks-matriks tersebut terlebih dahulu, sistem hanya perlu melakukan satu kali perkalian matriks untuk setiap titik objek, yang secara dramatis menghemat daya komputasi processor.</p><h3>Mengapa Ini Penting bagi Pelajar?</h3><p>Memahami aljabar matriks bukan sekadar menghafal rumus di kelas, melainkan menguasai fondasi utama industri teknologi modern—mulai dari pengembangan game AAA, simulasi medis VR/AR, hingga kecerdasan buatan (AI) visual.</p>",
+        "diskusi": {
+            "prompt": "Pertanyaan Diskusi di Kelas:",
+            "pertanyaan": [
+                "Mengapa urutan perkalian matriks transformasi (misalnya rotasi dulu baru translasi) menghasilkan posisi akhir objek yang berbedadibandingkan translasi dulu baru rotasi?",
+                "Bagaimana pemahaman konsep trigonometri membantu pemrogram game saat menentukan matriks rotasi sudut tertentu?"
+            ]
+        }
+    },
+
+    {
+        "id": "art-2026-kim-001",
+        "slug": "polimer-swapulih-material-masa-depan",
+        "title": "Polimer Swapulih: Material Canggih yang Bisa 'Menyembuhkan' Diri Sendiri",
+        "subtitle": "Inovasi kimia makromolekul berbasis ikatan kovalen dinamis yang siap merevolusi daya tahan material teknologi.",
+        "category": "Kimia & Material Maju",
+        "categoryColor": "teal",
+        "icon": "🧪",
+        "publishDate": "29 November 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-teal-600 via-emerald-600 to-cyan-700",
+            "badge": "Material Masa Depan",
+            "icon": "🧪"
+        },
+        "summary": "Bayangkan layar ponsel yang tergores atau retak dapat kembali mulus secara otomatis hanya dengan diberi sedikit panas. Teknologi ini bukan fiksi ilmiah, melainkan inovasi polimer swapulih (self-healing polymers) berbasis rekayasa ikatan kimia.",
+        "tahukahKamu": "Beberapa jenis polimer swapulih menggunakan prinsip ikatan kovalen dinamis melalui reaksi Diels-Alder, di mana ikatan kimia terputus saat mengalami benturan lalu membentuk ikatan baru yang utuh saat dipanaskan!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas XI",
+                "mapel": "[Kimia SMA]",
+                "bab": "Ikatan Kovalen & Geometri Molekul",
+                "url": "/kelas-11/ikatan-kimia/ikatan-kovalen.html",
+                "desc": "Pembentukan ikatan kovalen reversibel (dinamis) menjadi kunci utama bagaimana rantai molekul polimer dapat terhubung kembali setelah mengalami kerusakan fisik."
+            },
+            {
+                "kelas": "Kelas XII",
+                "mapel": "[Kimia SMA]",
+                "bab": "Polimer Sintetis & Daur Ulang Plastik",
+                "url": "/kelas-12/makromolekul/polimer-sintetis-dan-reaksi-polimerisasi.html",
+                "desc": "Pemahaman struktur makromolekul polimer sintetis memungkinkan ilmuwan merancang jaringan silang (cross-linking) yang fleksibel dan elastis."
+            }
+        ],
+        "contentHtml": "<p>Kerusakan fisik seperti goresan dan retakan kecil pada peralatan elektronik atau bodi kendaraan sering kali memperpendek usia pakai barang. Namun, para ahli ilmu material kimia kini telah berhasil merancang <strong>polimer swapulih (self-healing polymers)</strong> yang meniru kemampuan jaringan biologis dalam menyembuhkan luka.</p><h3>Rahasia Kimia di Balik Proses 'Penyembuhan'</h3><p>Plastik konvensional memiliki jaringan rantai polimer dengan ikatan kovalen permanen. Jika terputus akibat tekanan atau goresan, rantai tersebut tidak dapat menyatu kembali secara alami. Sebaliknya, polimer swapulih dirancang menggunakan <em>ikatan kovalen dinamis</em> atau interaksi non-kovalen supramolekul (seperti ikatan hidrogen kuat).</p><p>Ketika permukaan polimer tergores, ikatan dinamis ini terputus sementara. Namun, begitu molekul-molekul pada area goresan saling bersentuhan kembali (sering kali dipicu oleh panas ringan atau sinar UV), reaksi pembentukan ikatan kovalen berulang kembali dan menutup celah goresan secara sempurna.</p><h3>Aplikasi dan Masa Depan Industri</h3><p>Teknologi material maju ini tidak hanya dimanfaatkan untuk anti-gores smartphone, melainkan juga untuk pelapis anti-korosi pada kapal laut, cat mobil elastis, hingga komponen implan medis yang lebih tahan lama. Penggunaan material ini juga berdampak besar pada kelestarian lingkungan karena mengurangi limbah sampah plastik yang rusak.</p>",
+        "diskusi": {
+            "prompt": "Pertanyaan Diskusi di Kelas:",
+            "pertanyaan": [
+                "Apa perbedaan mendasar antara reaksi polimerisasi konvensional dan mekanisme ikatan kovalen reversibel pada polimer swapulih?",
+                "Bagaimana pemanfaatan polimer swapulih dapat mendukung prinsip kimia hijau (green chemistry) dan pengurangan limbah plastik?"
+            ]
+        }
+    },
+    {
         "id": "efek-piezoelektrik-panen-energi-trotoar-pintar",
         "slug": "efek-piezoelektrik-panen-energi-trotoar-pintar",
         "title": "Trotoar Pintar dan Keajaiban Efek Piezoelektrik: Mengubah Langkah Kaki Menjadi Listrik Kota",
