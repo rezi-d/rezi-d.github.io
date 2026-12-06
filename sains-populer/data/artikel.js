@@ -6,6 +6,86 @@
 
 const DAFTAR_ARTIKEL_SAINS = [
     {
+        "id": "art-2026-kim-002",
+        "slug": "katalis-atom-tunggal-konversi-karbon",
+        "title": "Single-Atom Catalysts: Merakit Pabrik Kimia Miniatur Tingkat Atomik Pengubah Emisi Karbon",
+        "subtitle": "Terobosan sains material mutakhir memaksimalkan utilisasi atom hingga 100% guna merekayasa ulang gas rumah kaca CO2 menjadi bahan bakar cair bernilai tinggi.",
+        "category": "Kimia & Material Maju",
+        "categoryColor": "teal",
+        "icon": "⚗️",
+        "publishDate": "6 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-teal-600 via-emerald-700 to-cyan-900",
+            "badge": "Nanoteknologi Hijau",
+            "icon": "⚗️"
+        },
+        "summary": "Teknologi Single-Atom Catalysts (SACs) mendispersikan atom logam mulia secara terisolasi pada substrat berpori untuk merekayasa jalur kinetika reaksi elektrokimia. Pendekatan ini memungkinkan reduksi gas CO2 menjadi metanol dan etanol dengan selektivitas tak tertandingi.",
+        "tahukahKamu": "Pada katalis nanopartikel konvensional, hanya sekitar 10-20% atom logam di permukaan luar yang aktif bekerja, sedangkan 80% atom lainnya terkubur di dalam tanpa ikut bereaksi. SACs menghapus pemborosan ini secara mutlak dengan efisiensi atom 100%!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas XI",
+                "mapel": "Kimia",
+                "bab": "Laju Reaksi & Katalis",
+                "desc": "Menganalisis prinsip kerja katalis dalam menurunkan energi aktivasi reaksi melalui penyediaan mekanisme koordinasi baru tanpa ikut terkonsumsi.",
+                "url": "/kelas-11/laju-reaksi/teori-tumbukan-faktor.html"
+            },
+            {
+                "kelas": "Kelas XII",
+                "mapel": "Kimia",
+                "bab": "Kimia Unsur Logam Transisi & Kompleks",
+                "desc": "Mengeksplorasi peranan orbital d tak berpasangan pada atom logam transisi terisolasi dalam mengikat reaktan gas melalui ikatan koordinasi.",
+                "url": "/kelas-12/kimia-unsur/logam-transisi-periode-keempat-dan-senyawa-kompleks.html"
+            }
+        ],
+        "contentHtml": "<p>Menangkap emisi karbon dioksida ($CO_2$) langsung dari cerobong industri atau atmosfer sering kali terkendala oleh stabilitas termodinamika molekul tersebut yang teramat kokoh. Ikatan kovalen ganda $C=O$ memiliki energi disosiasi ikatan sebesar $805\\text{ kJ/mol}$, menjadikannya salah satu molekul paling lembam di alam semesta. Diperlukan energi aktivasi yang sangat masif untuk memecahnya kembali menjadi senyawa hidrokarbon bernilai guna.</p><h2>Lompatan Paradigma: Dari Nanopartikel ke Atom Tunggal</h2><p>Selama berpuluh-puluh tahun, industri kimia mengandalkan nanopartikel logam mulia seperti platina ($Pt$), rutenium ($Ru$), atau tembaga ($Cu$). Namun, nanopartikel ini memiliki kelemahan mendasar: sebagian besar atom logam terperangkap di bagian inti gumpalan kristal dan tidak pernah menyentuh reaktan. Selain itu, permukaan nanopartikel memiliki berbagai sudut faset kristal yang tidak seragam, memicu banyak reaksi sampingan yang tidak diinginkan.</p><p>Kini, kimiawan material memperkenalkan <strong>Single-Atom Catalysts (SACs)</strong>. Alih-alih membentuk aglomerasi logam, atom-atom tunggal didistribusikan secara terpisah di atas matriks penyangga karbon terfasilitasi nitrogen ($M-N-C$). Setiap atom logam terisolasi diikat oleh atom donor seperti nitrogen atau oksigen, membentuk situs aktif koordinasi homogen yang memiliki sifat seragam layaknya enzim biologis.</p><h2>Kinetika dan Geometri Koordinasi Reduksi $CO_2$</h2><p>Dalam reaktor elektrokimia, atom tembaga atau kobalt tunggal ($Cu_1$ atau $Co_1$) bertindak sebagai pusat transfer muatan elektrofilik. Berkat orbital $d$ logam transisi yang belum terisi penuh, elektron dapat dipindahkan bolak-balik dengan mudah ke orbital anti-ikatan $\\pi^*$ dari molekul $CO_2$. Peristiwa ini meregangkan ikatan $C=O$ dan menurunkan energi aktivasi pembentukan zat antara $*COOH$ secara dramatis.</p><p>Hasilnya, selektivitas produk melonjak tajam. Bila katalis konvensional menghasilkan campuran gas beracun $CO$, hidrogen bebas, dan sedikit metana, SACs yang dirancang presisi mampu mengarahkan elektron secara selektif untuk menghasilkan bahan bakar cair murni seperti etanol ($C_2H_5OH$) dan metanol ($CH_3OH$) pada beda potensial yang sangat rendah.</p><h2>Tantangan Termodinamika: Mencegah Agregasi</h2><p>Hukum kedua termodinamika menyatakan bahwa atom-atom logam yang terisolasi memiliki energi permukaan bebas yang teramat tinggi, sehingga cenderung bergerak bebas dan menggumpal kembali menjadi partikel besar (fenomena <em>ripening</em>). Untuk mengatasi hal ini, para ilmuwan memanfaatkan rekayasa cacat kisi (<em>defect engineering</em>) pada lembaran grafena berpori, menciptakan 'jebakan' koordinasi kuat yang mengunci posisi atom tunggal bahkan pada temperatur operasi melebihi $400^\\circ\\text{C}$.</p>",
+        "diskusi": "Jika seluruh pabrik semen dan pembangkit listrik batubara diwajibkan memasang reaktor SACs pengubah CO2, tantangan teknis apa yang harus diselesaikan terkait pasokan energi listrik dan stabilitas matriks katalis dalam jangka panjang?"
+    },
+
+    {
+        "id": "art-2026-fis-001",
+        "slug": "jam-atom-optik-presisi-pengukuran-waktu",
+        "title": "Jam Atom Kisi Optik: Menembus Batas Ketidakpastian Pengukuran Waktu Terkecil di Alam Semesta",
+        "subtitle": "Eksplorasi metrologi kuantum tercanggih memanfaatkan ribuan atom stronsium yang diperangkap laser untuk mengukur dilatasi waktu gravitasi pada skala milimeter.",
+        "category": "Fisika & Kuantum",
+        "categoryColor": "indigo",
+        "icon": "⏱️",
+        "publishDate": "6 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-indigo-600 via-blue-800 to-slate-950",
+            "badge": "Metrologi Kuantum",
+            "icon": "⏱️"
+        },
+        "summary": "Jam atom kisi optik (optical lattice clock) mencapai ketelitian fraksional orde 10 pangkat minus 19. Akurasi tak terbayangkan ini tidak hanya mengubah standar definisi detik internasional, namun juga mengonfirmasi teori relativitas umum Einstein dalam selisih elevasi setinggi milimeter.",
+        "tahukahKamu": "Jam atom kisi optik generasi terbaru memiliki tingkat ketidakpastian sangat rendah, sehingga hanya akan meleset satu detik setelah berdetak selama lebih dari 30 miliar tahun—dua kali lipat umur alam semesta kita saat ini!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas X",
+                "mapel": "Fisika",
+                "bab": "Penggunaan Alat Ukur Presisi",
+                "desc": "Menelusuri prinsip dasar metrologi, resolusi skala terkecil, dan kalibrasi alat ukur waktu dari pendulum mekanik hingga osilator frekuensi optik kuantum.",
+                "url": "/fisika/kelas-10/pengukuran-dalam-kerja-ilmiah/penggunaan-alat-ukur-presisi.html"
+            },
+            {
+                "kelas": "Kelas X",
+                "mapel": "Fisika",
+                "bab": "Ketidakpastian & Ralat Eksperimen",
+                "desc": "Mempelajari eliminasi ralat sistematik, pergeseran Doppler termal, dan ketidakpastian acak melalui teknik pendinginan laser mendekati nol mutlak.",
+                "url": "/fisika/kelas-10/pengukuran-dalam-kerja-ilmiah/ketidakpastian-pengukuran-dan-ralat.html"
+            }
+        ],
+        "contentHtml": "<p>Dalam sains dan rekayasa, pengukuran adalah fondasi kebenaran ilmiah. Tanpa alat ukur yang presisi, perumusan teori alam hanyalah spekulasi filosofis. Selama lebih dari setengah abad, definisi internasional satu detik bersandar pada resonansi gelombang mikro atom Cesium-133, dengan ketidakpastian sekitar satu detik per puluhan juta tahun. Namun di era komputasi kuantum dan navigasi antariksa dalam, standar tersebut tidak lagi memadai.</p><h2>Revolusi Detak Frekuensi Optik</h2><p>Mengapa jam optik jauh lebih unggul daripada jam gelombang mikro? Jawabannya terletak pada frekuensi osilasi. Detak jam mekanik bergantung pada ayunan pendulum (sekitar const DAFTAR_ARTIKEL_SAINS = [
+\\text{ Hz}$), jam kuarsa berbasis kristal piezoelektrik ($32.768\\text{ Hz}$), dan jam cesium tradisional beroperasi pada frekuensi gelombang mikro sekitar $9{,}19\\times 10^9\\text{ Hz}$.</p><p>Sebaliknya, <strong>Optical Lattice Clock</strong> menggunakan laser frekuensi optik yang berosilasi pada kisaran $4{,}29\\times 10^{14}\\text{ Hz}$—hampir const DAFTAR_ARTIKEL_SAINS = [
+00.000$ kali lebih cepat dari cesium! Bayangkan Anda mengukur penggaris: semakin rapat garis-garis pembagi milimeternya, semakin kecil ketidakpastian yang timbul dari pembacaan data Anda.</p><h2>Memerangkap Atom dalam Kisi Cahaya Tanpa Gangguan</h2><p>Tantangan terbesar dalam fisika pengukuran adalah ralat acak akibat efek Doppler termal. Atom yang bergerak acak pada suhu kamar akan menyerap dan memancarkan cahaya pada frekuensi yang terdistorsi. Fisikawan mengatasi masalah ini dengan dua instrumen presisi:</p><ul><li><strong>Laser Cooling:</strong> Foton laser ditembakkan berlawanan arah dengan gerak atom stronsium ($^{87}Sr$) untuk mengerem momentum kinetiknya hingga suhunya mendekati beberapa mikrokelvin di atas nol mutlak ($-273{,}15^\\circ\\text{C}$).</li><li><strong>Magic Wavelength Optical Lattice:</strong> Gelombang laser yang saling berinterferensi membentuk perangkap potensial standing wave (kisi optik telur 1D atau 3D). Pada panjang gelombang khusus (disebut <em>panjang gelombang ajaib</em>), medan listrik kisi menahan atom tanpa menggeser tingkat energi dasar maupun tereksitasi yang digunakan sebagai transisi penunjuk waktu.</li></ul><h2>Detektor Gravitasi di Ujung Meja Laboratorium</h2><p>Dengan ketidakpastian fraksional mencapai $8\\times 10^{-19}$, jam atom kisi optik kini beralih fungsi menjadi sensor gravitasi relativistik lokal. Berdasarkan Teori Relativitas Umum Einstein, waktu berjalan lebih lambat di dekat medan gravitasi yang lebih kuat.</p><p>Eksperimen mutakhir membuktikan bahwa ketika satu sisi jam atom optik dinaikkan hanya setinggi const DAFTAR_ARTIKEL_SAINS = [
+\\text{ milimeter}$ terhadap sisi lainnya di laboratorium, instrumen ini mampu mendeteksi pergeseran merah gravitasi (<em>gravitational redshift</em>) secara gamblang. Presisi luar biasa ini membuka era <em>geodesi kuantum kronometrik</em>: mengukur perubahan elevasi kerak bumi, pergerakan magma gunung berapi bawah tanah, dan dinamika lempeng tektonik secara langsung melalui selisih detak waktu!</p>",
+        "diskusi": "Jika jam atom optik dapat mendeteksi perubahan medan gravitasi pada beda elevasi milimeter, bagaimana teknologi ini dapat merevolusi sistem deteksi dini gempa bumi dan pemetaan kantong magma gunung api sebelum letusan terjadi?"
+    },
+    {
         "id": "art-2026-mat-001",
         "slug": "matriks-transformasi-3d-grafis-game-modern",
         "title": "Matriks Transformasi 3D: Matematika di Balik Grafik Realistis Game Modern",
