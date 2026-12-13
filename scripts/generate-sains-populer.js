@@ -851,14 +851,14 @@ ${daftarMateri}`;
 
     const insertPattern = /(const\s+DAFTAR_ARTIKEL_SAINS\s*=\s*\[\r?\n)/;
 
-if (!insertPattern.test(contentOld)) {
-    throw new Error('Tidak menemukan awal DAFTAR_ARTIKEL_SAINS di artikel.js');
-}
+    if (!insertPattern.test(contentOld)) {
+        throw new Error('Tidak menemukan awal DAFTAR_ARTIKEL_SAINS di artikel.js');
+    }
 
-const updatedContent = contentOld.replace(
-    insertPattern,
-    match => `${match}${jsonStringList}\n`
-);
+    const updatedContent = contentOld.replace(
+        insertPattern,
+        match => `${match}${jsonStringList}\n`
+    );
 
     fs.writeFileSync(ARTIKEL_FILE_PATH, updatedContent, 'utf8');
     console.log('🎉 SUKSES! sains-populer/data/artikel.js berhasil diperbarui dengan artikel sains terkini.');
@@ -866,5 +866,5 @@ const updatedContent = contentOld.replace(
 
 main().catch(err => {
     console.error('❌ Terjadi kesalahan:', err);
-    process.exit(0); // Exit 0 agar workflow GitHub Actions tidak gagal fatal
+    process.exitCode = 1;
 });
