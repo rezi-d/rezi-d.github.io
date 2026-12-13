@@ -6,6 +6,83 @@
 
 const DAFTAR_ARTIKEL_SAINS = [
     {
+        "id": "art-2026-fis-002",
+        "slug": "kereta-maglev-vektor-levitasi-kinematika",
+        "title": "Kereta Maglev Berkecepatan Hyper: Harmoni Vektor Levitasi dan Kinematika Supercepat",
+        "subtitle": "Bagaimana interaksi medan elektromagnetik, penguraian vektor gaya, dan akselerasi teratur meluncurkan kereta hingga 600 km/jam tanpa roda menyentuh rel.",
+        "category": "Fisika & Kuantum",
+        "categoryColor": "indigo",
+        "icon": "🚄",
+        "publishDate": "13 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-blue-900 via-indigo-900 to-slate-900",
+            "badge": "Transportasi Masa Depan & Dinamika",
+            "icon": "🚄"
+        },
+        "summary": "Menghilangkan gesekan mekanis antara rel dan roda memungkinkan kereta Maglev melaju menembus batas 600 km/jam. Di balik keajaiban ini, tersimpan penguraian vektor gaya elektromagnetik dan perhitungan kinematika GLBB yang luar biasa presisi.",
+        "tahukahKamu": "Kereta Maglev seri L0 di Jepang memegang rekor dunia kecepatan kereta berawak pada 603 km/jam (167,5 m/s). Pada laju tersebut, kereta mampu melintasi bentang satu lapangan sepak bola penuh hanya dalam waktu kurang dari 0,7 detik!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas X",
+                "mapel": "Fisika SMA",
+                "bab": "Penguraian Vektor pada Sumbu Kartesius",
+                "desc": "Analisis komponen vektor gaya angkat vertikal (levitasi) dan gaya dorong horizontal (propulsi) yang mengontrol pergerakan kereta.",
+                "url": "/fisika/kelas-10/vektor-dan-dasar-kinematika/penguraian-vektor-dan-komponen-kartesius.html"
+            },
+            {
+                "kelas": "Kelas X",
+                "mapel": "Fisika SMA",
+                "bab": "Kinematika 1D (GLB & GLBB)",
+                "desc": "Perhitungan jarak tempuh, waktu akselerasi dengan percepatan konstan, serta pengereman darurat pada lintasan lurus.",
+                "url": "/fisika/kelas-10/vektor-dan-dasar-kinematika/kinematika-1d-glb-dan-glbb.html"
+            }
+        ],
+        "contentHtml": "<p class=\"lead text-lg text-slate-700 dark:text-slate-300 mb-6\">Ketika kita memikirkan perjalanan darat jarak jauh, roda baja yang menggelinding di atas rel logam selalu menjadi gambaran utama selama dua abad terakhir. Namun, batas kecepatan kereta konvensional terhambat oleh musuh klasik fisika: gesekan mekanis dan degradasi dinamis roda. Kereta <strong>Maglev (Magnetic Levitation)</strong> membalikkan paradigma tersebut dengan memanfaatkan fenomena tolak-menolak dan tarik-menarik kutub magnet untuk membuat armada seberat puluhan ton melayang di udara.</p><h3 class=\"text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4\">Dua Komponen Vektor: Menahan Gravitasi dan Melesat Maju</h3><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Kunci kestabilan Maglev terletak pada pemisahan dan integrasi gaya melalui <strong>penguraian vektor</strong>. Pada setiap detik perjalanan, sistem magnet superkonduktor di bawah gerbong menghasilkan resultan gaya total yang dipecah menjadi dua sumbu ortogonal:</p><ul class=\"list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300 mb-6\"><li><strong>Komponen Vertikal ($F_y$ - Gaya Levitasi):</strong> Bekerja tegak lurus ke atas menentang gaya gravitasi ($W = m \\cdot g$). Jika $F_y = W$, kereta berada dalam kesetimbangan vertikal dinamis dan melayang pada ketinggian stabil sekitar 10 hingga 15 milimeter di atas jalur pandu (guideway).</li><li><strong>Komponen Horizontal ($F_x$ - Gaya Propulsi):</strong> Dihasilkan oleh medan magnet berjalan yang diatur secara berfase pada dinding rel. Gaya dorong ini mendorong kereta maju dan mengendalikan akselerasi maupun pengereman regeneratif.</li></ul><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Dengan meniadakan kontak mekanis langsung, koefisien gesek rel-roda menjadi nol. Hambatan yang tersisa murni berupa hambatan aerodinamika fluida udara ($F_d = \\frac{1}{2} C_d \\rho A v^2$), yang diminimalkan melalui desain hidung kereta berbentuk jarum aerodinamis.</p><h3 class=\"text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4\">Kinematika 1D: Manajemen Akselerasi yang Aman dan Terukur</h3><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Meski Maglev mampu melesat hingga ratusan kilometer per jam, tubuh manusia memiliki batas toleransi terhadap percepatan (akselerasi). Di sinilah prinsip <strong>Gerak Lurus Berubah Beraturan (GLBB)</strong> memainkan peran keselamatan vital. Komputer pemandu Maglev mengatur laju perubahan percepatan secara bertahap agar tidak menimbulkan hentakan ekstrem (*jerk*).</p><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Sebagai ilustrasi, untuk mempercepat kereta dari kondisi diam ($v_0 = 0$) hingga mencapai kecepatan jelajah $600\\text{ km/jam}$ ($v_t \\approx 166,7\\text{ m/s}$) dengan percepatan nyaman $a = 0,8\\text{ m/s}^2$, kita dapat menggunakan rumus dasar kinematika:</p><div class=\"bg-slate-100 dark:bg-slate-800 p-4 rounded-xl font-mono text-sm my-4 border-l-4 border-indigo-500 text-slate-800 dark:text-slate-200\">v_t = v_0 + a \\cdot t<br>166,7 = 0 + 0,8 \\cdot t<br>t \\approx 208,4\\text{ detik (sekitar 3,5 menit)}<br><br>s = v_0 \\cdot t + \\frac{1}{2} a \\cdot t^2<br>s = 0 + 0,5 \\cdot 0,8 \\cdot (208,4)^2 \\approx 17.372\\text{ meter (sekitar 17,4 km)}</div><p class=\"text-slate-700 dark:text-slate-300 mb-6\">Perhitungan ini membuktikan bahwa kereta membutuhkan koridor lintasan lurus sepanjang minimal 17,4 km sebelum dapat menikmati kecepatan jelajah puncaknya secara aman bagi para penumpang.</p><h3 class=\"text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4\">Menatap Masa Depan: Vactrain dan Hyperloop</h3><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Lompatan teknologi selanjutnya adalah mengawinkan teknologi levitasi magnetik dengan tabung hampa udara bertekanan rendah (*low-pressure tube*). Dalam ruang hampa, hambatan udara berkurang drastis sehingga kecepatan kereta diprediksi mampu menembus angka Mach 1 (kecepatan suara, &gt;1.200 km/jam). Pemahaman mendalam tentang vektor gaya dan persamaan gerak kinematika tetap menjadi fondasi utama para insinyur dalam mewujudkan era baru mobilitas darat global.</p>",
+        "diskusi": "Jika hambatan mekanis rel telah dihilangkan sepenuhnya pada Maglev, mengapa kereta ini masih membutuhkan suplai energi listrik yang besar saat mempertahankan kecepatan jelajah konstan di udara terbuka? Diskusikan bagaimana hubungan antara kecepatan dengan hambatan aerodinamis!"
+    },
+
+    {
+        "id": "art-2026-mat-002",
+        "slug": "orbit-transfer-hohmann-elips-dan-optimasi",
+        "title": "Manuver Orbit Transfer Hohmann: Eksentrisitas Elips dan Kalkulus Optimasi Misi Antariksa",
+        "subtitle": "Merancang lintasan wahana antariksa menuju Mars dan Bulan dengan efisiensi bahan bakar maksimal melalui geometri elips dan turunan fungsi.",
+        "category": "Matematika & Data",
+        "categoryColor": "rose",
+        "icon": "🪐",
+        "publishDate": "13 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-rose-950 via-purple-950 to-slate-900",
+            "badge": "Astrodinamika & Pemodelan Matematika",
+            "icon": "🛰️"
+        },
+        "summary": "Menjelajahi antariksa bukan tentang terbang dalam garis lurus, melainkan meluncur pada setengah lintasan elips yang presisi. Manuver Hohmann membuktikan bagaimana karakteristik irisan kerucut elips dan optimasi kalkulus memangkas kebutuhan propelan roket hingga batas terendah.",
+        "tahukahKamu": "Insinyur asal Jerman, Walter Hohmann, mempublikasikan konsep manuver transfer orbit hemat energi ini pada tahun 1925 dalam bukunya 'Die Erreichbarkeit der Himmelskörper'—32 tahun sebelum satelit buatan manusia pertama (Sputnik 1) berhasil diluncurkan ke luar angkasa!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas XII",
+                "mapel": "Matematika SMA",
+                "bab": "Irisan Kerucut: Elips",
+                "desc": "Pemanfaatan sumbu semi-mayor, eksentrisitas, serta titik fokus elips untuk merumuskan geometri lintasan transfer wahana antariksa.",
+                "url": "/matematika/kelas-12/irisan-kerucut/irisan-kerucut-elips-eksentrisitas-dan-garis-singgung.html"
+            },
+            {
+                "kelas": "Kelas XII",
+                "mapel": "Matematika SMA",
+                "bab": "Optimasi Maksimum-Minimum & Laju Berkaitan",
+                "desc": "Penerapan konsep turunan fungsi untuk mencari kecepatan impuls minimum demi efisiensi konsumsi propelan roket.",
+                "url": "/matematika/kelas-12/turunan-fungsi/optimasi-maksimum-minimum-dan-laju-berkaitan-hots.html"
+            }
+        ],
+        "contentHtml": "<p class=\"lead text-lg text-slate-700 dark:text-slate-300 mb-6\">Dalam film fiksi ilmiah, wahana antariksa kerap digambarkan menyalakan mesin pendorong secara terus-menerus dan meluncur dalam lintasan garis lurus menuju planet tujuan. Pada kenyataannya, gravitasi benda langit mendikte aturan yang jauh berbeda. Roket modern membawa bahan bakar yang sangat terbatas karena setiap kilogram bobot ekstra memerlukan propelan eksponensial untuk lepas landas. Jawaban elegan atas dilema ini diselesaikan melalui matematika murni: <strong>Orbit Transfer Hohmann</strong>.</p><h3 class=\"text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4\">Geometri Elips sebagai Jembatan Antar-Orbit</h3><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Sebagian besar orbit planet dan satelit berbentuk lingkaran atau elips dengan eksentrisitas ($e$) yang sangat kecil. Ketika sebuah wahana ingin berpindah dari orbit lingkaran dalam beradius $r_1$ (misalnya orbit Bumi mengelilingi Matahari) ke orbit lingkaran luar beradius $r_2$ (misalnya orbit Mars), lintasan paling hemat energi bukanlah garis lurus, melainkan <strong>setengah kurva elips</strong>.</p><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Dalam geometri elips irisan kerucut, lintasan transfer ini dirancang dengan parameter yang tegas:</p><ul class=\"list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300 mb-6\"><li><strong>Periapsis (titik terdekat):</strong> Terletak tepat di orbit awal lingkaran beradius $r_1$.</li><li><strong>Apoapsis (titik terjauh):</strong> Terletak tepat di orbit tujuan beradius $r_2$.</li><li><strong>Sumbu Semi-Mayor ($a$):</strong> Merupakan rata-rata aritmetika dari kedua radius orbit: $a = \\frac{r_1 + r_2}{2}$.</li><li><strong>Eksentrisitas Elips ($e$):</strong> Dinyatakan oleh rasio $e = \\frac{r_2 - r_1}{r_1 + r_2}$, yang mengukur seberapa lonjong lintasan transfer tersebut.</li></ul><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Pusat gravitasi (Matahari) menempati salah satu dari dua titik fokus elips tersebut, mematuhi Hukum Kepler Pertama.</p><h3 class=\"text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4\">Kalkulus Optimasi: Meminimalkan Perubahan Kecepatan Total (\\(\\Delta v\\))</h3><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Mesin roket hanya perlu dinyalakan dua kali secara singkat (dorongan impulsif), bukan sepanjang perjalanan. Nyala pertama memberikan tambahan kecepatan $\\Delta v_1$ untuk melempar wahana dari orbit lingkaran $r_1$ ke elips transfer. Nyala kedua memberikan $\\Delta v_2$ di titik apoapsis untuk membulatkan kembali orbitnya masuk ke radius $r_2$.</p><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Melalui <em>persamaan vis-viva</em> yang diturunkan dari kekekalan energi mekanik, kecepatan pada setiap titik di elips adalah:</p><div class=\"bg-slate-100 dark:bg-slate-800 p-4 rounded-xl font-mono text-sm my-4 border-l-4 border-rose-500 text-slate-800 dark:text-slate-200\">v^2 = \\mu \\left( \\frac{2}{r} - \\frac{1}{a} \\right)</div><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Kebutuhan energi total adalah fungsi dari kedua radius: $\\Delta v_{\\text{total}}(r_1, r_2) = \\Delta v_1 + \\Delta v_2$. Melalui teknik kalkulus diferensial (turunan fungsi terhadap rasio $R = r_2 / r_1$), matematikawan membuktikan bahwa turunan pertama $\\frac{d(\\Delta v_{\\text{total}})}{dR}$ menghasilkan nilai minimum absolut untuk transfer dua dorongan selama rasio orbit $R < 11,94$.</p><h3 class=\"text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4\">Sains di Balik Efisiensi Misi Antariksa</h3><p class=\"text-slate-700 dark:text-slate-300 mb-4\">Berkat orbit transfer elips ini, wahana penjelajah seperti Mars Perseverance Rover dan satelit cuaca geostasioner (GEO) dapat mencapai targetnya dengan bobot propelan minimal, menyisakan ruang muatan lebih besar untuk instrumen riset dan sensor mutakhir. Astrodinamika membuktikan bahwa rumus-rumus irisan kerucut dan diferensial kalkulus di bangku SMA adalah peta jalan nyata manusia menuju bintang-bintang.</p>",
+        "diskusi": "Jika rasio radius orbit tujuan terhadap orbit awal ($r_2 / r_1$) melebihi 11,94, kalkulus menunjukkan bahwa metode transfer bi-eliptik tiga dorongan justru lebih hemat energi daripada transfer Hohmann standar. Mengapa penambahan jarak tempuh ke titik yang lebih jauh bisa menghemat total energi propulsi roket?"
+    },
+    {
         "id": "art-2026-kim-002",
         "slug": "katalis-atom-tunggal-konversi-karbon",
         "title": "Single-Atom Catalysts: Merakit Pabrik Kimia Miniatur Tingkat Atomik Pengubah Emisi Karbon",
