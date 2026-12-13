@@ -6,6 +6,89 @@
 
 const DAFTAR_ARTIKEL_SAINS = [
     {
+        "id": "art-2026-fis-001",
+        "slug": "pengereman-regeneratif-kers-mobil-listrik",
+        "title": "Mengubah Deselerasi Menjadi Daya: Rahasia Fisika Pengereman Regeneratif Mobil Listrik",
+        "subtitle": "Bagaimana kinematika perlambatan dan hukum konservasi energi berkolaborasi memanen kembali energi gerak kendaraan listrik menjadi daya baterai.",
+        "category": "Fisika & Kuantum",
+        "categoryColor": "indigo",
+        "icon": "⚡",
+        "publishDate": "13 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-indigo-600 via-blue-700 to-slate-900",
+            "badge": "Fisika Terapan",
+            "icon": "🏎️"
+        },
+        "summary": "Saat mobil konvensional mengerem, energi kinetik terbuang sia-sia sebagai panas gesekan pada rem cakram. Mobil listrik modern membalikkan proses tersebut dengan memfungsikan motor traksi sebagai generator listrik, menyerap laju kinetik melalui deselerasi teratur sekaligus mengisi ulang baterai kendaraan.",
+        "tahukahKamu": "Di sirkuit Formula E dan mobil listrik jalan raya, sistem pengereman regeneratif dapat mengembalikan hingga 70% energi kinetik yang biasanya lenyap begitu saja saat deselerasi, meningkatkan jarak tempuh kendaraan hingga puluhan kilometer tanpa perlu stasiun pengisian daya.",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas X",
+                "mapel": "Fisika SMA",
+                "bab": "Kinematika 1D (GLB & GLBB)",
+                "desc": "Menganalisis hubungan antara kecepatan awal, laju perlambatan konstan (deselerasi), dan jarak henti mobil dalam lintasan satu dimensi.",
+                "url": "/fisika/kelas-10/vektor-dan-dasar-kinematika/kinematika-1d-glb-dan-glbb.html"
+            },
+            {
+                "kelas": "Kelas X",
+                "mapel": "Fisika SMA",
+                "bab": "Efisiensi Daya & Konservasi Energi",
+                "desc": "Mengkaji hukum kekekalan energi mekanik dan efisiensi konversi daya gerak menjadi energi potensial kimiawi di dalam baterai.",
+                "url": "/fisika/kelas-10/energi-terbarukan-dan-perubahan-iklim/efisiensi-dan-konservasi-energi.html"
+            }
+        ],
+        "contentHtml": "<p>Pernahkah kamu memperhatikan kepulan panas atau bau hangus yang tercium dari velg mobil balap setelah bermanuver di tikungan tajam? Selama lebih dari satu abad sejarah otomotif berbahan bakar fosil, memperlambat kendaraan berarti menghancurkan energi kinetik menjadi energi termal yang tak terpakai melalui gesekan kampas dan piringan rem cakram.</p><h3>Dilema Energi Kinetik yang Terbuang</h3><p>Ketika sebuah kendaraan bermassa 1.500 kg melaju dengan kecepatan 72 km/jam (20 m/s), mobil tersebut menyimpan energi kinetik sebesar 300 kilojoule. Berdasarkan prinsip <strong>Gerak Lurus Berubah Beraturan (GLBB) diperlambat</strong>, gaya pengereman berlawanan arah dengan vektor kecepatan harus dikerahkan untuk menurunkan laju tersebut hingga nol.</p><p>Pada rem mekanis tradisional, seluruh 300 kJ energi kinetik tadi lenyap menjadi panas di udara sekitar. Namun pada kendaraan listrik (EV), motor listrik memiliki sifat simetri elektromagnetik yang luar biasa: motor listrik dapat bekerja secara bolak-balik.</p><h3>Membalikkan Peran: Dari Motor Menjadi Generator</h3><p>Prinsip kerja pengereman regeneratif bertumpu pada <strong>Hukum Induksi Faraday</strong> dan <strong>Hukum Lenz</strong>. Saat pengemudi mengangkat kaki dari pedal akselerator atau menginjak pedal rem perlahan:</p><ul><li>Inverter elektronik membalik aliran arus pada rotor dan stator motor magnet permanen.</li><li>Putaran roda mobil yang semula diputar oleh motor kini justru memutar rotor di dalam medan magnet stator.</li><li>Gaya Gerak Listrik (GGL) induksi timbul dan menghasilkan arus balik menuju baterai tegangan tinggi.</li></ul><p>Arus induksi ini menghasilkan torsi lawan (torsi resistif) yang melawan arah putaran poros roda. Akibatnya, timbul gaya hambat yang memperlambat mobil secara terukur dan mulus, tanpa mengandalkan gesekan fisik kampas rem.</p><h3>Efisiensi dan Masa Depan Mobilitas Hijau</h3><p>Sistem regenerasi modern bekerja dengan algoritma adaptif. Di kecepatan tinggi, komputer mobil memadukan pengereman regeneratif dengan pengereman hidrolik konvensional guna menjamin keselamatan pengereman darurat. Berkat efisiensi konservasi energi ini, keausan kampas rem berkurang drastis hingga 80%, dan jejak karbon operasional kendaraan listrik dapat ditekan lebih rendah lagi.</p>",
+        "diskusi": [
+            "Mengapa pada kecepatan sangat rendah (misalnya di bawah 5 km/jam), pengereman regeneratif menjadi kurang efektif sehingga rem mekanis harus tetap mengambil alih?",
+            "Hitunglah berapa besar energi kinetik yang berhasil diselamatkan jika mobil berkecepatan 30 m/s bermassa 1.200 kg diperlambat hingga berhenti dengan efisiensi sistem regenerasi 60%!"
+        ]
+    },
+
+    {
+        "id": "art-2026-mat-002",
+        "slug": "antena-parabola-reflektor-sinyal-antariksa",
+        "title": "Titik Fokus Kosmis: Keajaiban Geometri Parabola Penjelajah Antariksa",
+        "subtitle": "Bagaimana sifat matematis irisan kerucut parabola memungkinkan antena teleskop memusatkan sinyal radio purba dari batas terjauh alam semesta.",
+        "category": "Matematika & Data",
+        "categoryColor": "rose",
+        "icon": "📡",
+        "publishDate": "13 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-rose-600 via-pink-700 to-slate-900",
+            "badge": "Geometri & Data",
+            "icon": "🛰️"
+        },
+        "summary": "Sinyal radio dari wahana antariksa Voyager 1 yang berjarak miliaran kilometer tiba di Bumi dengan daya kurang dari satu triliun watt. Tanpa kelengkungan geometris kurva kuadrat parabola yang presisi, menangkap berkas gelombang selemah itu mustahil dilakukan oleh peradaban manusia.",
+        "tahukahKamu": "Piringan antena raksasa FAST di Tiongkok memiliki diameter 500 meter yang tersusun dari ribuan panel segitiga bermotor. Panel-panel ini secara aktif mengubah bentuk kurvanya mengikuti model aljabar parabola agar fokus antena selalu mengunci sumber pulsar di luar angkasa.",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas XII",
+                "mapel": "Matematika SMA",
+                "bab": "Irisan Kerucut: Parabola",
+                "desc": "Mempelajari definisi analitis parabola berdasarkan fokus dan direktriks, serta membuktikan sifat optik garis singgung reflektif parabola.",
+                "url": "/matematika/kelas-12/irisan-kerucut/irisan-kerucut-parabola-fokus-direktriks-dan-garis-singgung.html"
+            },
+            {
+                "kelas": "Kelas X",
+                "mapel": "Matematika SMA",
+                "bab": "Pemodelan & Aplikasi Fungsi Kuadrat",
+                "desc": "Menerapkan formula aljabar persamaan kuadrat untuk menghitung kedalaman piringan dan menentukan koordinat titik puncak parabola.",
+                "url": "/matematika/kelas-10/fungsi-kuadrat/pemodelan-matematika-dan-aplikasi-fungsi-kuadrat.html"
+            }
+        ],
+        "contentHtml": "<p>Di tengah gurun tandus Goldstone California dan pedalaman pegunungan Canberra, antena piringan raksasa berdiameter 70 meter berdiri tegak menatap langit malam. Antena Deep Space Network (DSN) milik NASA ini bertugas menangkap sinyal transmisi dari penjelajah antariksa terjauh manusia, seperti wahana Voyager dan New Horizons.</p><h3>Kelemahan Berkas Sinyal dan Tantangan Refleksi</h3><p>Ketika sinyal elektromagnetik menempuh jarak 20 miliar kilometer melintasi ruang hampa, energinya tersebar ke segala arah mengikuti hukum kuadrat terbalik. Daya yang tersisa saat menyentuh permukaan Bumi hanya berkisar 10<sup>-22</sup> watt—jauh lebih lemah daripada kedipan kunang-kunang di seberang samudra.</p><p>Jika menggunakan permukaan datar, gelombang radio yang tiba sejajar hanya akan dipantulkan kembali secara acak tanpa peningkatan densitas energi. Di sinilah teori <strong>irisan kerucut matematika</strong> menjadi pahlawan tak terlihat.</p><h3>Sifat Geometris Pemantulan Parabola</h3><p>Secara analitis, parabola didefinisikan sebagai himpunan semua titik pada bidang datar yang berjarak sama terhadap titik tetap <em>Fokus (F)</em> dan garis tetap <em>Direktriks (D)</em>. Persamaan kanoniknya dinyatakan dalam bentuk kuadrat sederhana:</p><p style=\"text-align: center; font-family: monospace; font-size: 1.15rem; font-weight: bold;\">y² = 4px &emsp;atau&emsp; y = ax²</p><p>Sifat magis matematika dari kurva ini terletak pada <strong>sifat reflektif garis singgungnya</strong>:</p><ul><li>Setiap sinar atau gelombang yang datang sejajar dengan sumbu simetri parabola akan dipantulkan membentuk sudut pantul yang persis mengarah ke titik fokus <em>F(0, p)</em>.</li><li>Panjang lintasan total dari muka gelombang datar menuju titik fokus selalu konstan, sehingga semua gelombang tiba dalam kondisi <em>sefase (in-phase)</em>.</li></ul><p>Akibat interferensi konstruktif gelombang yang sefase tersebut, puluhan meter persegi daya radio yang tersebar luas dipadatkan seketika ke satu sensor penerima berukuran beberapa sentimeter di titik fokus, memperkuat amplitudo sinyal hingga ratusan ribu kali lipat.</p><h3>Dari Teori Aljabar ke Teknologi Telekomunikasi</h3><p>Para insinyur antena menerapkan konsep turunan fungsi kuadrat untuk memastikan deviasi permukaan fisik piringan tidak melebihi sepersepuluh panjang gelombang yang ditangkap (dalam orde milimeter). Matematika murni yang dipelajari di bangku sekolah terbukti menjadi jembatan komunikasi abadi antara peradaban Bumi dan penjelajah ruang antarbintang.</p>",
+        "diskusi": [
+            "Bagaimana pembuktian matematis menggunakan vektor normal garis singgung bahwa sinar datang sejajar sumbu utama selalu dipantulkan menuju titik fokus parabola?",
+            "Jika sebuah piringan antena parabola memiliki diameter bukaan 4 meter dan kedalaman lengkungan 1 meter di titik puncaknya, tentukan letak koordinat titik fokus penerima sinyalnya!"
+        ]
+    },
+    {
         "id": "art-2026-mat-001",
         "slug": "matriks-transformasi-3d-grafis-game-modern",
         "title": "Matriks Transformasi 3D: Matematika di Balik Grafik Realistis Game Modern",
