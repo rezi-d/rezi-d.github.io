@@ -849,10 +849,16 @@ ${daftarMateri}`;
         return '    ' + JSON.stringify(art, null, 4).replace(/\n/g, '\n    ') + ',';
     }).join('\n\n');
 
-    const updatedContent = contentOld.replace(
-        /(const\s+DAFTAR_ARTIKEL_SAINS\s*=\s*\[\r?\n)/,
-        `$1${jsonStringList}\n`
-    );
+    const insertPattern = /(const\s+DAFTAR_ARTIKEL_SAINS\s*=\s*\[\r?\n)/;
+
+if (!insertPattern.test(contentOld)) {
+    throw new Error('Tidak menemukan awal DAFTAR_ARTIKEL_SAINS di artikel.js');
+}
+
+const updatedContent = contentOld.replace(
+    insertPattern,
+    match => `${match}${jsonStringList}\n`
+);
 
     fs.writeFileSync(ARTIKEL_FILE_PATH, updatedContent, 'utf8');
     console.log('🎉 SUKSES! sains-populer/data/artikel.js berhasil diperbarui dengan artikel sains terkini.');
