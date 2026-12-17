@@ -1696,9 +1696,22 @@ function initProgresDanKuis() {
             const checked = article.querySelector(`input[name="${name}"]:checked`);
             if (checked) {
                 answered++;
-                // Cari kotak soal tempat radio ini berada untuk mengecek apakah feedback-nya "✅"
-                const card = checked.closest('div.bg-white') || checked.parentElement?.parentElement?.parentElement;
-                if (card && card.innerHTML.includes('✅')) {
+                // Gunakan feedback soal terdekat. Jangan mencari pada slide/kartu luar,
+                // karena satu slide dapat memuat beberapa jawaban ✅ dan dapat
+                // menyebabkan semua soal terhitung benar.
+                let feedback = document.getElementById(`feedback-${name}`);
+                if (!feedback) {
+                    let ancestor = checked.parentElement;
+                    while (ancestor && ancestor !== quizSection) {
+                        feedback =
+                            ancestor.querySelector(`.quiz-feedback`) ||
+                            ancestor.querySelector(`.feedback`) ||
+                            ancestor.querySelector(`[id="feedback-${name}"]`);
+                        if (feedback) break;
+                        ancestor = ancestor.parentElement;
+                    }
+                }
+                if (feedback && feedback.textContent.includes('✅')) {
                     correct++;
                 }
             }
