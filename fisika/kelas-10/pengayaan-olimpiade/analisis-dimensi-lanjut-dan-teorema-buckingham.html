@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Dimensi Lanjut &amp; Teorema Buckingham Pi — Fisika Kelas X</title>
+    <meta name="description" content="Analisis dimensi lanjut, matriks satuan, teorema Buckingham Pi, dan penerapannya pada masalah fisika tingkat Olimpiade.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kimia.ajarkita.my.id/fisika/kelas-10/pengayaan-olimpiade/analisis-dimensi-lanjut-dan-teorema-buckingham.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1,h2,h3,.heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: .8em 0; overflow-x:auto; overflow-y:hidden; }
+        .ielts-slide { display:none; }
+        .ielts-slide.active { display:block; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-10" data-bab="pengayaan-olimpiade">
+    <div id="header-placeholder"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Pengayaan Olimpiade Sains</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 1 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">Analisis Dimensi Lanjut &amp; Teorema Buckingham Pi</h1>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">Menyusun hubungan antarbesaran dari matriks dimensi, menentukan jumlah parameter tak berdimensi, dan menggunakan teorema Buckingham $\Pi$ untuk menurunkan bentuk hubungan fisis.</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">&larr; Sebelumnya</button>
+                    <div class="flex flex-col items-center gap-1">
+                        <span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span>
+                        <div id="slider-dots" class="flex items-center gap-1.5"></div>
+                    </div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Berikutnya &rarr;</button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Konsep Inti &amp; Matriks Dimensi</h2>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">Analisis dimensi memeriksa bagaimana suatu besaran dibentuk dari besaran pokok. Notasi dimensi ditulis dalam basis <strong>M, L, dan T</strong> untuk mekanika. Persamaan fisika yang benar harus homogen: pangkat setiap basis pada kedua ruas harus sama.</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-slate-900 text-slate-100 p-5 rounded-xl">
+                                <p class="text-xs text-slate-400 mb-2">Contoh basis</p>
+                                $$[m]=M,\quad [v]=LT^{-1},\quad [F]=MLT^{-2}$$
+                                $$[T_{\text{waktu}}]=T,\quad [E]=ML^2T^{-2}$$
+                            </div>
+                            <div class="bg-blue-50 border border-blue-100 p-5 rounded-xl text-sm">
+                                <strong>Homogenitas dimensi</strong>
+                                <p class="mt-2">Pada $x=x_0+v_0t+\tfrac12at^2$, setiap suku berdimensi panjang: $[x_0]=L$, $[v_0t]=L$, dan $[at^2]=L$.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Diagram Proses Buckingham</h2>
+                        </div>
+                        <div class="rounded-xl bg-slate-900 p-5 overflow-x-auto">
+                            <svg viewBox="0 0 760 230" class="w-full min-w-[650px]" role="img" aria-label="Alur analisis Buckingham">
+                                <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#60a5fa"/></marker></defs>
+                                <rect x="20" y="70" width="155" height="70" rx="12" fill="#1e293b" stroke="#60a5fa"/><text x="97" y="100" fill="white" text-anchor="middle" font-size="15">1. Daftar variabel</text><text x="97" y="125" fill="#cbd5e1" text-anchor="middle" font-size="13">n besaran</text>
+                                <rect x="215" y="70" width="155" height="70" rx="12" fill="#1e293b" stroke="#60a5fa"/><text x="292" y="100" fill="white" text-anchor="middle" font-size="15">2. Matriks dimensi</text><text x="292" y="125" fill="#cbd5e1" text-anchor="middle" font-size="13">basis M,L,T</text>
+                                <rect x="410" y="70" width="155" height="70" rx="12" fill="#1e293b" stroke="#60a5fa"/><text x="487" y="100" fill="white" text-anchor="middle" font-size="15">3. Rank r</text><text x="487" y="125" fill="#cbd5e1" text-anchor="middle" font-size="13">n-r parameter Pi</text>
+                                <rect x="605" y="70" width="135" height="70" rx="12" fill="#1e293b" stroke="#60a5fa"/><text x="672" y="100" fill="white" text-anchor="middle" font-size="15">4. Susun Pi</text><text x="672" y="125" fill="#cbd5e1" text-anchor="middle" font-size="13">f(Pi)=0</text>
+                                <line x1="175" y1="105" x2="215" y2="105" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+                                <line x1="370" y1="105" x2="410" y2="105" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+                                <line x1="565" y1="105" x2="605" y2="105" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-slate-700">Banyak parameter tak berdimensi: $k=n-r$, dengan $r$ rank matriks dimensi. Pemilihan variabel berulang yang memuat basis independen sangat membantu pembentukan $\Pi$.</p>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Teorema Pi &amp; Contoh Sistem Tabel</h2>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse">
+                                <thead class="bg-slate-100"><tr><th class="p-3 text-left">Besaran</th><th class="p-3 text-left">Simbol</th><th class="p-3 text-left">Dimensi</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-3">Jarak</td><td class="p-3">$r$</td><td class="p-3">$L$</td></tr>
+                                    <tr><td class="p-3">Waktu</td><td class="p-3">$t$</td><td class="p-3">$T$</td></tr>
+                                    <tr><td class="p-3">Kecepatan</td><td class="p-3">$v$</td><td class="p-3">$LT^{-1}$</td></tr>
+                                    <tr><td class="p-3">Percepatan gravitasi</td><td class="p-3">$g$</td><td class="p-3">$LT^{-2}$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-sm text-slate-700">Untuk masalah jatuh bebas, gabungan $r$, $g$, dan $t$ dapat menghasilkan $\Pi=gt^2/r$ (tak berdimensi). Karena teorema hanya memberikan bentuk tak berdimensi, fungsi fisis $\Phi(\Pi)=0$ masih memerlukan eksperimen atau teori mekanika untuk menentukan konstanta numeriknya.</p>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Terbimbing: Periode Bandul</h2>
+                        </div>
+                        <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+                            <li>Variabel yang diduga berpengaruh: periode $T$, panjang tali $\ell$, massa beban $m$, dan percepatan gravitasi $g$. Basis yang digunakan M, L, T.</li>
+                            <li>Tulis dimensi: $[T]=T$, $[\ell]=L$, $[m]=M$, $[g]=LT^{-2}$.</li>
+                            <li>Pilih $\ell$, $m$, dan $g$ sebagai variabel berulang yang memuat M, L, dan T secara independen. Massa tidak dapat membentuk Pi bersama parameter lain tanpa mengubah dimensi $T$.</li>
+                            <li>Bentuk parameter tak berdimensi $T/\sqrt{\ell/g}$. Karena satu Pi dominan, hubungannya dapat ditulis $\Pi=C$, sehingga $T=C\sqrt{\ell/g}$.</li>
+                        </ol>
+                        <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-sm text-amber-900"><strong>Catatan:</strong> Analisis dimensi tidak membuktikan konstanta $C$ atau dependensi sudut ayunan. Untuk ayunan kecil, teori memberi $C=2\pi$.</div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">5</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">📝 Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">4 Soal Auto-Check</span>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="quiz-card border border-slate-200 rounded-xl p-4" data-answer="b">
+                                <p class="font-semibold text-sm mb-3">1. Dimensi daya adalah...</p>
+                                <label class="block text-sm mb-2"><input type="radio" name="q1" value="a" class="mr-2 accent-blue-600"> ML T⁻²</label>
+                                <label class="block text-sm mb-2"><input type="radio" name="q1" value="b" class="mr-2 accent-blue-600"> ML² T⁻³</label>
+                                <label class="block text-sm"><input type="radio" name="q1" value="c" class="mr-2 accent-blue-600"> M L⁻¹ T⁻²</label>
+                                <p class="quiz-feedback mt-3 text-sm font-semibold"></p>
+                            </div>
+                            <div class="quiz-card border border-slate-200 rounded-xl p-4" data-answer="c">
+                                <p class="font-semibold text-sm mb-3">2. Jika ada n=5 variabel dan rank matriks r=3, jumlah parameter Pi menurut teorema adalah...</p>
+                                <label class="block text-sm mb-2"><input type="radio" name="q2" value="a" class="mr-2 accent-blue-600"> 1</label>
+                                <label class="block text-sm mb-2"><input type="radio" name="q2" value="b" class="mr-2 accent-blue-600"> 3</label>
+                                <label class="block text-sm"><input type="radio" name="q2" value="c" class="mr-2 accent-blue-600"> 2</label>
+                                <p class="quiz-feedback mt-3 text-sm font-semibold"></p>
+                            </div>
+                            <div class="quiz-card border border-slate-200 rounded-xl p-4" data-answer="a">
+                                <p class="font-semibold text-sm mb-3">3. Parameter yang berdimensi tetap dapat dinyatakan sebagai kombinasi eksponen parameter berulang. Tujuannya adalah...</p>
+                                <label class="block text-sm mb-2"><input type="radio" name="q3" value="a" class="mr-2 accent-blue-600"> Membuat semua pangkat basis menjadi nol</label>
+                                <label class="block text-sm mb-2"><input type="radio" name="q3" value="b" class="mr-2 accent-blue-600"> Mengubah satuan menjadi SI</label>
+                                <label class="block text-sm"><input type="radio" name="q3" value="c" class="mr-2 accent-blue-600"> Menambah jumlah variabel</label>
+                                <p class="quiz-feedback mt-3 text-sm font-semibold"></p>
+                            </div>
+                            <div class="quiz-card border border-slate-200 rounded-xl p-4" data-answer="b">
+                                <p class="font-semibold text-sm mb-3">4. Analisis Buckingham dapat menentukan...</p>
+                                <label class="block text-sm mb-2"><input type="radio" name="q4" value="a" class="mr-2 accent-blue-600"> Konstanta numerik setiap persamaan dengan pasti</label>
+                                <label class="block text-sm mb-2"><input type="radio" name="q4" value="b" class="mr-2 accent-blue-600"> Parameter tak berdimensi dan kemungkinan bentuk hubungan</label>
+                                <label class="block text-sm"><input type="radio" name="q4" value="c" class="mr-2 accent-blue-600"> Semua penyelesaian eksperimen</label>
+                                <p class="quiz-feedback mt-3 text-sm font-semibold"></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="/fisika/kelas-10/index.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600">&larr; Kembali ke Fisika Kelas X</a>
+                    <span class="text-xs text-slate-400">Sub-Materi 1 dari 6</span>
+                    <a href="/fisika/kelas-10/index.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl">Kembali ke Fisika Kelas X &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20261112"></script>
+    <script>
+        document.querySelectorAll('.quiz-card input[type="radio"]').forEach(input => {
+            input.addEventListener('change', () => {
+                const card = input.closest('.quiz-card');
+                const feedback = card.querySelector('.quiz-feedback');
+                if (input.value === card.dataset.answer) {
+                    feedback.textContent = '✅ Tepat sekali!';
+                    feedback.className = 'quiz-feedback mt-3 text-sm font-semibold text-emerald-600';
+                } else {
+                    feedback.textContent = '❌ Jawaban belum tepat.';
+                    feedback.className = 'quiz-feedback mt-3 text-sm font-semibold text-red-600';
+                }
+            });
+        });
+        window.addEventListener('load', () => {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+                    throwOnError:false
+                });
+            }
+        });
+    </script>
+</body>
+</html>
