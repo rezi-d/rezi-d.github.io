@@ -6,6 +6,83 @@
 
 const DAFTAR_ARTIKEL_SAINS = [
     {
+        "id": "art-2026-mat-003",
+        "slug": "fraktal-geometri-alam-pemodelan-matematika",
+        "title": "Keindahan Fraktal: Mengapa Alam Semesta Menggunakan Geometri Berulang?",
+        "subtitle": "Menjelajahi bagaimana pola pengulangan tak berhingga membentuk cabang pohon, jaringan pembuluh darah, dan garis pantai menggunakan pemodelan matematika.",
+        "category": "Matematika & Data",
+        "categoryColor": "rose",
+        "icon": "📐",
+        "publishDate": "19 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-rose-600 to-pink-800",
+            "badge": "Geometri & Alam",
+            "icon": "📐"
+        },
+        "summary": "Geometri Euclid tradisional gagal menjelaskan bentuk kompleks seperti awan, pegunungan, atau pembuluh darah manusia. Di sinilah geometri fraktal hadir dengan konsep iterasi dan skala mandiri (self-similarity), membuktikan bahwa alam semesta diatur oleh persamaan matematika yang elegan dan berulang.",
+        " tahukahKamu": "Kata 'fraktal' diciptakan oleh matematikawan Benoit Mandelbrot pada tahun 1975 dari bahasa Latin 'fractus' yang berarti patah atau pecah, untuk menggambarkan bentuk tidak beraturan yang memiliki pola serupa pada setiap skala ukuran.",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas X",
+                "mapel": "Matematika SMA",
+                "bab": "Deret Geometri Hingga & Tak Hingga",
+                "desc": "Konsep penjumlahan suku-suku dengan rasio tertentu mendasari perhitungan panjang kurva atau luas daerah fraktal yang memiliki keliling tak hingga namun luas terbatas.",
+                "url": "/matematika/kelas-10/barisan-dan-deret/deret-geometri-hingga-dan-tak-hingga.html"
+            },
+            {
+                "kelas": "Kelas XI",
+                "mapel": "Matematika SMA",
+                "bab": "Fungsi Komposisi & Invers",
+                "desc": "Pembentukan kurva fraktal melibatkan proses iterasi fungsi non-linier secara berulang-ulang, di mana output suatu fungsi menjadi input bagi fungsi berikutnya.",
+                "url": "/matematika/kelas-11/komposisi-fungsi-dan-fungsi-invers/konsep-fungsi-invers-dan-sifatnya.html"
+            }
+        ],
+        "contentHtml": "<p>Pernahkah kamu memperhatikan struktur daun pakis, percabangan petir di langit, atau pola pembuluh darah di tanganmu? Objek-objek alami ini tampak sangat rumit jika digambarkan dengan geometri biasa seperti lingkaran atau segitiga. Namun, matematika modern memiliki cara pandang yang revolusioner melalui <strong>geometri fraktal</strong>.</p><h3 class=\"text-xl font-bold mt-6 mb-3\">Apa itu Fraktal dan Sifat Self-Similarity?</h3><p>Fraktal adalah objek geometri yang memiliki sifat <em>self-similarity</em> atau kesetirupan diri. Artinya, jika kamu memperbesar bagian kecil dari suatu fraktal, bentuknya akan menyerupai keseluruhan bentuk aslinya. Fenomena ini tidak terjadi secara kebetulan, melainkan hasil dari penerapan fungsi matematika yang diulang jutaan kali melalui komputer.</p><h3 class=\"text-xl font-bold mt-6 mb-3\">Aplikasi Nyata dalam Sains dan Teknologi</h3><p>Pemodelan fraktal bukan sekadar keindahan visual. Dalam dunia medis, pemindaian paru-paru dan pembuluh darah menggunakan algoritma fraktal membantu dokter mendeteksi pertumbuhan tumor dini. Dalam teknologi telekomunikasi, antena ponsel pintar masa kini dirancang dengan bentuk fraktal agar dapat menangkap sinyal dari berbagai frekuensi secara efisien dalam ruang yang sangat terbatas.</p>",
+        "diskusi": "Bagaimana menurutmu jika alam semesta sebenarnya dirancang berdasarkan kode matematika yang sederhana namun diulang tanpa batas? Sampaikan pendapatmu di kolom komentar!"
+    },
+
+    {
+        "id": "art-2026-kim-002",
+        "slug": "aerogel-silika-material-super-isolator",
+        "title": "Aerogel Silika: 'Asap Padat' Super Isolator Peringan Bebas Panas Masa Depan",
+        "subtitle": "Mengenal material paling ringan di bumi yang mampu melindungi astronot dari suhu ekstrem berkat struktur berpori berskala nano.",
+        "category": "Kimia & Material Maju",
+        "categoryColor": "teal",
+        "icon": "🧪",
+        "publishDate": "19 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-teal-600 to-cyan-800",
+            "badge": "Material Maju",
+            "icon": "🧪"
+        },
+        "summary": "Aerogel silika sering disebut sebagai 'asap padat' karena 99,8 volumenya terdiri dari udara, menjadikannya salah satu material paling ringan sekaligus isolator termal paling efektif di muka bumi. Temukan bagaimana ikatan kimia dan struktur berporinya menentang hukum hantaran panas konvensional.",
+        "tahukahKamu": "Sebuah balok aerogel seberat beberapa gram mampu menahan beban seberat ratusan kilogram, sekaligus melindungi bunga segar dari semburan api las berkat kemampuannya menahan panas ekstrem secara sempurna.",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas XI",
+                "mapel": "Kimia SMA",
+                "bab": "Ikatan Kovalen & Geometri Molekul",
+                "desc": "Struktur jaringan tiga dimensi antaratom silikon dan oksigen (Si-O-Si) membentuk kerangka kovalen yang sangat kokoh namun memiliki rongga pori berskala nano.",
+                "url": "/kelas-11/ikatan-kimia/ikatan-kovalen.html"
+            },
+            {
+                "kelas": "Kelas XI",
+                "mapel": "Kimia SMA",
+                "bab": "Sistem Koloid & Rekayasa Partikel",
+                "desc": "Proses pembuatan aerogel melibatkan pembentukan gel basah (alkogel) yang kemudian dikeringkan secara superkritis untuk mengubah koloid cair menjadi struktur padat tanpa merusak pori udara.",
+                "url": "/kelas-11/sistem-koloid/konsep-dan-jenis-koloid.html"
+            }
+        ],
+        "contentHtml": "<p>Ketika mendengar kata material isolator panas, kita biasanya membayangkan selimut tebal, wol, atau styrofoam. Namun, dunia kimia material maju telah menciptakan sesuatu yang jauh melampaui batas imajinasi konvensional: <strong>aerogel silika</strong>.</p><h3 class=\"text-xl font-bold mt-6 mb-3\">Mengapa Disebut Asap Padat?</h3><p>Aerogel dibuat dengan mengeluarkan cairan dari gel silika melalui teknik pengeringan superkritis, menyisakan kerangka padat silikon dioksida yang dipenuhi kantong udara mikroskopis. Karena kandungan udaranya mencapai lebih dari 99 persen, material ini tampak seperti awan transparan yang membeku di udara.</p><h3 class=\"text-xl font-bold mt-6 mb-3\">Peran Struktur Nano dalam Isolasi Termal</h3><p>Kehebatan aerogel dalam menghambat panas terjadi karena struktur porinya yang sangat kecil (nanometer). Molekul gas udara terperangkap di dalam pori-pori tersebut sehingga tidak dapat bergerak bebas untuk mentransfer kalor melalui konveksi. NASA secara rutin menggunakan aerogel untuk melindungi wahana antariksa dan pakaian astronot dari suhu ekstrem di luar angkasa.</p>",
+        "diskusi": "Menurut analisis kimiamu, apa tantangan terbesar dalam memproduksi massal aerogel untuk industri konstruksi rumah ramah lingkungan di masa depan?"
+    },
+    {
         "id": "art-2026-fis-001",
         "slug": "pengereman-regeneratif-kers-mobil-listrik",
         "title": "Mengubah Deselerasi Menjadi Daya: Rahasia Fisika Pengereman Regeneratif Mobil Listrik",
