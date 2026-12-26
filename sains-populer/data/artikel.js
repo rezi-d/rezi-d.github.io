@@ -6,6 +6,89 @@
 
 const DAFTAR_ARTIKEL_SAINS = [
     {
+        "id": "art-2026-kim-003",
+        "slug": "baterai-aliran-redoks-vanadium-penyimpan-energi",
+        "title": "Baterai Aliran Redoks: Solusi Elektrokimia Menyimpan Energi Skala Raksasa",
+        "subtitle": "Mengapa larutan elektrolit cair dan reaksi elektrokimia berulang menjadi kunci penyokong jaringan listrik terbarukan masa depan?",
+        "category": "Kimia & Material Maju",
+        "categoryColor": "teal",
+        "icon": "🔋",
+        "publishDate": "26 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-teal-600 via-emerald-700 to-cyan-900",
+            "badge": "Elektrokimia",
+            "icon": "🔋"
+        },
+        "summary": "Baterai aliran redoks (redox flow battery) menyimpan energi kimia dalam bentuk larutan elektrolit cair di dalam tangki eksternal. Perangkat ini menjadi jawaban atas tantangan intermittency energi angin dan surya karena kapasitas dayanya mudah diperbesar hanya dengan memperbanyak volume larutan.",
+        "tahukahKamu": "Baterai aliran redoks vanadium dapat memanfaatkan satu jenis unsur logam tunggal (vanadium) dalam empat bilangan oksidasi berbeda (V²⁺, V³⁺, VO²⁺, dan VO₂⁺) sekaligus di kedua kompartemen sel!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas X",
+                "mapel": "[Kimia SMA]",
+                "bab": "Reaksi Redoks & Bilangan Oksidasi",
+                "desc": "Prinsip perubahan bilangan oksidasi spesies vanadium selama proses pengisian dan pelepasan muatan listrik.",
+                "url": "/kelas-10/reaksi-redoks/aturan-dan-penentuan-bilangan-oksidasi.html"
+            },
+            {
+                "kelas": "Kelas XII",
+                "mapel": "[Kimia SMA]",
+                "bab": "Sel Volta & Elektrokimia Baterai",
+                "desc": "Konsep sel elektrokimia, alur elektron antar anode-katode, serta perubahan energi kimia menjadi energi listrik.",
+                "url": "/kelas-12/sel-volta/anode-katode-potensial-sel.html"
+            }
+        ],
+        "contentHtml": "<p>Tantangan terbesar dari sumber energi terbarukan seperti panel surya dan turbin angin adalah sifat penyediaannya yang berubah-ubah (<em>intermittent</em>). Matahari tidak selalu bersinar terang, dan angin tidak senantiasa berembus kencang. Tanpa sistem penyimpanan energi skala besar yang andal, listrik yang dihasilkan saat cuaca cerah akan terbuang sia-sia.</p><h3>Bagaimana Baterai Aliran Redoks Bekerja?</h3><p>Berbeda dengan baterai ion-litium konvensional yang menyimpan material aktif di dalam struktur padat sel sel baterai, <strong>baterai aliran redoks (Redox Flow Battery / RFB)</strong> memisahkan tempat penyimpanan energi dengan tempat reaksi elektrokimia terjadi. Larutan elektrolit cair yang mengandung spesies kimia berpasangan redoks dipompa dari dua tangki eksternal menuju tumpukan sel (<em>cell stack</em>) elektrokimia.</p><p>Di dalam <em>cell stack</em>, kedua larutan elektrolit dipisahkan oleh membran penukar ion selektif. Ketika pengisian daya (<em>charging</em>) berlangsung, arus listrik eksternal mendorong terjadinya oksidasi pada satu sisi larutan dan reduksi pada sisi lainnya. Saat pelepasan daya (<em>discharging</em>), proses tersebut berbalik secara spontan untuk memicu aliran elektron keluar menuju beban listrik.</p><h3>Keunggulan Kimia: Unsur Vanadium dan Fleksibilitas Kapasitas</h3><p>Salah satu varian paling populer adalah <strong>Baterai Aliran Redoks Vanadium (VRFB)</strong>. Vanadium unik karena memiliki empat tingkat oksidasi stabil dalam larutan asam:</p><ul><li><strong>Sisi Positif (Katolit):</strong> Pasangan redoks V(IV)/V(V) dalam bentuk ion <code>VO²⁺</code> dan <code>VO₂⁺</code>.</li><li><strong>Sisi Negatif (Anolit):</strong> Pasangan redoks V(II)/V(III) dalam bentuk ion <code>V²⁺</code> dan <code>V³⁺</code>.</li></ul><p>Penggunaan unsur yang sama di kedua kompartemen mencegah kontaminasi silang antar elektrolit jika terjadi kebocoran kecil pada membran. Selain itu, masa pakai baterai ini bisa mencapai lebih dari 20 tahun tanpa penurunan kapasitas yang signifikan, serta menawarkan tingkat keamanan termal yang sangat tinggi.</p>",
+        "diskusi": [
+            "Mengapa baterai aliran redoks lebih cocok digunakan untuk stasiun penyimpanan grid jaringan listrik kota daripada untuk mobil listrik pribadi?",
+            "Bagaimana perubahan bilangan oksidasi ion vanadium di anode dan katode saat proses penyerapan energi (pengisian baterai) berlangsung?"
+        ]
+    },
+
+    {
+        "id": "art-2026-fis-002",
+        "slug": "generator-termoelektrik-efek-seebeck-panen-energi",
+        "title": "Efek Seebeck: Mengubah Panas Terbuang Menjadi Listrik Berkat Perbedaan Suhu",
+        "subtitle": "Bagaimana fenomena gradien termal pada bahan semikonduktor mampu mendistribusikan elektron dan memanen energi listrik secara senyap?",
+        "category": "Fisika & Kuantum",
+        "categoryColor": "indigo",
+        "icon": "⚡",
+        "publishDate": "26 Desember 2026",
+        "readTime": "5 menit baca",
+        "author": "Tim Sains AjarKita",
+        "coverImage": {
+            "type": "gradient",
+            "bg": "from-indigo-600 via-purple-700 to-slate-900",
+            "badge": "Termofisika",
+            "icon": "⚡"
+        },
+        "summary": "Efek Seebeck merupakan fenomena fisika di mana perbedaan suhu antara dua ujung bahan konduktor atau semikonduktor memicu kemunculan tegangan listrik. Generator termoelektrik modern memanfaatkannya untuk memanen energi dari panas buangan mesin dan industri tanpa menggunakan bagian mekanis yang bergerak.",
+        "tahukahKamu": "Wahana antariksa Voyager 1 dan Voyager 2 milik NASA yang telah berjelajah melampaui tata surya selama lebih dari 45 tahun mengandalkan generator termoelektrik radioisotop (RTG) berbasis efek Seebeck!",
+        "kaitanMateri": [
+            {
+                "kelas": "Kelas X",
+                "mapel": "[Fisika SMA]",
+                "bab": "Efisiensi Daya & Konservasi Energi",
+                "desc": "Pemanfaatan kembali energi kalor buangan industri untuk meningkatkan efisiensi total sistem energi.",
+                "url": "/fisika/kelas-10/energi-terbarukan-dan-perubahan-iklim/efisiensi-dan-konservasi-energi.html"
+            },
+            {
+                "kelas": "Kelas X",
+                "mapel": "[Fisika SMA]",
+                "bab": "Pembangkit Listrik Energi Surya & Alternatif",
+                "desc": "Prinsip dasar konversi langsung energi termal menjadi energi listrik terbarukan.",
+                "url": "/fisika/kelas-10/energi-terbarukan-dan-perubahan-iklim/pembangkit-listrik-energi-alternatif.html"
+            }
+        ],
+        "contentHtml": "<p>Sejumlah besar energi yang kita gunakan sehari-hari pada akhirnya terbuang menjadi energi kalor (panas) yang melayang begitu saja ke lingkungan—mulai dari panas knalpot kendaraan, buangan pabrik, hingga panas tubuh manusia. Fisika menyediakan solusi anggun untuk memanen energi terbuang ini melalui teknologi <strong>Generator Termoelektrik (TEG)</strong>.</p><h3>Fisika di Balik Efek Seebeck</h3><p>Pada tahun 1821, fisikawan Thomas Johann Seebeck menemukan bahwa ketika dua logam berbeda disambungkan dan diberi perbedaan suhu pada kedua titik hubungnya, jarum kompas di sekitarnya akan menyimpang. Penyimpangan ini menandakan terbentuknya medan magnet akibat <strong>arus listrik yang mengalir</strong>.</p><p>Secara mikroskopis, ketika salah satu ujung bahan pembuat termoelektrik dipanaskan, pembawa muatan (elektron pada material tipe-N atau <em>hole</em> pada material tipe-P) di ujung panas memiliki energi kinetik yang lebih tinggi. Pembawa muatan ini akan berdifusi bergerak menuju ujung yang lebih dingin. Akibat perpindahan muatan ini, timbul perbedaan potensial (tegangan listrik <code>V</code>) yang berbanding lurus dengan beda suhu (<code>ΔT</code>):</p><p><code>V = S × ΔT</code></p><p>Di mana <code>S</code> adalah koefisien Seebeck dari bahan tersebut.</p><h3>Penerapan Praktis dan Tantangan Efisiensi</h3><p>Perangkat termoelektrik tidak memiliki bagian bergerak (<em>solid-state</em>), bebas perawatan, dan tidak menimbulkan getaran maupun suara. Hal ini membuatnya sangat tangguh untuk digunakan pada:</p><ul><li><strong>Eksplorasi Antariksa:</strong> Menyuplai energi pada satelit jauh yang tidak mendapatkan sinar matahari cukup.</li><li><strong>Otomotif & Industri:</strong> Memasang modul TEG pada saluran pembuangan gas untuk menyuplai daya elektronik kendaraan.</li><li><strong>Wearable Device:</strong> Memanfaatkan perbedaan suhu tubuh dan udara luar untuk mengisi daya jam tangan pintar secara mandiri.</li></ul>",
+        "diskusi": [
+            "Mengapa semikonduktor lebih efektif digunakan sebagai bahan generator termoelektrik dibandingkan konduktor murni seperti tembaga?",
+            "Bagaimana hukum kekekalan energi berlaku dalam proses konversi energi pada modul generator termoelektrik?"
+        ]
+    },
+    {
         "id": "art-2026-mat-003",
         "slug": "fraktal-geometri-alam-pemodelan-matematika",
         "title": "Keindahan Fraktal: Mengapa Alam Semesta Menggunakan Geometri Berulang?",
