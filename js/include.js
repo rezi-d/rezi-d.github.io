@@ -1676,13 +1676,60 @@ function initProgresDanKuis() {
     if (allRadios.length === 0) return;
 
     // Kelompokkan radio berdasarkan atribut `name`
-    const groupNames = [...new Set(allRadios.map(r => r.name).filter(Boolean))];
-    if (groupNames.length === 0) return;
+    const allGroupNames = [...new Set(allRadios.map(r => r.name).filter(Boolean))];
+    if (allGroupNames.length === 0) return;
 
     // Cari section tempat kuis berada
     const lastRadio = allRadios[allRadios.length - 1];
     const quizSection = lastRadio.closest('section') || lastRadio.parentElement;
     if (!quizSection) return;
+
+    function cariFeedbackSoal(name, radioEl) {
+        const kandidatId = [`feedback-${name}`, `fb-${name}`, `fb_${name}`];
+        if (name.startsWith('kuis-')) {
+            const rest = name.slice(5);
+            kandidatId.push(`feedback-${rest}`, `fb-${rest}`);
+        }
+        if (name.startsWith('opt_')) {
+            const rest = name.slice(4);
+            kandidatId.push(`feedback-${rest}`, `fb-${rest}`);
+        }
+        if (name.startsWith('q_')) {
+            const rest = name.slice(2);
+            kandidatId.push(`feedback_${rest}`, `fb_${rest}`, `feedback-${rest}`, `fb-${rest}`);
+        }
+
+        for (const id of kandidatId) {
+            const el = document.getElementById(id);
+            if (el) return el;
+        }
+
+        let ancestor = radioEl ? radioEl.parentElement : null;
+        while (ancestor && ancestor !== quizSection) {
+            // Jangan naik ke wadah bersama yang memuat beberapa soal berbeda
+            const radioNames = new Set(
+                Array.from(ancestor.querySelectorAll('input[type="radio"]'))
+                    .map(r => r.name)
+                    .filter(Boolean)
+            );
+            if (radioNames.size > 1) break;
+
+            const fb =
+                ancestor.querySelector('.quiz-feedback') ||
+                ancestor.querySelector('.feedback') ||
+                ancestor.querySelector('[id^="feedback-"], [id^="fb-"], [id^="fb_"]');
+            if (fb) return fb;
+            ancestor = ancestor.parentElement;
+        }
+        return null;
+    }
+
+    // Kecualikan grup radio non-kuis (misal simulasi interaktif) bila grup kuis terdeteksi
+    const quizGroupNames = allGroupNames.filter(name => {
+        const sample = article.querySelector(`input[name="${name}"]`);
+        return Boolean(sample && cariFeedbackSoal(name, sample));
+    });
+    const groupNames = quizGroupNames.length > 0 ? quizGroupNames : allGroupNames;
 
     const scorePanel = document.createElement('div');
     scorePanel.className = 'mt-6 p-5 bg-white rounded-xl border-2 border-indigo-200 shadow-xs';
@@ -1699,18 +1746,7 @@ function initProgresDanKuis() {
                 // Gunakan feedback soal terdekat. Jangan mencari pada slide/kartu luar,
                 // karena satu slide dapat memuat beberapa jawaban ✅ dan dapat
                 // menyebabkan semua soal terhitung benar.
-                let feedback = document.getElementById(`feedback-${name}`);
-                if (!feedback) {
-                    let ancestor = checked.parentElement;
-                    while (ancestor && ancestor !== quizSection) {
-                        feedback =
-                            ancestor.querySelector(`.quiz-feedback`) ||
-                            ancestor.querySelector(`.feedback`) ||
-                            ancestor.querySelector(`[id="feedback-${name}"]`);
-                        if (feedback) break;
-                        ancestor = ancestor.parentElement;
-                    }
-                }
+                const feedback = cariFeedbackSoal(name, checked);
                 if (feedback && feedback.textContent.includes('✅')) {
                     correct++;
                 }
