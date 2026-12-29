@@ -606,6 +606,53 @@
     <script src="/js/spu.js"></script>
     <script src="/js/include.js?v=20261228"></script>
 
+    <!-- Kuis Interaktif -->
+    <script>
+        function checkQuiz(btn, isCorrect) {
+            const grid = btn.closest('.grid');
+            const feedback = grid ? grid.parentElement.querySelector('.feedback-box') : null;
+            if (!grid || !feedback) return;
+
+            const allBtns = grid.querySelectorAll('button');
+            let rightLabel = '';
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-slate-100', 'bg-white');
+                const btnIsTrue = /checkQuiz\(this,\s*true\)/.test(b.getAttribute('onclick') || '');
+                if (btnIsTrue) {
+                    const m = b.innerText.trim().match(/^([ABCD])\./);
+                    if (m) rightLabel = m[1];
+                    b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                } else {
+                    b.classList.add('bg-slate-100', 'text-slate-400', 'opacity-60');
+                }
+            });
+
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+            if (isCorrect) {
+                btn.classList.add('ring-2', 'ring-emerald-500');
+                feedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                feedback.innerHTML = '<strong>Benar! 🎉</strong> Pemahaman Anda tentang garis regresi kuadrat terkecil sudah tepat.';
+            } else {
+                btn.classList.remove('bg-slate-100', 'text-slate-400', 'opacity-60');
+                btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                feedback.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                feedback.innerHTML = `<strong>Kurang Tepat! 💡</strong> Jawaban yang benar adalah opsi <strong>${rightLabel}</strong>. Cermati kembali konsep residu, sentroid, dan kemiringan regresi.`;
+            }
+
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(feedback, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+    </script>
+
     <!-- KaTeX Autorender -->
     <script>
         window.addEventListener('load', () => {
