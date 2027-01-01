@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerak Melingkar Beraturan (GMB) &amp; Dinamika Sudut GMBB — Fisika Kelas XI</title>
+    <meta name="description" content="Modul Fisika Kelas XI Bab 1: Besaran sudut posisi, kecepatan sudut, percepatan sudut, periode, frekuensi, analogi translasi-rotasi, dan persamaan GMBB.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen"
+      data-mapel="fisika"
+      data-kelas="fis-11"
+      data-bab="kinematika-gerak-lanjutan">
+
+    <div id="header-placeholder"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">
+                            Bab 1: Kinematika Gerak 2D &amp; 3D
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 3 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">
+                        3. Gerak Melingkar Beraturan (GMB) &amp; Dinamika Sudut GMBB
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+                        Mendeskripsikan gerak melingkar dengan koordinat sudut ($\theta, \omega, \alpha$), hubungan periode dan frekuensi, konversi rpm ke rad/s, serta penurunan persamaan kinematika sudut GMBB yang sejajar penuh dengan GLBB.
+                    </p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 focus:outline-none">
+                        <span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span>
+                    </button>
+                    <div class="flex flex-col items-center gap-1">
+                        <span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span>
+                        <div id="slider-dots" class="flex items-center gap-1.5"></div>
+                    </div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs focus:outline-none">
+                        <span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+
+                    <!-- SLIDE 1 -->
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                                    Besaran Sudut, Periode, Frekuensi &amp; Persamaan GMBB
+                                </h2>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Kinematika Sudut</span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Pada lintasan melingkar berjari-jari $R$, posisi partikel paling praktis dinyatakan oleh sudut tempuh $\theta$ (dalam <strong>radian</strong>, di mana $1\text{ putaran} = 2\pi\text{ rad} = 360^\circ$) dengan panjang busur $s = \theta R$.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 space-y-1">
+                                <strong class="text-blue-900 uppercase block">Kecepatan Sudut ($\omega$)</strong>
+                                $$\omega = \frac{d\theta}{dt} = \frac{2\pi}{T} = 2\pi f$$
+                                <span class="text-slate-600">Hubungan linear: $v = \omega R$.</span>
+                            </div>
+                            <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-1">
+                                <strong class="text-indigo-900 uppercase block">Periode &amp; Frekuensi</strong>
+                                $$T = \frac{t}{n}, \quad f = \frac{n}{t} = \frac{1}{T}$$
+                                <span class="text-slate-600">Konversi: $N\text{ rpm} = \frac{2\pi N}{60}\text{ rad/s}$.</span>
+                            </div>
+                            <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-1">
+                                <strong class="text-emerald-900 uppercase block">Percepatan Sudut ($\alpha$)</strong>
+                                $$\alpha = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2}$$
+                                <span class="text-slate-600">Pada GMB: $\alpha = 0$ ($\omega$ konstan).</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2 text-xs sm:text-sm">
+                            <strong class="text-slate-900 block">Persamaan GMBB (Percepatan Sudut $\alpha$ Konstan):</strong>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">$$\omega_t = \omega_0 + \alpha t$$</div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">$$\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$$</div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">$$\omega_t^2 = \omega_0^2 + 2\alpha\theta$$</div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">$$\theta = \tfrac{1}{2}(\omega_0 + \omega_t)\,t$$</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SLIDE 2 -->
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                                    Diagram Koordinat Sudut &amp; Vektor Kecepatan Linear pada Lingkaran
+                                </h2>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Diagram Rotasi</span>
+                        </div>
+
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 700 300" class="w-full min-w-[540px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="mc-cyan" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/></marker>
+                                    <marker id="mc-green" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4ade80"/></marker>
+                                    <marker id="mc-yellow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#facc15"/></marker>
+                                </defs>
+                                <!-- Circle -->
+                                <circle cx="320" cy="155" r="105" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4"/>
+                                <line x1="185" y1="155" x2="465" y2="155" stroke="#475569" stroke-width="1.5"/>
+                                <line x1="320" y1="25" x2="320" y2="285" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- Radius line at angle ~40 deg -->
+                                <line x1="320" y1="155" x2="400" y2="87" stroke="#facc15" stroke-width="3"/>
+                                <text x="348" y="114" fill="#facc15" font-size="13" font-weight="bold">R</text>
+
+                                <!-- Angle arc -->
+                                <path d="M 358 155 A 38 38 0 0 0 349 130" fill="none" stroke="#f87171" stroke-width="2.5"/>
+                                <text x="366" y="143" fill="#f87171" font-size="13" font-weight="bold">θ</text>
+
+                                <!-- Arc s -->
+                                <path d="M 425 155 A 105 105 0 0 0 400 87" fill="none" stroke="#4ade80" stroke-width="4"/>
+                                <text x="430" y="120" fill="#4ade80" font-size="12" font-weight="bold">s = θR</text>
+
+                                <!-- Tangent velocity v -->
+                                <line x1="400" y1="87" x2="335" y2="25" stroke="#4ade80" stroke-width="3" marker-end="url(#mc-green)"/>
+                                <text x="355" y="34" fill="#4ade80" font-size="13" font-weight="bold">v = ωR (tegak lurus R)</text>
+
+                                <!-- Rotation direction -->
+                                <path d="M 270 155 A 50 50 0 0 1 320 105" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#mc-cyan)"/>
+                                <text x="235" y="118" fill="#38bdf8" font-size="12" font-weight="bold">ω (rad/s)</text>
+
+                                <!-- Particle & center -->
+                                <circle cx="320" cy="155" r="5" fill="#94a3b8"/>
+                                <text x="302" y="173" fill="#cbd5e1" font-size="12">O</text>
+                                <circle cx="400" cy="87" r="7" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+
+                                <!-- Legend box -->
+                                <rect x="495" y="65" width="180" height="150" rx="12" fill="#1e293b" stroke="#334155"/>
+                                <text x="515" y="92" fill="#f8fafc" font-size="12" font-weight="bold">Kaidah Tangan Kanan</text>
+                                <text x="515" y="118" fill="#cbd5e1" font-size="11">• Berlawanan jarum jam:</text>
+                                <text x="525" y="136" fill="#4ade80" font-size="11">ω mengarah keluar (+k̂)</text>
+                                <text x="515" y="164" fill="#cbd5e1" font-size="11">• Searah jarum jam:</text>
+                                <text x="525" y="182" fill="#f87171" font-size="11">ω mengarah masuk (−k̂)</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <!-- SLIDE 3 -->
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                                    Tabel Analogi Kinematika Translasi (GLBB) vs Rotasi (GMBB)
+                                </h2>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Analogi Struktural</span>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white">
+                                    <tr>
+                                        <th class="p-3 font-bold">Konsep</th>
+                                        <th class="p-3 font-bold">Translasi (GLBB)</th>
+                                        <th class="p-3 font-bold">Rotasi (GMBB)</th>
+                                        <th class="p-3 font-bold">Relasi Penghubung</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900">Posisi / Lintasan</td>
+                                        <td class="p-3">$x$ atau $s$ (m)</td>
+                                        <td class="p-3">$\theta$ (rad)</td>
+                                        <td class="p-3">$s = \theta R$</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900">Kecepatan</td>
+                                        <td class="p-3">$v = ds/dt$ (m/s)</td>
+                                        <td class="p-3">$\omega = d\theta/dt$ (rad/s)</td>
+                                        <td class="p-3">$v = \omega R$</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900">Percepatan</td>
+                                        <td class="p-3">$a_t = dv/dt$ (m/s²)</td>
+                                        <td class="p-3">$\alpha = d\omega/dt$ (rad/s²)</td>
+                                        <td class="p-3">$a_t = \alpha R$</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900">Gerak Konstan</td>
+                                        <td class="p-3">GLB: $s = vt$</td>
+                                        <td class="p-3">GMB: $\theta = \omega t$</td>
+                                        <td class="p-3">$v = \frac{2\pi R}{T} = 2\pi R f$</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900">Gerak Dipercepat</td>
+                                        <td class="p-3">$v_t^2 = v_0^2 + 2as$</td>
+                                        <td class="p-3">$\omega_t^2 = \omega_0^2 + 2\alpha\theta$</td>
+                                        <td class="p-3">Jumlah putaran $n = \frac{\theta}{2\pi}$</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- SLIDE 4 -->
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span>
+                                <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                                    Contoh Soal Terbimbing Langkah demi Langkah
+                                </h2>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Konversi rpm pada Kipas Angin</span>
+                            <p class="font-semibold text-slate-900">
+                                Baling-baling kipas berjari-jari $R = 0{,}5\text{ m}$ berputar konstan $120\text{ rpm}$. Hitung kecepatan sudut, frekuensi, periode, dan laju linear ujung baling-baling.
+                            </p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Frekuensi: $f = \frac{120}{60} = \mathbf{2\text{ Hz}}$.</li>
+                                <li>Periode: $T = \frac{1}{f} = \mathbf{0{,}5\text{ s}}$.</li>
+                                <li>Kecepatan sudut: $\omega = 2\pi f = \mathbf{4\pi\text{ rad/s}} \approx 12{,}57\text{ rad/s}$.</li>
+                                <li>Laju linear ujung: $v = \omega R = 4\pi \times 0{,}5 = \mathbf{2\pi\text{ m/s}} \approx 6{,}28\text{ m/s}$.</li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Pengereman Roda (GMBB)</span>
+                            <p class="font-semibold text-slate-900">
+                                Sebuah roda gerinda berputar dengan $\omega_0 = 20\text{ rad/s}$ lalu direm hingga berhenti dalam waktu $5\text{ s}$ dengan perlambatan sudut konstan. Tentukan $\alpha$ dan sudut total $\theta$ yang ditempuh sebelum berhenti.
+                            </p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Diketahui $\omega_0 = 20\text{ rad/s}$, $\omega_t = 0$, $t = 5\text{ s}$.</li>
+                                <li>Dari $\omega_t = \omega_0 + \alpha t$: $0 = 20 + 5\alpha \implies \alpha = \mathbf{-4\text{ rad/s}^2}$.</li>
+                                <li>Sudut tempuh: $\theta = \frac{1}{2}(\omega_0 + \omega_t)t = \frac{1}{2}(20 + 0)(5) = \mathbf{50\text{ rad}} \approx 7{,}96\text{ putaran}$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <!-- SLIDE 5 -->
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span>
+                                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                                    📝 5. Latihan Soal Interaktif (Auto-Koreksi)
+                                </h2>
+                            </div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-1">Soal 1 &middot; Konversi rpm ke rad/s</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah cakram berputar dengan laju $300\text{ rpm}$. Besar kecepatan sudut cakram dalam SI adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q1" value="A" class="accent-blue-600"><span>A. $5\pi\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q1" value="B" class="accent-blue-600"><span>B. $10\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q1" value="C" class="accent-blue-600"><span>C. $20\pi\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q1" value="D" class="accent-blue-600"><span>D. $10\pi\text{ rad/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-1-3-q1" class="mt-3"></div>
+                            </div>
+
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-1">Soal 2 &middot; Hubungan $v = \omega R$</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Titik A berada pada jarak $20\text{ cm}$ dari pusat piringan yang berputar dengan $\omega = 5\text{ rad/s}$. Kelajuan linear titik A adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q2" value="A" class="accent-blue-600"><span>A. $1\text{ m/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q2" value="B" class="accent-blue-600"><span>B. $10\text{ m/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q2" value="C" class="accent-blue-600"><span>C. $25\text{ m/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q2" value="D" class="accent-blue-600"><span>D. $0{,}25\text{ m/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-1-3-q2" class="mt-3"></div>
+                            </div>
+
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-1">Soal 3 &middot; Percepatan Sudut GMBB</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah roda dari keadaan diam dipercepat seragam hingga mencapai kecepatan sudut $18\text{ rad/s}$ dalam $6\text{ s}$. Percepatan sudut roda adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q3" value="A" class="accent-blue-600"><span>A. $2\text{ rad/s}^2$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q3" value="B" class="accent-blue-600"><span>B. $3\text{ rad/s}^2$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q3" value="C" class="accent-blue-600"><span>C. $6\text{ rad/s}^2$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q3" value="D" class="accent-blue-600"><span>D. $12\text{ rad/s}^2$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-1-3-q3" class="mt-3"></div>
+                            </div>
+
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-1">Soal 4 &middot; Sudut Tempuh GMBB</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah turbin mulai dari diam ($\omega_0 = 0$) dengan percepatan sudut konstan $\alpha = 2\text{ rad/s}^2$. Sudut total yang ditempuh selama $4\text{ s}$ adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q4" value="A" class="accent-blue-600"><span>A. $4\text{ rad}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q4" value="B" class="accent-blue-600"><span>B. $8\text{ rad}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q4" value="C" class="accent-blue-600"><span>C. $16\text{ rad}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-1-3-q4" value="D" class="accent-blue-600"><span>D. $32\text{ rad}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-1-3-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-11-1-3-q1": { correct: "D", explanation: "$\\omega = 2\\pi \\times \\frac{300}{60} = 2\\pi(5) = 10\\pi\\text{ rad/s}$." },
+                                "fis-11-1-3-q2": { correct: "A", explanation: "Ubah $R = 20\\text{ cm} = 0{,}2\\text{ m}$. Maka $v = \\omega R = 5 \\times 0{,}2 = 1\\text{ m/s}$." },
+                                "fis-11-1-3-q3": { correct: "B", explanation: "$\\alpha = \\frac{\\omega_t - \\omega_0}{t} = \\frac{18 - 0}{6} = 3\\text{ rad/s}^2$." },
+                                "fis-11-1-3-q4": { correct: "C", explanation: "$\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2 = 0 + \\frac{1}{2}(2)(4^2) = 16\\text{ rad}$." }
+                            };
+
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) {
+                                            renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                        }
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                        <span>&larr;</span> <span>Poin Sebelumnya</span>
+                    </button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                        <span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span>
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1 flex items-center gap-1.5">
+                        <span>📚 Sumber Referensi Kurikulum &amp; Standar:</span>
+                    </p>
+                    <p><strong>Kemendikbudristek RI.</strong> (2024). <em>Kepka BSKAP No. 032/H/KR/2024 tentang Capaian Pembelajaran Fisika Fase F</em>.</p>
+                    <p><strong>Halliday, David, Resnick, Robert, &amp; Walker, Jearl.</strong> (2018). <em>Fundamentals of Physics</em> (11th ed. Extended). John Wiley &amp; Sons. Chapter 10: Rotation.</p>
+                    <p><strong>Serway, Raymond A. &amp; Jewett, John W.</strong> (2018). <em>Physics for Scientists and Engineers with Modern Physics</em> (10th ed.). Cengage Learning.</p>
+                    <p><strong>David Morin.</strong> (2008). <em>Introduction to Classical Mechanics: With Problems and Solutions</em>. Cambridge University Press.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="gerak-parabola-dan-lintasan-peluru.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Sebelumnya: 2. Gerak Parabola</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 3 dari 6</span>
+                    <a href="percepatan-tangensial-dan-sentripetal.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Lanjut: 4. Percepatan Sentripetal &amp; Tangensial &rarr;</a>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20261228"></script>
+
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        });
+    </script>
+</body>
+</html>
