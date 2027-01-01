@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Tumbukan Dua Dimensi (2D) &amp; Sudut Hamburan — Fisika Kelas XI</title>
+    <meta name="description" content="Modul Fisika Kelas XI Bab 5: Kekekalan momentum komponen x dan y pada tumbukan 2D (glancing collision), aturan sudut 90 derajat bola identik, serta tumbukan lalu lintas.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-11" data-bab="momentum-impuls-dan-tumbukan">
+    <div id="header-placeholder"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Bab 5: Momentum, Impuls &amp; Tumbukan</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 4 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">4. Analisis Tumbukan Dua Dimensi (2D) &amp; Sudut Hamburan</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">Menguraikan hukum kekekalan momentum ke sumbu-$x$ dan sumbu-$y$ pada tumbukan miring (<em>glancing collision</em>), membuktikan aturan sudut pisah $90^\circ$ pada bola biliar identik, dan menganalisis tabrakan di persimpangan.</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span></button>
+                    <div class="flex flex-col items-center gap-1"><span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span><div id="slider-dots" class="flex items-center gap-1.5"></div></div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span></button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Kekekalan Momentum per Komponen Sumbu</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Vektor 2D</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 space-y-2">
+                                <strong class="text-blue-900 uppercase text-xs block">Sumbu Horizontal ($x$)</strong>
+                                $$m_1 v_{1x} + m_2 v_{2x} = m_1 v_1' \cos\theta_1 + m_2 v_2' \cos\theta_2$$
+                            </div>
+                            <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-2">
+                                <strong class="text-emerald-900 uppercase text-xs block">Sumbu Vertikal ($y$)</strong>
+                                $$m_1 v_{1y} + m_2 v_{2y} = m_1 v_1' \sin\theta_1 - m_2 v_2' \sin\theta_2$$
+                                <p class="text-[11px] text-slate-600">Bila target diam pada sumbu-$x$, ruas kiri sumbu-$y$ bernilai $0$.</p>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 text-xs sm:text-sm text-indigo-950">
+                            <strong>Teorema Sudut Siku-Siku ($\theta_1 + \theta_2 = 90^\circ$):</strong> Jika dua bola bermassa <strong>identik</strong> ($m_1 = m_2$) dengan bola 2 awalnya diam bertumbukan <strong>lenting sempurna</strong> tak-sentral, maka $\vec{v}_1 = \vec{v}_1' + \vec{v}_2'$ dan $v_1^2 = v_1'^2 + v_2'^2$. Sesuai Teorema Pythagoras, keduanya selalu terhambur <strong>tegak lurus</strong> ($\vec{v}_1' \cdot \vec{v}_2' = 0$).
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Diagram Hamburan Tumbukan Dua Dimensi</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Geometri Vektor SVG</span>
+                        </div>
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 720 260" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="t2-c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#38bdf8"/></marker>
+                                    <marker id="t2-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4ade80"/></marker>
+                                    <marker id="t2-y" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#facc15"/></marker>
+                                </defs>
+                                <!-- x-axis dashed -->
+                                <line x1="60" y1="130" x2="620" y2="130" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+                                <text x="632" y="134" fill="#94a3b8" font-size="11">+x</text>
+                                <!-- Incoming ball 1 -->
+                                <circle cx="115" cy="130" r="14" fill="#38bdf8"/>
+                                <line x1="132" y1="130" x2="250" y2="130" stroke="#38bdf8" stroke-width="3" marker-end="url(#t2-c)"/>
+                                <text x="190" y="114" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">p₁ = m₁v₁</text>
+                                <!-- Target ball 2 at collision -->
+                                <circle cx="280" cy="130" r="14" fill="#facc15" fill-opacity="0.35" stroke="#facc15" stroke-width="2" stroke-dasharray="3,2"/>
+                                <text x="280" y="164" fill="#facc15" font-size="10" text-anchor="middle">m₂ (diam)</text>
+                                <!-- Scattered ball 1 -->
+                                <line x1="288" y1="122" x2="430" y2="50" stroke="#4ade80" stroke-width="3" marker-end="url(#t2-g)"/>
+                                <circle cx="445" cy="42" r="12" fill="#4ade80"/>
+                                <text x="380" y="58" fill="#4ade80" font-size="11" font-weight="bold">p₁' (θ₁)</text>
+                                <!-- Scattered ball 2 -->
+                                <line x1="288" y1="138" x2="395" y2="215" stroke="#facc15" stroke-width="3" marker-end="url(#t2-y)"/>
+                                <circle cx="408" cy="224" r="12" fill="#facc15"/>
+                                <text x="372" y="218" fill="#facc15" font-size="11" font-weight="bold" text-anchor="end">p₂' (θ₂)</text>
+                                <!-- Angles -->
+                                <path d="M 332 130 A 52 52 0 0 0 326 104" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+                                <text x="342" y="116" fill="#4ade80" font-size="10.5">θ₁</text>
+                                <path d="M 326 130 A 46 46 0 0 1 317 156" fill="none" stroke="#facc15" stroke-width="1.5"/>
+                                <text x="332" y="152" fill="#facc15" font-size="10.5">θ₂</text>
+                                <!-- Summary card -->
+                                <rect x="488" y="65" width="212" height="130" rx="12" fill="#1e293b" stroke="#334155"/>
+                                <text x="504" y="92" fill="#f8fafc" font-size="11.5" font-weight="bold">Aturan Khusus:</text>
+                                <text x="504" y="116" fill="#4ade80" font-size="10.5">● m₁ = m₂, lenting sempurna</text>
+                                <text x="504" y="136" fill="#cbd5e1" font-size="10.5">● v₂ awal = 0</text>
+                                <text x="504" y="162" fill="#facc15" font-size="11.5" font-weight="bold">⟹ θ₁ + θ₂ = 90°</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Strategi Tumbukan 2D Berdasarkan Jenis</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Tabel Ringkas</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white"><tr><th class="p-3 font-bold">Skenario 2D</th><th class="p-3 font-bold">Persamaan Utama</th><th class="p-3 font-bold">Hasil Praktis</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">Menyatu tegak lurus (mobil)</td><td class="p-3 font-mono">p_tot = √(pₓ² + pᵧ²)</td><td class="p-3 font-mono">tan θ = pᵧ / pₓ</td></tr>
+                                    <tr class="bg-blue-50/50"><td class="p-3 font-bold text-blue-900">Bola identik (lenting sempurna)</td><td class="p-3 font-mono">v₁² = v₁'² + v₂'²</td><td class="p-3 font-mono">θ₁ + θ₂ = 90°</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">Massa berbeda (hamburan umum)</td><td class="p-3 font-mono">Σpₓ, Σpᵧ, ΣEₖ</td><td class="p-3">Perlu 1 sudut diketahui agar unik</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Soal Terbimbing Langkah demi Langkah</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Tabrakan di Persimpangan Tegak Lurus</span>
+                            <p class="font-semibold text-slate-900">Mobil A ($1\,000\text{ kg}$, $12\text{ m/s}$ ke timur) bertabrakan dan menyatu dengan mobil B ($1\,000\text{ kg}$, $16\text{ m/s}$ ke utara). Tentukan kelajuan dan arah gerak gabungan!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>$p_x = 12\,000\text{ kg}\cdot\text{m/s}$, $p_y = 16\,000\text{ kg}\cdot\text{m/s}$.</li>
+                                <li>$p_{\text{tot}} = \sqrt{12^2 + 16^2} \times 10^3 = 20\,000\text{ kg}\cdot\text{m/s}$.</li>
+                                <li>$v' = \frac{20\,000}{2\,000} = \mathbf{10\text{ m/s}}$, arah $\theta = \arctan\left(\frac{16}{12}\right) \approx \mathbf{53^\circ}$ ke utara dari timur.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Bola Biliar Lenting Sempurna 2D</span>
+                            <p class="font-semibold text-slate-900">Bola biliar A melaju $5\text{ m/s}$ menumbuk lenting sempurna bola B identik yang diam. Bola A menyimpang $37^\circ$ dari arah semula ($\cos 37^\circ = 0{,}8$, $\sin 37^\circ = 0{,}6$). Hitung $v_A'$, $v_B'$, dan $\theta_B$!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Karena massa identik &amp; lenting sempurna: $\theta_B = 90^\circ - 37^\circ = \mathbf{53^\circ}$.</li>
+                                <li>$v_A' = v_A \cos 37^\circ = 5(0{,}8) = \mathbf{4\text{ m/s}}$, $v_B' = v_A \sin 37^\circ = 5(0{,}6) = \mathbf{3\text{ m/s}}$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 5. Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 1 &middot; Prinsip Kekekalan 2D</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Pada tumbukan dua dimensi tanpa gaya luar, hukum kekekalan momentum berlaku secara...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q1" value="A" class="accent-blue-600"><span>A. Hanya pada sumbu-$x$ saja</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q1" value="B" class="accent-blue-600"><span>B. Terpisah dan serentak pada sumbu-$x$ maupun sumbu-$y$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q1" value="C" class="accent-blue-600"><span>C. Hanya berlaku bila energi kinetik kekal</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q1" value="D" class="accent-blue-600"><span>D. Dengan menjumlahkan skalar laju tanpa arah</span></label>
+                                </div>
+                                <div id="feedback-fis-11-5-4-q1" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 2 &middot; Sudut Hamburan Bola Biliar</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Bola A menumbuk lenting sempurna tak-sentral bola B bermassa sama yang awalnya diam. Jika bola A menyimpang $30^\circ$, maka sudut simpangan bola B adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q2" value="A" class="accent-blue-600"><span>A. $30^\circ$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q2" value="B" class="accent-blue-600"><span>B. $45^\circ$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q2" value="C" class="accent-blue-600"><span>C. $90^\circ$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q2" value="D" class="accent-blue-600"><span>D. $60^\circ$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-5-4-q2" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 3 &middot; Momentum Total 2D</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Dua benda bergerak saling tegak lurus dengan momentum $p_x = 3\text{ kg}\cdot\text{m/s}$ dan $p_y = 4\text{ kg}\cdot\text{m/s}$ lalu bertumbukan. Besar momentum total sistem tepat setelah tumbukan adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q3" value="A" class="accent-blue-600"><span>A. $7\text{ kg}\cdot\text{m/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q3" value="B" class="accent-blue-600"><span>B. $1\text{ kg}\cdot\text{m/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q3" value="C" class="accent-blue-600"><span>C. $5\text{ kg}\cdot\text{m/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q3" value="D" class="accent-blue-600"><span>D. $12\text{ kg}\cdot\text{m/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-5-4-q3" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 4 &middot; Arah Gerak Gabungan Simetris</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Dua mobil bermassa sama melaju dengan kelajuan sama ke arah timur dan ke arah utara lalu bertabrakan menyatu. Arah gerak keduanya sesaat setelah tabrakan adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q4" value="A" class="accent-blue-600"><span>A. $45^\circ$ ke utara dari timur (timur laut)</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q4" value="B" class="accent-blue-600"><span>B. Tepat ke arah timur</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q4" value="C" class="accent-blue-600"><span>C. $30^\circ$ ke utara dari timur</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-5-4-q4" value="D" class="accent-blue-600"><span>D. Diam di titik tabrakan</span></label>
+                                </div>
+                                <div id="feedback-fis-11-5-4-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-11-5-4-q1": { correct: "B", explanation: "Momentum adalah vektor sehingga kekekalan berlaku independen pada komponen $x$ dan komponen $y$." },
+                                "fis-11-5-4-q2": { correct: "D", explanation: "Pada massa identik &amp; lenting sempurna dengan target diam, $\\theta_1 + \\theta_2 = 90^\\circ \\implies \\theta_2 = 60^\\circ$." },
+                                "fis-11-5-4-q3": { correct: "C", explanation: "$p_{\\text{tot}} = \\sqrt{3^2 + 4^2} = 5\\text{ kg}\\cdot\\text{m/s}$." },
+                                "fis-11-5-4-q4": { correct: "A", explanation: "Karena $p_x = p_y$, maka $\\tan\\theta = 1 \\implies \\theta = 45^\\circ$ (timur laut)." }
+                            };
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span>Poin Sebelumnya</span></button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span></button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1">📚 Sumber Referensi Kurikulum &amp; Standar:</p>
+                    <p><strong>Kemendikbudristek RI.</strong> (2024). <em>Kepka BSKAP No. 032/H/KR/2024 tentang Capaian Pembelajaran Fisika Fase F</em>.</p>
+                    <p><strong>Halliday, David, Resnick, Robert, &amp; Walker, Jearl.</strong> (2018). <em>Fundamentals of Physics</em> (11th ed. Extended). John Wiley &amp; Sons. Chapter 9.</p>
+                    <p><strong>Serway, Raymond A. &amp; Jewett, John W.</strong> (2018). <em>Physics for Scientists and Engineers with Modern Physics</em> (10th ed.). Cengage Learning.</p>
+                    <p><strong>David Morin.</strong> (2008). <em>Introduction to Classical Mechanics: With Problems and Solutions</em>. Cambridge University Press.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="tumbukan-lenting-dan-koefisien-restitusi.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Sebelumnya: 3. Tumbukan 1D &amp; Restitusi</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 4 dari 6</span>
+                    <a href="konsep-pusat-massa-dan-gerak-roket.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Lanjut: 5. Pusat Massa &amp; Roket &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20261228"></script>
+    <script>window.addEventListener('load',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});</script>
+</body>
+</html>
