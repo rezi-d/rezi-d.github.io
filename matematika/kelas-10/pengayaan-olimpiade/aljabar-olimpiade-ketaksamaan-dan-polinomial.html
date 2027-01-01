@@ -731,7 +731,7 @@
                             </div>
 
                             <p class="text-sm text-slate-600 leading-relaxed">
-                                Uji ketajaman intuisi aljabar Anda dengan 4 butir soal pilihan ganda berstandar seleksi OSN-K. Selesaikan soal secara mandiri, lalu klik <strong>Periksa Seluruh Jawaban</strong> untuk melihat skor otomatis serta pembahasan matematis yang rigor.
+                                Uji ketajaman intuisi aljabar Anda dengan 4 butir soal pilihan ganda berstandar seleksi OSN-K. Selesaikan soal secara mandiri dan pilih salah satu opsi untuk langsung melihat koreksi otomatis serta pembahasan matematis yang rigor.
                             </p>
 
                             <!-- STRATEGI & PANDUAN TAKTIS PENGERJAAN -->
@@ -902,12 +902,7 @@
                                     <div id="feedback-qal4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllAljabarOsnQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-aljabar-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-aljabar-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -1143,6 +1138,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllAljabarOsnQuiz() {
+            const answers = {
+                qal1: { correct: 'D', explanation: 'Berdasarkan ketaksamaan AM-GM: $4x + \\frac{9}{x} \\ge 2\\sqrt{4x \\cdot \\frac{9}{x}} = 2\\sqrt{36} = 2 \\times 6 = \\mathbf{12}$. Kesamaan tercapai saat $4x = \\frac{9}{x} \\iff x^2 = \\frac{9}{4} \\iff x = \\frac{3}{2} > 0$.' },
+                qal2: { correct: 'A', explanation: 'Gunakan Titu\'s Lemma: $\\frac{a^2}{b+c} + \\frac{b^2}{c+a} + \\frac{c^2}{a+b} \\ge \\frac{(a+b+c)^2}{(b+c)+(c+a)+(a+b)} = \\frac{(a+b+c)^2}{2(a+b+c)} = \\frac{a+b+c}{2} = \\frac{6}{2} = \\mathbf{3}$. Nilai tercapai saat $a=b=c=2$.' },
+                qal3: { correct: 'C', explanation: 'Berdasarkan Teorema Vieta: $\\sum \\alpha = 7$ dan $\\sum \\alpha\\beta = 14$. Maka $\\alpha^2 + \\beta^2 + \\gamma^2 = (\\alpha+\\beta+\\gamma)^2 - 2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha) = 7^2 - 2(14) = 49 - 28 = \\mathbf{21}$.' },
+                qal4: { correct: 'B', explanation: 'Berdasarkan Identitas Euler: $x^3 + y^3 + z^3 - 3xyz = (x+y+z)(x^2+y^2+z^2-xy-yz-zx)$. Karena $x+y+z = 0$, maka $x^3 + y^3 + z^3 = 3xyz$. Sehingga $\\frac{x^3 + y^3 + z^3}{3xyz} = \\frac{3xyz}{3xyz} = \\mathbf{1}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-aljabar-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             loadSlideAudio(0, false);

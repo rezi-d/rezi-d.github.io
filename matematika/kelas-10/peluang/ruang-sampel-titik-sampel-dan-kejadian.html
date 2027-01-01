@@ -367,12 +367,7 @@
                                     <div id="feedback-qp4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllPeluangDasarQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-peluang-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-peluang-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -477,6 +472,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllPeluangDasarQuiz() {
+            const answers = {
+                qp1: { correct: 'A', explanation: 'Setiap keping koin memiliki 2 hasil (A, G). Untuk 3 koin: $n(S) = 2^3 = 2 \\times 2 \\times 2 = \\mathbf{8}$ titik sampel.' },
+                qp2: { correct: 'C', explanation: 'Total ruang sampel 2 dadu $n(S) = 36$. Pasangan berjumlah 9 adalah $A = \\{(3,6), (4,5), (5,4), (6,3)\\} \\implies n(A) = 4$. Maka $P(A) = \\frac{4}{36} = \\mathbf{\\frac{1}{9}}$.' },
+                qp3: { correct: 'B', explanation: 'Faktor dari 6 pada dadu adalah $\{1, 2, 3, 6\} \\implies n(A) = 4$. Peluang $P(A) = \\frac{4}{6} = \\frac{2}{3}$. Frekuensi harapan $F_h = 180 \\times \\frac{2}{3} = \\mathbf{120\\text{ kali}}$.' },
+                qp4: { correct: 'D', explanation: 'Total kelereng $n(S) = 5 + 3 + 2 = 10$. Kelereng bukan hijau adalah merah atau biru: $5 + 3 = 8$. Peluangnya $= \\frac{8}{10} = \\mathbf{\\frac{4}{5}}$ (atau $80\\%$, setara $1 - \\frac{2}{10}$).' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-peluang-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             if (typeof renderMathInElement === 'function') {

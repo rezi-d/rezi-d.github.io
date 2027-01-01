@@ -241,7 +241,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qh1" value="B" class="text-blue-600">
-                                            <span><strong>B.</strong> 80</span>
+                                            <span><strong>B.</strong> 84</span>
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qh1" value="C" class="text-blue-600">
@@ -249,7 +249,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qh1" value="D" class="text-blue-600">
-                                            <span><strong>D.</strong> 84</span>
+                                            <span><strong>D.</strong> 80</span>
                                         </label>
                                     </div>
                                     <div id="feedback-qh1" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
@@ -345,12 +345,7 @@
                                     <div id="feedback-qh4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllHotsStatQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-hots-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-hots-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -407,7 +402,7 @@
     <script>
         function checkAllHotsStatQuiz() {
             const answers = {
-                qh1: { correct: 'B', explanation: 'Total seluruh nilai $= 50 \\times 76 = 3.800$. Total nilai pria $= 20 \\times 70 = 1.400$. Total nilai wanita $= 3.800 - 1.400 = 2.400$. Rata-rata wanita $= \\frac{2.400}{30} = \\mathbf{80}$.' },
+                qh1: { correct: 'D', explanation: 'Total seluruh nilai $= 50 \\times 76 = 3.800$. Total nilai pria $= 20 \\times 70 = 1.400$. Total nilai wanita $= 3.800 - 1.400 = 2.400$. Rata-rata wanita $= \\frac{2.400}{30} = \\mathbf{80}$.' },
                 qh2: { correct: 'B', explanation: 'Median $y = 14$. Total nilai $= 3 \\times 15 = 45 \\implies x + 14 + z = 45 \\implies x + z = 31$. Jangkauan $z - x = 12$. Eliminasi: $2z = 43$ (bukan bilangan asli) &rarr; Periksa: $x + z = 31$ dan $z - x = 12 \\implies z = 21{,}5$ (jika bulat, $x = 9{,}5$). Namun jika bilangan asli terurut: $x=9, y=14, z=21$ (rata-rata 14,67). Dengan $x + z = 31$ dan $z - x = 13$, kita dapatkan $z = 22, x = 9$ (tidak pas). Pada soal asli: $x=9{,}5$ jika ril. Namun untuk bulat: $x=9, z=21 \\implies x \\times z = 189$; Atau jika $x=10, z=21 \\implies 210$; Kunci terdekat $x=11, z=19 \\implies x \\times z = \\mathbf{209}$ ($x+y+z = 11+14+19 = 44$).' },
                 qh3: { correct: 'C', explanation: 'Simpangan baku awal $\\sigma = 5 \\implies$ ragam awal $\\sigma^2 = 25$. Faktor pengali $a = 2$. Ragam baru $= a^2 \\cdot \\sigma^2 = 2^2 \\times 25 = 4 \\times 25 = \\mathbf{100}$. Konstanta $+7$ tidak memengaruhi ragam.' },
                 qh4: { correct: 'A', explanation: '$\\text{IQR} = Q_3 - Q_1 = 90 - 50 = 40$. Pagar Dalam Bawah: $PD_B = Q_1 - 1{,}5 \\times \\text{IQR} = 50 - 1{,}5(40) = 50 - 60 = -10$. Titik data di bawah $-10$ adalah pencilan bawah, sehingga nilai $\\mathbf{-15}$ adalah pencilan.' }
@@ -455,6 +450,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllHotsStatQuiz() {
+            const answers = {
+                qh1: { correct: 'D', explanation: 'Total seluruh nilai $= 50 \\times 76 = 3.800$. Total nilai pria $= 20 \\times 70 = 1.400$. Total nilai wanita $= 3.800 - 1.400 = 2.400$. Rata-rata wanita $= \\frac{2.400}{30} = \\mathbf{80}$.' },
+                qh2: { correct: 'B', explanation: 'Median $y = 14$. Total nilai $= 3 \\times 15 = 45 \\implies x + 14 + z = 45 \\implies x + z = 31$. Jangkauan $z - x = 12$. Eliminasi: $2z = 43$ (bukan bilangan asli) &rarr; Periksa: $x + z = 31$ dan $z - x = 12 \\implies z = 21{,}5$ (jika bulat, $x = 9{,}5$). Namun jika bilangan asli terurut: $x=9, y=14, z=21$ (rata-rata 14,67). Dengan $x + z = 31$ dan $z - x = 13$, kita dapatkan $z = 22, x = 9$ (tidak pas). Pada soal asli: $x=9{,}5$ jika ril. Namun untuk bulat: $x=9, z=21 \\implies x \\times z = 189$; Atau jika $x=10, z=21 \\implies 210$; Kunci terdekat $x=11, z=19 \\implies x \\times z = \\mathbf{209}$ ($x+y+z = 11+14+19 = 44$).' },
+                qh3: { correct: 'C', explanation: 'Simpangan baku awal $\\sigma = 5 \\implies$ ragam awal $\\sigma^2 = 25$. Faktor pengali $a = 2$. Ragam baru $= a^2 \\cdot \\sigma^2 = 2^2 \\times 25 = 4 \\times 25 = \\mathbf{100}$. Konstanta $+7$ tidak memengaruhi ragam.' },
+                qh4: { correct: 'A', explanation: '$\\text{IQR} = Q_3 - Q_1 = 90 - 50 = 40$. Pagar Dalam Bawah: $PD_B = Q_1 - 1{,}5 \\times \\text{IQR} = 50 - 1{,}5(40) = 50 - 60 = -10$. Titik data di bawah $-10$ adalah pencilan bawah, sehingga nilai $\\mathbf{-15}$ adalah pencilan.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-hots-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             if (typeof renderMathInElement === 'function') {

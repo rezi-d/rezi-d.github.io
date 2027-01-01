@@ -319,7 +319,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qa3" value="B" class="text-blue-600">
-                                            <span><strong>B.</strong> 36 bilangan</span>
+                                            <span><strong>B.</strong> 60 bilangan</span>
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qa3" value="C" class="text-blue-600">
@@ -327,7 +327,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qa3" value="D" class="text-blue-600">
-                                            <span><strong>D.</strong> 60 bilangan</span>
+                                            <span><strong>D.</strong> 36 bilangan</span>
                                         </label>
                                     </div>
                                     <div id="feedback-qa3" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
@@ -363,12 +363,7 @@
                                     <div id="feedback-qa4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllAturanHitungQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-aturan-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-aturan-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -427,7 +422,7 @@
             const answers = {
                 qa1: { correct: 'C', explanation: 'Setelan lengkap menuntut kemeja DAN celana DAN sepatu &rarr; gunakan aturan perkalian: $5 \\times 3 \\times 2 = \\mathbf{30\\text{ variasi}}$.' },
                 qa2: { correct: 'A', explanation: 'Siswa hanya meminjam 1 buku (opsi alternatif ATAU) &rarr; gunakan aturan penjumlahan: $6 + 4 + 5 = \\mathbf{15\\text{ pilihan buku}}$.' },
-                qa3: { correct: 'B', explanation: 'Isi kotak satuan dulu dengan angka ganjil $\{3, 5, 7\} \\implies 3$ opsi. Lalu kotak ratusan sisa $5 - 1 = 4$ opsi, dan kotak puluhan sisa $3$ opsi. Total: $4 \\times 3 \\times 3 = \\mathbf{36\\text{ bilangan}}$.' },
+                qa3: { correct: 'D', explanation: 'Isi kotak satuan dulu dengan angka ganjil $\{3, 5, 7\} \\implies 3$ opsi. Lalu kotak ratusan sisa $5 - 1 = 4$ opsi, dan kotak puluhan sisa $3$ opsi. Total: $4 \\times 3 \\times 3 = \\mathbf{36\\text{ bilangan}}$.' },
                 qa4: { correct: 'B', explanation: 'Berangkat ada 4 jalur bus. Pulang tidak boleh naik jalur yang sama, tersisa $4 - 1 = 3$ jalur. Rute PP adalah kejadian berseri (pergi DAN pulang): $4 \\times 3 = \\mathbf{12\\text{ cara}}$.' }
             };
 
@@ -473,6 +468,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllAturanHitungQuiz() {
+            const answers = {
+                qa1: { correct: 'C', explanation: 'Setelan lengkap menuntut kemeja DAN celana DAN sepatu &rarr; gunakan aturan perkalian: $5 \\times 3 \\times 2 = \\mathbf{30\\text{ variasi}}$.' },
+                qa2: { correct: 'A', explanation: 'Siswa hanya meminjam 1 buku (opsi alternatif ATAU) &rarr; gunakan aturan penjumlahan: $6 + 4 + 5 = \\mathbf{15\\text{ pilihan buku}}$.' },
+                qa3: { correct: 'D', explanation: 'Isi kotak satuan dulu dengan angka ganjil $\{3, 5, 7\} \\implies 3$ opsi. Lalu kotak ratusan sisa $5 - 1 = 4$ opsi, dan kotak puluhan sisa $3$ opsi. Total: $4 \\times 3 \\times 3 = \\mathbf{36\\text{ bilangan}}$.' },
+                qa4: { correct: 'B', explanation: 'Berangkat ada 4 jalur bus. Pulang tidak boleh naik jalur yang sama, tersisa $4 - 1 = 3$ jalur. Rute PP adalah kejadian berseri (pergi DAN pulang): $4 \\times 3 = \\mathbf{12\\text{ cara}}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-aturan-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             if (typeof renderMathInElement === 'function') {

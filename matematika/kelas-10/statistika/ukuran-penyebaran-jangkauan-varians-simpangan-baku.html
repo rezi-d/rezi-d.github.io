@@ -432,12 +432,7 @@
                                     <div id="feedback-qs4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllSebarQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-sebar-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-sebar-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -542,6 +537,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllSebarQuiz() {
+            const answers = {
+                qs1: { correct: 'D', explanation: '$Q_d = \\frac{1}{2}(Q_3 - Q_1) = \\frac{1}{2}(85 - 45) = \\frac{1}{2}(40) = \\mathbf{20}$.' },
+                qs2: { correct: 'B', explanation: 'Rata-rata $\\bar{x} = \\frac{2 + 3 + 6 + 8 + 11}{5} = \\frac{30}{5} = 6$. Simpangan mutlak: $|2-6| + |3-6| + |6-6| + |8-6| + |11-6| = 4 + 3 + 0 + 2 + 5 = 14$. Maka $SR = \\frac{14}{5} = \\mathbf{2{,}8}$.' },
+                qs3: { correct: 'C', explanation: 'Rata-rata $\\bar{x} = 7$. Kuadrat deviasi: $(5-7)^2 + (6-7)^2 + (7-7)^2 + (8-7)^2 + (9-7)^2 = 4 + 1 + 0 + 1 + 4 = 10$. Ragam populasi $\\sigma^2 = \\frac{10}{5} = \\mathbf{2{,}0}$.' },
+                qs4: { correct: 'A', explanation: 'Simpangan baku adalah akar kuadrat dari ragam: $\\sigma = \\sqrt{\\sigma^2} = \\sqrt{36\\text{ cm}^2} = \\mathbf{6\\text{ cm}}$. Satuan ukuran kembali linier (cm).' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-sebar-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             if (typeof renderMathInElement === 'function') {

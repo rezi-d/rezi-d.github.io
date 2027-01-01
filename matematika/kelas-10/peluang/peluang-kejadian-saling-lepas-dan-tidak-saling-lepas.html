@@ -362,12 +362,7 @@
                                     <div id="feedback-ql4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllSalingLepasQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-lepas-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-lepas-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -472,6 +467,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllSalingLepasQuiz() {
+            const answers = {
+                ql1: { correct: 'D', explanation: 'Kejadian berjumlah 5 adalah $\{(1,4),(2,3),(3,2),(4,1)\} \\implies 4$ cara. Kejadian berjumlah 10 adalah $\{(4,6),(5,5),(6,4)\} \\implies 3$ cara. Dua dadu mustahil sekaligus berjumlah 5 dan 10 (saling lepas). Peluangnya $= \\frac{4 + 3}{36} = \\mathbf{\\frac{7}{36}}$.' },
+                ql2: { correct: 'B', explanation: 'Karena terdapat kartu yang sekaligus bernilai As dan berwarna merah (yaitu As Hati dan As Wajik), maka irisan keduanya tidak kosong ($A \\cap B \\neq \\emptyset$), sehingga berstatus **tidak saling lepas**.' },
+                ql3: { correct: 'C', explanation: 'Sebuah kartu tidak mungkin sekaligus bernomor 10 dan bernilai Jack $\\implies$ saling lepas. Peluang $= \\frac{4}{52} + \\frac{4}{52} = \\frac{8}{52} = \\mathbf{\\frac{2}{13}}$.' },
+                ql4: { correct: 'A', explanation: 'Ganjil: $\{1, 3, 5, 7, 9\} \\implies n(A) = 5$. Prima: $\{2, 3, 5, 7\} \\implies n(B) = 4$. Irisan ganjil dan prima: $\{3, 5, 7\} \\implies n(A \\cap B) = 3$. Peluangnya $= \\frac{5 + 4 - 3}{10} = \\frac{6}{10} = \\mathbf{\\frac{3}{5}}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-lepas-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             if (typeof renderMathInElement === 'function') {

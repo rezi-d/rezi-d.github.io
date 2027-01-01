@@ -593,9 +593,7 @@
         </div>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="button" onclick="checkOsnQuiz()" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition shadow-xs flex items-center gap-2">
-                <span>✓</span> Periksa Seluruh Jawaban Kuis
-            </button>
+            <span class="text-xs text-slate-600 font-medium">Auto-koreksi aktif — pembahasan lengkap muncul otomatis setelah semua soal dijawab.</span>
             <button type="button" onclick="resetOsnQuiz()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
                 Ulangi Kuis
             </button>
@@ -802,6 +800,35 @@ document.addEventListener('DOMContentLoaded', function() {
                         if (card) {
                             card.classList.remove('border-emerald-300', 'bg-emerald-50/20');
                             card.classList.add('border-rose-300', 'bg-rose-50/20');
+                        }
+                    }
+                }
+                            const totalKeys = Object.keys(osnKeys);
+                const allAnswered = totalKeys.every(k => form.querySelector('input[name="' + k + '"]:checked'));
+                if (allAnswered) {
+                    let sc = 0;
+                    for (const k of totalKeys) { const ch = form.querySelector('input[name="' + k + '"]:checked'); if (ch && ch.value === osnKeys[k]) sc++; }
+                    const pct = Math.round((sc / totalKeys.length) * 100);
+                    const resultBox = document.getElementById('quiz-result');
+                    const banner = document.getElementById('quiz-score-banner');
+                    const title = document.getElementById('quiz-score-title');
+                    const badge = document.getElementById('quiz-score-badge');
+                    const desc = document.getElementById('quiz-score-desc');
+                    if (resultBox) {
+                        resultBox.classList.remove('hidden');
+                        if (pct >= 75) {
+                            if (banner) banner.className = "p-5 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-950 shadow-xs";
+                            if (title) { title.className = "font-bold text-base sm:text-lg text-emerald-900"; title.innerHTML = '🎉 Luar Biasa! Skor Anda: ' + pct + '% (' + sc + '/' + totalKeys.length + ')'; }
+                            if (badge) { badge.className = "px-3 py-1 rounded-full bg-emerald-200 text-emerald-800 text-xs font-bold"; badge.textContent = "Lolos Kualifikasi OSN-K"; }
+                            if (desc) desc.textContent = "Pemahaman konsep Anda sudah sangat matang dan siap bersaing di tingkat olimpiade sains!";
+                        } else {
+                            if (banner) banner.className = "p-5 rounded-2xl border border-amber-300 bg-amber-50 text-amber-950 shadow-xs";
+                            if (title) { title.className = "font-bold text-base sm:text-lg text-amber-900"; title.innerHTML = 'Skor Anda: ' + pct + '% (' + sc + '/' + totalKeys.length + ')'; }
+                            if (badge) { badge.className = "px-3 py-1 rounded-full bg-amber-200 text-amber-800 text-xs font-bold"; badge.textContent = "Perlu Review Konsep"; }
+                            if (desc) desc.textContent = "Pelajari kembali langkah eliminasi dan rumus analitis pada pembahasan di bawah ini.";
+                        }
+                        if (typeof renderMathInElement === 'function') {
+                            renderMathInElement(resultBox, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
                         }
                     }
                 }

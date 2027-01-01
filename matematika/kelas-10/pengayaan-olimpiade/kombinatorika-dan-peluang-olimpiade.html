@@ -428,12 +428,7 @@
                                     <div id="feedback-qkom4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllKombinOsnQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-kombin-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-kombin-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -669,6 +664,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllKombinOsnQuiz() {
+            const answers = {
+                qkom1: { correct: 'B', explanation: 'Berdasarkan Generalized Pigeonhole Principle: $N = 25$ mahasiswa ditempatkan ke dalam $k = 7$ hari sarang. Jumlah minimal yang terjamin $= \\lceil \\frac{25}{7} \\rceil = \\lceil 3{,}57 \\rceil = \\mathbf{4\\text{ orang}}$.' },
+                qkom2: { correct: 'A', explanation: 'Gunakan metode Stars and Bars untuk solusi bilangan bulat non-negatif ($n=8, k=3$): $\\binom{n + k - 1}{k - 1} = \\binom{8 + 3 - 1}{3 - 1} = \\binom{10}{2} = \\frac{10 \\times 9}{2} = \\mathbf{45}$.' },
+                qkom3: { correct: 'D', explanation: 'Pengacakan total kado 4 orang adalah derangement $D_4$. $D_4 = 4! \\left(1 - \\frac{1}{1!} + \\frac{1}{2!} - \\frac{1}{3!} + \\frac{1}{4!}\\right) = 24 \\left(0 + \\frac{1}{2} - \\frac{1}{6} + \\frac{1}{24}\\right) = 24 \\times \\frac{9}{24} = \\mathbf{9}$.' },
+                qkom4: { correct: 'C', explanation: 'Lintasan dari $(0,0)$ ke $(4,4)$ membutuhkan tepat 4 langkah ke kanan ($R$) dan 4 langkah ke atas ($U$). Total permutasi dengan elemen berulang: $\\binom{4 + 4}{4} = \\binom{8}{4} = \\frac{8 \\times 7 \\times 6 \\times 5}{4 \\times 3 \\times 2 \\times 1} = \\mathbf{70}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-kombin-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             loadSlideAudio(0, false);

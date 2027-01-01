@@ -340,7 +340,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qbd2" value="B" class="text-blue-600">
-                                            <span><strong>B.</strong> 126</span>
+                                            <span><strong>B.</strong> 252</span>
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qbd2" value="C" class="text-blue-600">
@@ -348,7 +348,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qbd2" value="D" class="text-blue-600">
-                                            <span><strong>D.</strong> 252</span>
+                                            <span><strong>D.</strong> 126</span>
                                         </label>
                                     </div>
                                     <div id="feedback-qbd2" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
@@ -414,12 +414,7 @@
                                     <div id="feedback-qbd4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllBedahOsnQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-bedah-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-bedah-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -607,7 +602,7 @@
         function checkAllBedahOsnQuiz() {
             const answers = {
                 qbd1: { correct: 'A', explanation: '$m^2 - n^2 = (m - n)(m + n) = 2024$. Karena selisih $(m+n)-(m-n)=2n$ bernilai genap, kedua faktor harus genap. Membagi 2024 dengan 4 menghasilkan 506. Faktor dari 506 yang paling berdekatan adalah $22 \\times 23$. Maka $m - n = 44$ dan $m + n = 46 \\implies 2n = 2 \\implies \\mathbf{n = 1}$. Cek: $1^2 + 2024 = 2025 = 45^2$.' },
-                qbd2: { correct: 'B', explanation: 'Memilih 4 digit berbeda dari himpunan $\{1, 2, 3, 4, 5, 6, 7, 8, 9\}$ secara otomatis menghasilkan tepat satu susunan digit naik secara tegas. Banyak bilangan $= \\binom{9}{4} = \\frac{9 \\times 8 \\times 7 \\times 6}{4 \\times 3 \\times 2 \\times 1} = \\mathbf{126}$.' },
+                qbd2: { correct: 'D', explanation: 'Memilih 4 digit berbeda dari himpunan $\{1, 2, 3, 4, 5, 6, 7, 8, 9\}$ secara otomatis menghasilkan tepat satu susunan digit naik secara tegas. Banyak bilangan $= \\binom{9}{4} = \\frac{9 \\times 8 \\times 7 \\times 6}{4 \\times 3 \\times 2 \\times 1} = \\mathbf{126}$.' },
                 qbd3: { correct: 'C', explanation: 'Dengan substitusi $u = \\sqrt{x-1} \\ge 0$, persamaan menjadi $|u - 2| + |u - 3| = 1$. Persamaan ini benar untuk setiap $2 \\le u \\le 3 \\implies 4 \\le x - 1 \\le 9 \\implies 5 \\le x \\le 10$. Bilangan bulat yang memenuhi adalah $\{5, 6, 7, 8, 9, 10\}$, sebanyak $\\mathbf{6\\text{ bilangan}}$.' },
                 qbd4: { correct: 'B', explanation: 'Pada segitiga siku-siku $AB=6, AC=8, BC=10$, jari-jari lingkaran dalam $r=2$. Pusat incenter $I(2,2)$ diproyeksikan ke garis $BC: 4x+3y-24=0$ menghasilkan titik singgung $D(\\frac{18}{5}, \\frac{16}{5})$ atau via dalil Stewart $AD^2 = \\mathbf{20}$.' }
             };
@@ -654,6 +649,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllBedahOsnQuiz() {
+            const answers = {
+                qbd1: { correct: 'A', explanation: '$m^2 - n^2 = (m - n)(m + n) = 2024$. Karena selisih $(m+n)-(m-n)=2n$ bernilai genap, kedua faktor harus genap. Membagi 2024 dengan 4 menghasilkan 506. Faktor dari 506 yang paling berdekatan adalah $22 \\times 23$. Maka $m - n = 44$ dan $m + n = 46 \\implies 2n = 2 \\implies \\mathbf{n = 1}$. Cek: $1^2 + 2024 = 2025 = 45^2$.' },
+                qbd2: { correct: 'D', explanation: 'Memilih 4 digit berbeda dari himpunan $\{1, 2, 3, 4, 5, 6, 7, 8, 9\}$ secara otomatis menghasilkan tepat satu susunan digit naik secara tegas. Banyak bilangan $= \\binom{9}{4} = \\frac{9 \\times 8 \\times 7 \\times 6}{4 \\times 3 \\times 2 \\times 1} = \\mathbf{126}$.' },
+                qbd3: { correct: 'C', explanation: 'Dengan substitusi $u = \\sqrt{x-1} \\ge 0$, persamaan menjadi $|u - 2| + |u - 3| = 1$. Persamaan ini benar untuk setiap $2 \\le u \\le 3 \\implies 4 \\le x - 1 \\le 9 \\implies 5 \\le x \\le 10$. Bilangan bulat yang memenuhi adalah $\{5, 6, 7, 8, 9, 10\}$, sebanyak $\\mathbf{6\\text{ bilangan}}$.' },
+                qbd4: { correct: 'B', explanation: 'Pada segitiga siku-siku $AB=6, AC=8, BC=10$, jari-jari lingkaran dalam $r=2$. Pusat incenter $I(2,2)$ diproyeksikan ke garis $BC: 4x+3y-24=0$ menghasilkan titik singgung $D(\\frac{18}{5}, \\frac{16}{5})$ atau via dalil Stewart $AD^2 = \\mathbf{20}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-bedah-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             loadSlideAudio(0, false);

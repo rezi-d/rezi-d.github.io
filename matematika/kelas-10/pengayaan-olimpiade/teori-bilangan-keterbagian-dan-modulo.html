@@ -341,7 +341,7 @@
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qtb1" value="A" class="text-blue-600">
-                                            <span><strong>A.</strong> 1</span>
+                                            <span><strong>A.</strong> 7</span>
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qtb1" value="B" class="text-blue-600">
@@ -349,7 +349,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qtb1" value="C" class="text-blue-600">
-                                            <span><strong>C.</strong> 7</span>
+                                            <span><strong>C.</strong> 1</span>
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qtb1" value="D" class="text-blue-600">
@@ -449,12 +449,7 @@
                                     <div id="feedback-qtb4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllBilanganOsnQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-bilangan-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-bilangan-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -642,7 +637,7 @@
         // LOGIKA KUIS EVALUASI OSN-K TEORI BILANGAN
         function checkAllBilanganOsnQuiz() {
             const answers = {
-                qtb1: { correct: 'A', explanation: 'Pola siklis pangkat 7 modulo 10 berulang setiap periode 4: $7^1 \\equiv 7, 7^2 \\equiv 9, 7^3 \\equiv 3, 7^4 \\equiv 1 \\pmod{10}$. Karena $2024 = 4 \\times 506$ habis dibagi 4, maka $7^{2024} \\equiv 7^4 \\equiv \\mathbf{1} \\pmod{10}$.' },
+                qtb1: { correct: 'C', explanation: 'Pola siklis pangkat 7 modulo 10 berulang setiap periode 4: $7^1 \\equiv 7, 7^2 \\equiv 9, 7^3 \\equiv 3, 7^4 \\equiv 1 \\pmod{10}$. Karena $2024 = 4 \\times 506$ habis dibagi 4, maka $7^{2024} \\equiv 7^4 \\equiv \\mathbf{1} \\pmod{10}$.' },
                 qtb2: { correct: 'D', explanation: 'Berdasarkan Teorema Kecil Fermat, karena 11 adalah bilangan prima dan $\\gcd(3, 11) = 1$, maka $3^{11 - 1} = 3^{10} \\equiv 1 \\pmod{11}$. Maka $3^{102} = (3^{10})^{10} \\times 3^2 \\equiv 1^{10} \\times 9 = \\mathbf{9} \\pmod{11}$.' },
                 qtb3: { correct: 'A', explanation: 'Sederhanakan persamaan $5x + 7y = 100$ ke modulo 7: $5x \\equiv 100 \\equiv 2 \\pmod 7 \\iff -2x \\equiv 2 \\pmod 7 \\iff x \\equiv -1 \\equiv 6 \\pmod 7$. Bilangan bulat positif terkecil $x = 6$, sehingga $5(6) + 7y = 100 \\iff 30 + 7y = 100 \\iff 7y = 70 \\iff y = 10$. Pasangannya adalah $\\mathbf{(6, 10)}$.' },
                 qtb4: { correct: 'B', explanation: 'Dengan Algoritma Euclid: $2024 = 2 \\times 720 + 584$; $720 = 1 \\times 584 + 136$; $584 = 4 \\times 136 + 40$; $136 = 3 \\times 40 + 16$; $40 = 2 \\times 16 + 8$; $16 = 2 \\times 8 + 0$. Sisa terakhir bukan nol adalah $\\mathbf{8}$.' }
@@ -690,6 +685,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllBilanganOsnQuiz() {
+            const answers = {
+                qtb1: { correct: 'C', explanation: 'Pola siklis pangkat 7 modulo 10 berulang setiap periode 4: $7^1 \\equiv 7, 7^2 \\equiv 9, 7^3 \\equiv 3, 7^4 \\equiv 1 \\pmod{10}$. Karena $2024 = 4 \\times 506$ habis dibagi 4, maka $7^{2024} \\equiv 7^4 \\equiv \\mathbf{1} \\pmod{10}$.' },
+                qtb2: { correct: 'D', explanation: 'Berdasarkan Teorema Kecil Fermat, karena 11 adalah bilangan prima dan $\\gcd(3, 11) = 1$, maka $3^{11 - 1} = 3^{10} \\equiv 1 \\pmod{11}$. Maka $3^{102} = (3^{10})^{10} \\times 3^2 \\equiv 1^{10} \\times 9 = \\mathbf{9} \\pmod{11}$.' },
+                qtb3: { correct: 'A', explanation: 'Sederhanakan persamaan $5x + 7y = 100$ ke modulo 7: $5x \\equiv 100 \\equiv 2 \\pmod 7 \\iff -2x \\equiv 2 \\pmod 7 \\iff x \\equiv -1 \\equiv 6 \\pmod 7$. Bilangan bulat positif terkecil $x = 6$, sehingga $5(6) + 7y = 100 \\iff 30 + 7y = 100 \\iff 7y = 70 \\iff y = 10$. Pasangannya adalah $\\mathbf{(6, 10)}$.' },
+                qtb4: { correct: 'B', explanation: 'Dengan Algoritma Euclid: $2024 = 2 \\times 720 + 584$; $720 = 1 \\times 584 + 136$; $584 = 4 \\times 136 + 40$; $136 = 3 \\times 40 + 16$; $40 = 2 \\times 16 + 8$; $16 = 2 \\times 8 + 0$. Sisa terakhir bukan nol adalah $\\mathbf{8}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-bilangan-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             loadSlideAudio(0, false);

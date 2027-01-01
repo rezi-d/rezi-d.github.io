@@ -330,7 +330,7 @@
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qsm2" value="A" class="text-blue-600">
-                                            <span><strong>A.</strong> 0</span>
+                                            <span><strong>A.</strong> Bergantung pada $p$</span>
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qsm2" value="B" class="text-blue-600">
@@ -342,7 +342,7 @@
                                         </label>
                                         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50/50 cursor-pointer transition">
                                             <input type="radio" name="opt_qsm2" value="D" class="text-blue-600">
-                                            <span><strong>D.</strong> Bergantung pada $p$</span>
+                                            <span><strong>D.</strong> 0</span>
                                         </label>
                                     </div>
                                     <div id="feedback-qsm2" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
@@ -408,12 +408,7 @@
                                     <div id="feedback-qsm4" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
                                 </div>
 
-                                <div class="flex items-center justify-between pt-2">
-                                    <button type="button" onclick="checkAllSimulasiOsnQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">
-                                        Periksa Seluruh Jawaban
-                                    </button>
-                                    <span id="quiz-simulasi-score" class="text-xs font-bold text-slate-700"></span>
-                                </div>
+                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500"><span>Klik salah satu pilihan untuk melihat koreksi instan.</span><span id="quiz-simulasi-score" class="font-bold text-slate-700"></span></div>
                             </form>
                         </div>
                     </section>
@@ -602,7 +597,7 @@
         function checkAllSimulasiOsnQuiz() {
             const answers = {
                 qsm1: { correct: 'C', explanation: 'Dua petak sudut berhadapan memiliki warna yang sama (misal keduanya putih). Sisa petak: 32 hitam dan 30 putih. Karena setiap domino $1 \\times 2$ wajib menutup 1 hitam dan 1 putih, maka mustahil 31 domino menutup papan tersebut. Jawabannya adalah $\\mathbf{0\\text{ (Mustahil ditutup)}}$.' },
-                qsm2: { correct: 'A', explanation: 'Faktorkan $p^2 - 1 = (p - 1)(p + 1)$. Karena $p > 3$ prima ganjil, $p-1$ dan $p+1$ adalah dua bilangan genap berurutan, salah satunya habis dibagi 4, sehingga hasil kalinya habis dibagi $2 \\times 4 = 8$. Selain itu, di antara tiga bilangan berurutan $p-1, p, p+1$, pasti ada satu yang habis dibagi 3. Karena $p$ prima $>3$, maka 3 membagi $(p-1)(p+1)$. Akibatnya $24 \\mid (p^2 - 1) \\implies (p^2 - 1) \\equiv \\mathbf{0} \\pmod{24}$.' },
+                qsm2: { correct: 'D', explanation: 'Faktorkan $p^2 - 1 = (p - 1)(p + 1)$. Karena $p > 3$ prima ganjil, $p-1$ dan $p+1$ adalah dua bilangan genap berurutan, salah satunya habis dibagi 4, sehingga hasil kalinya habis dibagi $2 \\times 4 = 8$. Selain itu, di antara tiga bilangan berurutan $p-1, p, p+1$, pasti ada satu yang habis dibagi 3. Karena $p$ prima $>3$, maka 3 membagi $(p-1)(p+1)$. Akibatnya $24 \\mid (p^2 - 1) \\implies (p^2 - 1) \\equiv \\mathbf{0} \\pmod{24}$.' },
                 qsm3: { correct: 'A', explanation: 'Dalam turnamen round-robin 10 peserta di mana setiap pasang bermain tepat sekali, banyaknya pertandingan sama dengan memilih 2 orang dari 10: $\\binom{10}{2} = \\frac{10 \\times 9}{2} = \\mathbf{45\\text{ pertandingan}}$.' },
                 qsm4: { correct: 'B', explanation: 'Rasionalkan suku pecahan: $\\frac{1}{\\sqrt{k} + \\sqrt{k+1}} = \\frac{\\sqrt{k+1} - \\sqrt{k}}{(k+1) - k} = \\sqrt{k+1} - \\sqrt{k}$. Deret teleskopik: $(\\sqrt{2} - \\sqrt{1}) + (\\sqrt{3} - \\sqrt{2}) + \\dots + (\\sqrt{100} - \\sqrt{99}) = \\sqrt{100} - \\sqrt{1} = 10 - 1 = \\mathbf{9}$.' }
             };
@@ -649,6 +644,51 @@
                 });
             }
         }
+
+        // Auto-koreksi instan saat opsi dipilih
+        (function bindAutoQuiz_checkAllSimulasiOsnQuiz() {
+            const answers = {
+                qsm1: { correct: 'C', explanation: 'Dua petak sudut berhadapan memiliki warna yang sama (misal keduanya putih). Sisa petak: 32 hitam dan 30 putih. Karena setiap domino $1 \\times 2$ wajib menutup 1 hitam dan 1 putih, maka mustahil 31 domino menutup papan tersebut. Jawabannya adalah $\\mathbf{0\\text{ (Mustahil ditutup)}}$.' },
+                qsm2: { correct: 'D', explanation: 'Faktorkan $p^2 - 1 = (p - 1)(p + 1)$. Karena $p > 3$ prima ganjil, $p-1$ dan $p+1$ adalah dua bilangan genap berurutan, salah satunya habis dibagi 4, sehingga hasil kalinya habis dibagi $2 \\times 4 = 8$. Selain itu, di antara tiga bilangan berurutan $p-1, p, p+1$, pasti ada satu yang habis dibagi 3. Karena $p$ prima $>3$, maka 3 membagi $(p-1)(p+1)$. Akibatnya $24 \\mid (p^2 - 1) \\implies (p^2 - 1) \\equiv \\mathbf{0} \\pmod{24}$.' },
+                qsm3: { correct: 'A', explanation: 'Dalam turnamen round-robin 10 peserta di mana setiap pasang bermain tepat sekali, banyaknya pertandingan sama dengan memilih 2 orang dari 10: $\\binom{10}{2} = \\frac{10 \\times 9}{2} = \\mathbf{45\\text{ pertandingan}}$.' },
+                qsm4: { correct: 'B', explanation: 'Rasionalkan suku pecahan: $\\frac{1}{\\sqrt{k} + \\sqrt{k+1}} = \\frac{\\sqrt{k+1} - \\sqrt{k}}{(k+1) - k} = \\sqrt{k+1} - \\sqrt{k}$. Deret teleskopik: $(\\sqrt{2} - \\sqrt{1}) + (\\sqrt{3} - \\sqrt{2}) + \\dots + (\\sqrt{100} - \\sqrt{99}) = \\sqrt{100} - \\sqrt{1} = 10 - 1 = \\mathbf{9}$.' }
+            };
+            const keys = Object.keys(answers);
+            const total = keys.length;
+            function updateLiveScore() {
+                let answered = 0, score = 0;
+                for (const k of keys) {
+                    const sel = document.querySelector('input[name="opt_' + k + '"]:checked');
+                    if (sel) {
+                        answered++;
+                        if (sel.value === answers[k].correct) score++;
+                    }
+                }
+                const el = document.getElementById('quiz-simulasi-score');
+                if (el && answered > 0) el.textContent = 'Skor Sementara: ' + score + ' / ' + total + ' (' + answered + '/' + total + ' dijawab)';
+            }
+            for (const qKey of keys) {
+                document.getElementsByName('opt_' + qKey).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const badge = document.getElementById('badge-' + qKey);
+                        const feedback = document.getElementById('feedback-' + qKey);
+                        if (badge) badge.classList.remove('hidden');
+                        if (feedback) feedback.classList.remove('hidden');
+                        if (radio.value === answers[qKey].correct) {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800'; badge.textContent = 'Benar (+1)'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200'; feedback.innerHTML = '<strong>Jawaban Tepat!</strong> ' + answers[qKey].explanation; }
+                        } else {
+                            if (badge) { badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800'; badge.textContent = 'Kurang Tepat'; }
+                            if (feedback) { feedback.className = 'text-xs p-3 rounded-xl leading-relaxed bg-rose-50 text-rose-900 border border-rose-200'; feedback.innerHTML = '<strong>Kunci Jawaban: ' + answers[qKey].correct + '.</strong> ' + answers[qKey].explanation; }
+                        }
+                        updateLiveScore();
+                        if (feedback && typeof renderMathInElement === 'function') {
+                            renderMathInElement(feedback, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+                        }
+                    });
+                });
+            }
+        })();
 
         window.addEventListener('load', () => {
             loadSlideAudio(0, false);
