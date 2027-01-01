@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsep Daya Rata-Rata, Daya Sesaat &amp; Efisiensi Mekanis — Fisika Kelas XI</title>
+    <meta name="description" content="Modul Fisika Kelas XI Bab 4: Perhitungan daya rata-rata (W/t), daya sesaat (F·v), satuan watt dan kilowatt-jam (kWh), serta analisis efisiensi konversi energi mesin.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-11" data-bab="usaha-energi-dan-daya">
+    <div id="header-placeholder"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Bab 4: Usaha, Energi &amp; Daya</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 5 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">5. Konsep Daya Rata-Rata, Daya Sesaat &amp; Efisiensi Mekanis</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">Mengukur laju transfer energi dalam bentuk daya rata-rata ($P = W/\Delta t$) dan daya sesaat ($P = \vec{F}\cdot\vec{v}$), konversi satuan praktis (W, hp, kWh), serta efisiensi mesin ($\eta$).</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span></button>
+                    <div class="flex flex-col items-center gap-1"><span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span><div id="slider-dots" class="flex items-center gap-1.5"></div></div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span></button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Daya Rata-Rata, Daya Sesaat &amp; Efisiensi</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Rumus Inti</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 space-y-2">
+                                <strong class="text-blue-900 uppercase text-xs block">Daya Rata-Rata</strong>
+                                $$P_{\text{rata}} = \frac{W}{\Delta t} = \frac{\Delta E}{\Delta t}$$
+                                <p class="text-[11px] text-slate-600">Satuan SI: watt ($1\text{ W} = 1\text{ J/s}$).</p>
+                            </div>
+                            <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-2">
+                                <strong class="text-emerald-900 uppercase text-xs block">Daya Sesaat</strong>
+                                $$P = \frac{dW}{dt} = \vec{F}\cdot\vec{v} = Fv\cos\theta$$
+                                <p class="text-[11px] text-slate-600">Menjelaskan hubungan torsi/gaya dan kecepatan konstan mesin.</p>
+                            </div>
+                            <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-2">
+                                <strong class="text-indigo-900 uppercase text-xs block">Efisiensi Mesin ($\eta$)</strong>
+                                $$\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \times 100\% = \frac{W_{\text{out}}}{W_{\text{in}}} \times 100\%$$
+                                <p class="text-[11px] text-slate-600">Mesin nyata selalu memiliki $\eta &lt; 100\%$ akibat gesekan &amp; kalor.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700">
+                            <strong>Satuan Energi vs Daya:</strong> Jangan tertukar! <em>Watt</em> (W) dan <em>horsepower</em> ($1\text{ hp} \approx 746\text{ W}$) adalah satuan <strong>daya</strong>. Sementara <em>kilowatt-jam</em> ($1\text{ kWh} = 1000\text{ J/s} \times 3600\text{ s} = 3{,}6 \times 10^6\text{ J}$) adalah satuan <strong>energi</strong> (digunakan pada meteran listrik PLN).
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Diagram Sankey Aliran Daya &amp; Rugi-Rugi Mesin</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Visualisasi Efisiensi SVG</span>
+                        </div>
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 720 220" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Input flow -->
+                                <rect x="40" y="62" width="180" height="84" rx="10" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/>
+                                <text x="130" y="98" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">Daya Input (P_in)</text>
+                                <text x="130" y="120" fill="#bfdbfe" font-size="11" text-anchor="middle">100%  (misal 2.000 W)</text>
+                                <!-- Machine block -->
+                                <rect x="275" y="48" width="150" height="112" rx="14" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+                                <text x="350" y="98" fill="#facc15" font-size="13" font-weight="bold" text-anchor="middle">MESIN /</text>
+                                <text x="350" y="118" fill="#facc15" font-size="13" font-weight="bold" text-anchor="middle">MOTOR</text>
+                                <!-- Connector in -->
+                                <path d="M 220 104 L 275 104" stroke="#60a5fa" stroke-width="18"/>
+                                <!-- Useful output path -->
+                                <path d="M 425 84 L 495 84" stroke="#4ade80" stroke-width="14"/>
+                                <rect x="495" y="44" width="185" height="68" rx="10" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+                                <text x="587" y="74" fill="#bbf7d0" font-size="12" font-weight="bold" text-anchor="middle">Daya Output (P_out)</text>
+                                <text x="587" y="94" fill="#4ade80" font-size="11" text-anchor="middle">75% berguna (1.500 W)</text>
+                                <!-- Heat loss path -->
+                                <path d="M 425 136 Q 460 136 475 166 L 495 166" fill="none" stroke="#f87171" stroke-width="9"/>
+                                <rect x="495" y="132" width="185" height="62" rx="10" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+                                <text x="587" y="160" fill="#fecaca" font-size="11.5" font-weight="bold" text-anchor="middle">Rugi Daya (P_loss)</text>
+                                <text x="587" y="179" fill="#f87171" font-size="10.5" text-anchor="middle">25% kalor &amp; gesek (500 W)</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Perbandingan Daya &amp; Efisiensi Berbagai Sistem Nyata</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Data Rekayasa</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white"><tr><th class="p-3 font-bold">Sistem / Perangkat</th><th class="p-3 font-bold">Kisaran Daya</th><th class="p-3 font-bold">Efisiensi Tipikal ($\eta$)</th><th class="p-3 font-bold">Rugi Energi Utama</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">Lampu Pijar</td><td class="p-3 font-mono">40–100 W</td><td class="p-3 font-mono">~5–10%</td><td class="p-3">Radiasi panas inframerah</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">Mesin Bensin Mobil</td><td class="p-3 font-mono">60–150 kW</td><td class="p-3 font-mono">~25–30%</td><td class="p-3">Gas buang panas &amp; gesekan piston</td></tr>
+                                    <tr class="bg-blue-50/50"><td class="p-3 font-bold text-blue-900">Motor Listrik Industri</td><td class="p-3 font-mono">1–500 kW</td><td class="p-3 font-mono font-bold text-emerald-700">~85–95%</td><td class="p-3">Rugi Joule kumparan ($I^2R$)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">Turbin Air (PLTA)</td><td class="p-3 font-mono">1–500 MW</td><td class="p-3 font-mono font-bold text-emerald-700">~85–90%</td><td class="p-3">Turbulensi aliran &amp; bantalan poros</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Soal Terbimbing Langkah demi Langkah</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Daya Pompa Air dengan Efisiensi</span>
+                            <p class="font-semibold text-slate-900">Sebuah pompa listrik berdaya input $1\,000\text{ W}$ dengan efisiensi $80\%$ memompa air ke tandon setinggi $10\text{ m}$ ($g = 10\text{ m/s}^2$). Berapa massa air yang terangkat per detik?</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Daya mekanik berguna: $P_{\text{out}} = \eta P_{\text{in}} = 0{,}80 \times 1\,000 = 800\text{ W}$.</li>
+                                <li>$P_{\text{out}} = \frac{mgh}{t} \implies \frac{m}{t} = \frac{800}{10 \times 10} = \mathbf{8\text{ kg/s}}$.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Daya Sesaat Kendaraan Menanjak</span>
+                            <p class="font-semibold text-slate-900">Sebuah mobil $1\,000\text{ kg}$ melaju konstan $20\text{ m/s}$ menaiki tanjakan dengan $\sin\theta = 0{,}1$ ($g = 10\text{ m/s}^2$). Jika hambatan udara &amp; gesek total $500\text{ N}$, hitung daya mesin yang diperlukan!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Laju konstan berarti $F_{\text{mesin}} = mg\sin\theta + f_{\text{hambat}} = 1\,000(10)(0{,}1) + 500 = 1\,500\text{ N}$.</li>
+                                <li>Daya sesaat: $P = F_{\text{mesin}}\cdot v = 1\,500 \times 20 = 30\,000\text{ W} = \mathbf{30\text{ kW}}$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 5. Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 1 &middot; Daya Rata-Rata Derek</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah mesin derek mengangkat beban seberat $500\text{ N}$ setinggi $12\text{ m}$ secara konstan selama $10\text{ detik}$. Daya rata-rata mesin derek adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q1" value="A" class="accent-blue-600"><span>A. $300\text{ W}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q1" value="B" class="accent-blue-600"><span>B. $600\text{ W}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q1" value="C" class="accent-blue-600"><span>C. $1\,200\text{ W}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q1" value="D" class="accent-blue-600"><span>D. $6\,000\text{ W}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-4-5-q1" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 2 &middot; Daya Sesaat $P = Fv$</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah mobil melaju konstan $25\text{ m/s}$ di jalan datar melawan gaya hambat total $800\text{ N}$. Daya mekanik yang dihasilkan mesin adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q2" value="A" class="accent-blue-600"><span>A. $10\text{ kW}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q2" value="B" class="accent-blue-600"><span>B. $16\text{ kW}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q2" value="C" class="accent-blue-600"><span>C. $20\text{ kW}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q2" value="D" class="accent-blue-600"><span>D. $32\text{ kW}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-4-5-q2" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 3 &middot; Efisiensi Motor Listrik</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah motor listrik menyerap daya $2\,000\text{ W}$ dan menghasilkan daya mekanik berguna sebesar $1\,500\text{ W}$. Efisiensi motor tersebut adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q3" value="A" class="accent-blue-600"><span>A. $75\%$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q3" value="B" class="accent-blue-600"><span>B. $25\%$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q3" value="C" class="accent-blue-600"><span>C. $60\%$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q3" value="D" class="accent-blue-600"><span>D. $80\%$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-4-5-q3" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 4 &middot; Satuan kWh</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Nilai energi yang setara dengan $1\text{ kWh}$ (kilowatt-jam) dalam satuan SI adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q4" value="A" class="accent-blue-600"><span>A. $1\,000\text{ J}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q4" value="B" class="accent-blue-600"><span>B. $3{,}6 \times 10^3\text{ J}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q4" value="C" class="accent-blue-600"><span>C. $3{,}6 \times 10^5\text{ J}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-4-5-q4" value="D" class="accent-blue-600"><span>D. $3{,}6 \times 10^6\text{ J}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-4-5-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-11-4-5-q1": { correct: "B", explanation: "$P = \\frac{W}{t} = \\frac{500 \\times 12}{10} = 600\\text{ W}$." },
+                                "fis-11-4-5-q2": { correct: "C", explanation: "$P = Fv = 800 \\times 25 = 20\\,000\\text{ W} = 20\\text{ kW}$." },
+                                "fis-11-4-5-q3": { correct: "A", explanation: "$\\eta = \\frac{1\\,500}{2\\,000} \\times 100\\% = 75\\%$." },
+                                "fis-11-4-5-q4": { correct: "D", explanation: "$1\\text{ kWh} = 1\\,000\\text{ J/s} \\times 3\\,600\\text{ s} = 3{,}6 \\times 10^6\\text{ J}$." }
+                            };
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span>Poin Sebelumnya</span></button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span></button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1">📚 Sumber Referensi Kurikulum &amp; Standar:</p>
+                    <p><strong>Kemendikbudristek RI.</strong> (2024). <em>Kepka BSKAP No. 032/H/KR/2024 tentang Capaian Pembelajaran Fisika Fase F</em>.</p>
+                    <p><strong>Halliday, David, Resnick, Robert, &amp; Walker, Jearl.</strong> (2018). <em>Fundamentals of Physics</em> (11th ed. Extended). John Wiley &amp; Sons. Chapter 7.</p>
+                    <p><strong>Serway, Raymond A. &amp; Jewett, John W.</strong> (2018). <em>Physics for Scientists and Engineers with Modern Physics</em> (10th ed.). Cengage Learning.</p>
+                    <p><strong>David Morin.</strong> (2008). <em>Introduction to Classical Mechanics: With Problems and Solutions</em>. Cambridge University Press.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="hukum-kekekalan-energi-mekanik-komprehensif.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Sebelumnya: 4. Kekekalan Energi Mekanik</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 5 dari 6</span>
+                    <a href="latihan-pemecahan-masalah-usaha-energi.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Lanjut: 6. Latihan Soal HOTS &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20261228"></script>
+    <script>window.addEventListener('load',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});</script>
+</body>
+</html>
