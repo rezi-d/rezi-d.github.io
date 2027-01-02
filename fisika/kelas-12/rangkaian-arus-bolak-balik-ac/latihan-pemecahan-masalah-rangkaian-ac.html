@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Pemecahan Masalah Rangkaian AC — Fisika Kelas XII</title>
+    <meta name="description" content="Modul Fisika Kelas XII Bab 6: Latihan terpadu rangkaian arus bolak-balik (AC), strategi pemecahan masalah RLC seri, daya AC, faktor daya, dan resonansi.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-12" data-bab="rangkaian-arus-bolak-balik-ac">
+    <div id="header-placeholder"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Bab 6: Rangkaian Arus Bolak-Balik (AC)</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 6 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">6. Latihan Pemecahan Masalah Rangkaian Arus Bolak-Balik AC</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">Rangkum seluruh rumus kunci Bab 6 dan kuasai alur penyelesaian sistematis untuk soal ujian sekolah maupun UTBK/SNBT seputar nilai efektif, impedansi RLC, daya AC, dan resonansi.</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span></button>
+                    <div class="flex flex-col items-center gap-1"><span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span><div id="slider-dots" class="flex items-center gap-1.5"></div></div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span></button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Peta Rumus Cepat Bab 6 (AC)</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Ringkasan Inti</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="bg-blue-50/70 p-3.5 rounded-xl border border-blue-200"><strong class="block text-blue-900 mb-1">1. Besaran Sinusoidal</strong>$V_{\text{ef}} = V_m/\sqrt{2}$, $V_r = 2V_m/\pi$, $\omega = 2\pi f$.</div>
+                            <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200"><strong class="block text-emerald-900 mb-1">2. Reaktansi &amp; Impedansi</strong>$X_L = \omega L$, $X_C = 1/(\omega C)$, $Z = \sqrt{R^2 + (X_L - X_C)^2}$.</div>
+                            <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200"><strong class="block text-amber-900 mb-1">3. Daya &amp; Faktor Daya</strong>$\cos\phi = R/Z = V_R/V$, $P = V_{\text{ef}} I_{\text{ef}} \cos\phi = I_{\text{ef}}^2 R$.</div>
+                            <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200"><strong class="block text-indigo-900 mb-1">4. Resonansi RLC</strong>$X_L = X_C \implies \omega_0 = 1/\sqrt{LC}$, $Z_{\min} = R$, $\cos\phi = 1$.</div>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Alur Penyelesaian Soal RLC Seri</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Diagram SVG</span>
+                        </div>
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 720 150" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="fl-a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#94a3b8"/></marker>
+                                </defs>
+                                <rect x="18" y="42" width="142" height="66" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="89" y="69" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">1. Ekstrak Data</text>
+                                <text x="89" y="88" fill="#cbd5e1" font-size="10" text-anchor="middle">ω, Vₑf, R, L, C</text>
+                                <line x1="160" y1="75" x2="188" y2="75" stroke="#94a3b8" stroke-width="2" marker-end="url(#fl-a)"/>
+
+                                <rect x="195" y="42" width="142" height="66" rx="10" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+                                <text x="266" y="69" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle">2. Cari Xₗ &amp; X꜀</text>
+                                <text x="266" y="88" fill="#cbd5e1" font-size="10" text-anchor="middle">ωL dan 1/(ωC)</text>
+                                <line x1="337" y1="75" x2="365" y2="75" stroke="#94a3b8" stroke-width="2" marker-end="url(#fl-a)"/>
+
+                                <rect x="372" y="42" width="150" height="66" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+                                <text x="447" y="69" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">3. Impedansi &amp; I</text>
+                                <text x="447" y="88" fill="#cbd5e1" font-size="10" text-anchor="middle">Z lalu Iₑf = Vₑf/Z</text>
+                                <line x1="522" y1="75" x2="550" y2="75" stroke="#94a3b8" stroke-width="2" marker-end="url(#fl-a)"/>
+
+                                <rect x="557" y="42" width="145" height="66" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                                <text x="629" y="69" fill="#a78bfa" font-size="11" font-weight="bold" text-anchor="middle">4. Tegangan/Daya</text>
+                                <text x="629" y="88" fill="#cbd5e1" font-size="10" text-anchor="middle">Vᵣ, cos φ, P = I²R</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Audit Jebakan Umum Soal AC</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Tabel Audit</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white"><tr><th class="p-3 font-bold">Kesalahan Umum</th><th class="p-3 font-bold">Koreksi yang Benar</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50"><td class="p-3">Menjumlahkan $Z = R + X_L + X_C$</td><td class="p-3">Gunakan Pythagoras: $Z = \sqrt{R^2 + (X_L - X_C)^2}$</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3">Lupa mengonversi $\mu\text{F}$ ke Farad</td><td class="p-3">$1\ \mu\text{F} = 10^{-6}\text{ F}$ dan $1\text{ mH} = 10^{-3}\text{ H}$</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3">Memakai $V_m$ langsung ke $P = V I \cos\phi$</td><td class="p-3">Wajib memakai nilai efektif: $P = V_{\text{ef}} I_{\text{ef}} \cos\phi = \frac{1}{2} V_m I_m \cos\phi$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Soal Terpadu</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Deteksi Resonansi</span>
+                            <p class="font-semibold text-slate-900">Rangkaian RLC seri ($R = 30\ \Omega$, $L = 0{,}4\text{ H}$, $C = 250\ \mu\text{F}$) terhubung pada sumber $\omega = 100\text{ rad/s}$. Hitung impedansinya!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>$X_L = 100 \times 0{,}4 = 40\ \Omega$ dan $X_C = \frac{1}{100 \times 250\times 10^{-6}} = 40\ \Omega$.</li>
+                                <li>Karena $X_L = X_C$ (resonansi), maka $Z = R = \mathbf{30\ \Omega}$.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Tegangan Tiap Komponen &amp; Daya</span>
+                            <p class="font-semibold text-slate-900">RLC seri ($R = 80\ \Omega$, $X_L = 100\ \Omega$, $X_C = 40\ \Omega$) dipasang pada $V_{\text{ef}} = 200\text{ V}$. Hitung $I_{\text{ef}}$, $V_R$, dan daya nyata $P$!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>$Z = \sqrt{80^2 + 60^2} = 100\ \Omega \implies I_{\text{ef}} = \frac{200}{100} = \mathbf{2\text{ A}}$.</li>
+                                <li>$V_R = 2 \times 80 = \mathbf{160\text{ V}}$ dan $P = I_{\text{ef}}^2 R = 4 \times 80 = \mathbf{320\text{ W}}$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 5. Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 1 &middot; Impedansi RLC</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Rangkaian RLC seri memiliki $R = 8\ \Omega$, $X_L = 16\ \Omega$, dan $X_C = 10\ \Omega$. Impedansi totalnya adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q1" value="A" class="accent-blue-600"><span>A. $34\ \Omega$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q1" value="B" class="accent-blue-600"><span>B. $14\ \Omega$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q1" value="C" class="accent-blue-600"><span>C. $12\ \Omega$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q1" value="D" class="accent-blue-600"><span>D. $10\ \Omega$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-6-q1" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 2 &middot; Daya Disipasi Rangkaian</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Jika rangkaian pada Soal 1 dihubungkan ke sumber $V_{\text{ef}} = 50\text{ V}$, daya nyata yang diserap adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q2" value="A" class="accent-blue-600"><span>A. $250\text{ W}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q2" value="B" class="accent-blue-600"><span>B. $150\text{ W}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q2" value="C" class="accent-blue-600"><span>C. $200\text{ W}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q2" value="D" class="accent-blue-600"><span>D. $400\text{ W}$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-6-q2" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 3 &middot; Frekuensi Sudut Resonansi</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah induktor $L = 0{,}04\text{ H}$ dan kapasitor $C = 100\ \mu\text{F}$ dirangkai seri. Resonansi terjadi pada $\omega_0$ sebesar...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q3" value="A" class="accent-blue-600"><span>A. $250\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q3" value="B" class="accent-blue-600"><span>B. $500\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q3" value="C" class="accent-blue-600"><span>C. $1000\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q3" value="D" class="accent-blue-600"><span>D. $2000\text{ rad/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-6-q3" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 4 &middot; Faktor Daya dari Tegangan</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Pada rangkaian RLC seri, tegangan efektif pada resistor $V_R = 120\text{ V}$ dan tegangan sumber $V = 150\text{ V}$. Faktor daya ($\cos\phi$) rangkaian adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q4" value="A" class="accent-blue-600"><span>A. $0{,}8$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q4" value="B" class="accent-blue-600"><span>B. $0{,}6$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q4" value="C" class="accent-blue-600"><span>C. $0{,}75$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-6-q4" value="D" class="accent-blue-600"><span>D. $0{,}9$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-6-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-12-6-6-q1": { correct: "D", explanation: "$Z = \\sqrt{8^2 + (16-10)^2} = \\sqrt{64 + 36} = 10\\ \\Omega$." },
+                                "fis-12-6-6-q2": { correct: "C", explanation: "$I_{\\text{ef}} = \\frac{50}{10} = 5\\text{ A} \\implies P = I_{\\text{ef}}^2 R = 25 \\times 8 = 200\\text{ W}$." },
+                                "fis-12-6-6-q3": { correct: "B", explanation: "$\\omega_0 = \\frac{1}{\\sqrt{0{,}04 \\times 100\\times 10^{-6}}} = \\frac{1}{\\sqrt{4\\times 10^{-6}}} = 500\\text{ rad/s}$." },
+                                "fis-12-6-6-q4": { correct: "A", explanation: "$\\cos\\phi = \\frac{V_R}{V} = \\frac{120}{150} = 0{,}8$." }
+                            };
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span>Poin Sebelumnya</span></button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span></button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1">📚 Sumber Referensi Kurikulum &amp; Standar:</p>
+                    <p><strong>Halliday, David, Resnick, Robert, &amp; Walker, Jearl.</strong> (2018). <em>Fundamentals of Physics</em> (11th ed.). Chapter 31.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="resonansi-rangkaian-rlc-dan-penala.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Sebelumnya: 5. Resonansi RLC</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 6 dari 6 &middot; Tuntas Bab 6</span>
+                    <a href="/fisika/kelas-12/index.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Kembali ke Hub Fisika Kelas XII &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20270102"></script>
+    <script>window.addEventListener('load',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});</script>
+</body>
+</html>

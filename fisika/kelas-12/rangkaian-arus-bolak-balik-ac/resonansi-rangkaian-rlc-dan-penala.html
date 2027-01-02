@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resonansi Rangkaian RLC &amp; Penala Radio — Fisika Kelas XII</title>
+    <meta name="description" content="Modul Fisika Kelas XII Bab 6: Syarat resonansi RLC seri, frekuensi resonansi, impedansi minimum, arus maksimum, faktor kualitas, dan prinsip penala radio.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-12" data-bab="rangkaian-arus-bolak-balik-ac">
+    <div id="header-placeholder"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Bab 6: Rangkaian Arus Bolak-Balik (AC)</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 5 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">5. Kondisi Resonansi RLC Seri, Frekuensi Resonansi &amp; Rangkaian Penala Radio</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">Pelajari kondisi saat reaktansi induktif dan kapasitif saling meniadakan ($X_L = X_C$), menghasilkan arus maksimum untuk aplikasi rangkaian penala (<em>tuning</em>) radio dan filter sinyal.</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span></button>
+                    <div class="flex flex-col items-center gap-1"><span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span><div id="slider-dots" class="flex items-center gap-1.5"></div></div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span></button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Syarat &amp; Frekuensi Resonansi</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Konsep Inti</span>
+                        </div>
+                        <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 text-center">
+                            $$X_L = X_C \implies \omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 text-center"><strong class="block text-emerald-900 mb-1">Impedansi Minimum</strong>$Z_{\min} = R$</div>
+                            <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 text-center"><strong class="block text-amber-900 mb-1">Arus Maksimum</strong>$I_{\max} = \frac{V_{\text{ef}}}{R}$</div>
+                            <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200 text-center"><strong class="block text-indigo-900 mb-1">Faktor Daya Ideal</strong>$\phi = 0^\circ$, $\cos\phi = 1$</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pada rangkaian penala radio, kita memutar tombol kapasitor variabel ($C$) hingga frekuensi resonansi $f_0$ tepat sama dengan frekuensi stasiun pemancar yang diinginkan. Akibatnya, sinyal stasiun tersebut mengalami arus maksimum, sedangkan frekuensi lain diredam.</p>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Kurva Resonansi Arus $I$ terhadap Frekuensi $f$</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Diagram SVG</span>
+                        </div>
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 720 230" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="80" y1="185" x2="660" y2="185" stroke="#64748b" stroke-width="2"/>
+                                <line x1="80" y1="25" x2="80" y2="185" stroke="#64748b" stroke-width="2"/>
+                                <text x="668" y="189" fill="#cbd5e1" font-size="11">f (Hz)</text>
+                                <text x="72" y="25" fill="#cbd5e1" font-size="11" text-anchor="end">Iₑf</text>
+                                <!-- Resonant line -->
+                                <line x1="360" y1="35" x2="360" y2="185" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,4"/>
+                                <text x="360" y="205" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">f₀ = 1 / (2π√LC)</text>
+                                <!-- Sharp curve (small R) -->
+                                <path d="M 100 182 Q 280 180, 325 90 Q 360 15, 395 90 Q 440 180, 620 182" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                                <text x="412" y="55" fill="#38bdf8" font-size="11" font-weight="bold">R kecil (tajam / selektif)</text>
+                                <!-- Broad curve (large R) -->
+                                <path d="M 100 182 Q 230 165, 310 120 Q 360 95, 410 120 Q 490 165, 620 182" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="6,3"/>
+                                <text x="485" y="132" fill="#4ade80" font-size="11" font-weight="bold">R besar (landai)</text>
+                                <!-- Regions -->
+                                <text x="200" y="150" fill="#a78bfa" font-size="10.5" font-weight="bold" text-anchor="middle">X꜀ &gt; Xₗ (Kapasitif)</text>
+                                <text x="530" y="100" fill="#fb923c" font-size="10.5" font-weight="bold" text-anchor="middle">Xₗ &gt; X꜀ (Induktif)</text>
+                                <text x="360" y="222" fill="#cbd5e1" font-size="10" text-anchor="middle">Di f₀: Xₗ = X꜀, Z = R, I maks = V/R, cos φ = 1</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Perbandingan Kondisi Sebelum, Saat, dan Sesudah Resonansi</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Tabel Referensi</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white"><tr><th class="p-3 font-bold">Frekuensi Kerja</th><th class="p-3 font-bold">Perbandingan $X_L$ &amp; $X_C$</th><th class="p-3 font-bold">Sifat Rangkaian</th><th class="p-3 font-bold">Arus &amp; Faktor Daya</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">$f < f_0$</td><td class="p-3 font-mono">X꜀ &gt; Xₗ</td><td class="p-3">Kapasitif ($I$ mendahului $V$)</td><td class="p-3">$I < I_{\max}$, $\cos\phi < 1$</td></tr>
+                                    <tr class="hover:bg-slate-50 bg-emerald-50/40"><td class="p-3 font-semibold text-emerald-900">$f = f_0$ (Resonansi)</td><td class="p-3 font-mono font-bold text-emerald-900">Xₗ = X꜀</td><td class="p-3 font-semibold text-emerald-900">Resistif murni ($\phi = 0^\circ$)</td><td class="p-3 font-semibold text-emerald-900">$I = V/R$ (maks), $\cos\phi = 1$</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold">$f > f_0$</td><td class="p-3 font-mono">Xₗ &gt; X꜀</td><td class="p-3">Induktif ($V$ mendahului $I$)</td><td class="p-3">$I < I_{\max}$, $\cos\phi < 1$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Soal Terbimbing</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Frekuensi Sudut Resonansi</span>
+                            <p class="font-semibold text-slate-900">Rangkaian RLC seri memiliki $L = 0{,}1\text{ H}$ dan $C = 10\ \mu\text{F}$. Tentukan $\omega_0$ dan $f_0$ saat terjadi resonansi!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>$\omega_0 = \frac{1}{\sqrt{0{,}1 \times 10^{-5}}} = \frac{1}{\sqrt{10^{-6}}} = \mathbf{1000\text{ rad/s}}$.</li>
+                                <li>$f_0 = \frac{\omega_0}{2\pi} = \frac{500}{\pi} \approx \mathbf{159{,}2\text{ Hz}}$.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Menggeser Frekuensi Resonansi</span>
+                            <p class="font-semibold text-slate-900">Sebuah penala dengan $L = 0{,}25\text{ H}$ dan $C = 16\ \mu\text{F}$ beresonansi pada $\omega_0$. Hitung $\omega_0$!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>$LC = 0{,}25 \times 16 \times 10^{-6} = 4 \times 10^{-6} \implies \sqrt{LC} = 2\times 10^{-3}$.</li>
+                                <li>$\omega_0 = \frac{1}{2\times 10^{-3}} = \mathbf{500\text{ rad/s}}$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 5. Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 1 &middot; Kecepatan Sudut Resonansi</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Rangkaian RLC seri memiliki $L = 0{,}1\text{ H}$ dan $C = 10\ \mu\text{F}$. Kecepatan sudut resonansi ($\omega_0$) rangkaian adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q1" value="A" class="accent-blue-600"><span>A. $100\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q1" value="B" class="accent-blue-600"><span>B. $500\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q1" value="C" class="accent-blue-600"><span>C. $1000\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q1" value="D" class="accent-blue-600"><span>D. $2000\text{ rad/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-5-q1" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 2 &middot; Ciri Kondisi Resonansi</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Pernyataan yang <strong>benar</strong> saat rangkaian RLC seri mengalami resonansi adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q2" value="A" class="accent-blue-600"><span>A. $Z = R$, arus maksimum, dan $\cos\phi = 1$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q2" value="B" class="accent-blue-600"><span>B. $Z = 0$ dan arus tak terhingga</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q2" value="C" class="accent-blue-600"><span>C. $X_L = 0$ dan $X_C = 0$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q2" value="D" class="accent-blue-600"><span>D. $\cos\phi = 0$ dan daya nyata nol</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-5-q2" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 3 &middot; Penalaan Kapasitansi</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Agar frekuensi resonansi rangkaian penala menjadi <strong>$2$ kali lipat</strong> dengan induktansi $L$ tetap, kapasitansi $C$ harus diubah menjadi...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q3" value="A" class="accent-blue-600"><span>A. $4C$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q3" value="B" class="accent-blue-600"><span>B. $2C$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q3" value="C" class="accent-blue-600"><span>C. $\frac{1}{2}C$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q3" value="D" class="accent-blue-600"><span>D. $\frac{1}{4}C$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-5-q3" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 4 &middot; Arus Saat Resonansi</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Rangkaian RLC seri memiliki $R = 20\ \Omega$, $X_L = 50\ \Omega$, dan $X_C = 50\ \Omega$ pada tegangan $V_{\text{ef}} = 100\text{ V}$. Arus efektifnya adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q4" value="A" class="accent-blue-600"><span>A. $2\text{ A}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q4" value="B" class="accent-blue-600"><span>B. $5\text{ A}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q4" value="C" class="accent-blue-600"><span>C. $1\text{ A}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-12-6-5-q4" value="D" class="accent-blue-600"><span>D. $0{,}83\text{ A}$</span></label>
+                                </div>
+                                <div id="feedback-fis-12-6-5-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-12-6-5-q1": { correct: "C", explanation: "$\\omega_0 = \\frac{1}{\\sqrt{0{,}1 \\times 10\\times 10^{-6}}} = \\frac{1}{10^{-3}} = 1000\\text{ rad/s}$." },
+                                "fis-12-6-5-q2": { correct: "A", explanation: "Saat $X_L = X_C$, impedansi mencapai minimum $Z = R$, arus maksimum, dan sudut fase nol ($\\cos\\phi = 1$)." },
+                                "fis-12-6-5-q3": { correct: "D", explanation: "$f_0 \\propto 1/\\sqrt{C}$; agar $f_0$ menjadi $2\\times$, maka $C$ harus diperkecil menjadi $\\frac{1}{4}C$." },
+                                "fis-12-6-5-q4": { correct: "B", explanation: "Karena $X_L = X_C$, maka $Z = R = 20\\ \\Omega$, sehingga $I_{\\text{ef}} = \\frac{100}{20} = 5\\text{ A}$." }
+                            };
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span>Poin Sebelumnya</span></button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span></button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1">📚 Sumber Referensi Kurikulum &amp; Standar:</p>
+                    <p><strong>Halliday, David, Resnick, Robert, &amp; Walker, Jearl.</strong> (2018). <em>Fundamentals of Physics</em> (11th ed.). Chapter 31 (Resonance in RLC Circuits).</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="diagram-fasor-dan-analisis-daya-ac.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Sebelumnya: 4. Diagram Fasor &amp; Daya</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 5 dari 6</span>
+                    <a href="latihan-pemecahan-masalah-rangkaian-ac.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Selanjutnya: 6. Latihan Terpadu AC &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20270102"></script>
+    <script>window.addEventListener('load',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});</script>
+</body>
+</html>

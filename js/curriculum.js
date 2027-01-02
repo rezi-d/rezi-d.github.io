@@ -922,7 +922,6 @@ const kurikulum = {
         bab: [
             {
                 slug: "gelombang-mekanik-dan-bunyi",
-                status: "segera",
                 title: "Gelombang Mekanik & Bunyi",
                 deskripsi: "Persamaan umum gelombang berjalan dan stasioner, superposisi gelombang, resonansi bunyi pada dawai dan pipa organa, intensitas dan taraf intensitas, serta efek Doppler.",
                 subbab: [
@@ -936,7 +935,6 @@ const kurikulum = {
             },
             {
                 slug: "gelombang-cahaya-dan-optika-fisis",
-                status: "segera",
                 title: "Gelombang Cahaya & Optika Fisis",
                 deskripsi: "Interferensi celah ganda Young, interferensi lapisan tipis, difraksi celah tunggal dan kisi difraksi, daya urai Rayleigh, serta polarisasi cahaya (hukum Brewster dan Malus).",
                 subbab: [
@@ -950,7 +948,6 @@ const kurikulum = {
             },
             {
                 slug: "listrik-statis-dan-kapasitor",
-                status: "segera",
                 title: "Listrik Statis & Kapasitor",
                 deskripsi: "Hukum Coulomb, kuat medan listrik, hukum Gauss, potensial dan energi potensial listrik, kapasitansi kapasitor keping sejajar, rangkaian kapasitor seri-paralel, dan bahan dielektrik.",
                 subbab: [
@@ -964,7 +961,6 @@ const kurikulum = {
             },
             {
                 slug: "listrik-arus-searah-dc",
-                status: "segera",
                 title: "Listrik Arus Searah (DC)",
                 deskripsi: "Arus listrik, hambatan dan hukum Ohm, resistivitas bergantung suhu, rangkaian resistor seri-paralel, hukum I dan II Kirchhoff pada rangkaian multi-loop, jembatan Wheatstone, dan daya listrik.",
                 subbab: [
@@ -978,7 +974,6 @@ const kurikulum = {
             },
             {
                 slug: "medan-magnet-dan-induksi-elektromagnetik",
-                status: "segera",
                 title: "Medan Magnet & Induksi Elektromagnetik",
                 deskripsi: "Medan magnetik kawat berarus (Biot-Savart dan hukum Ampere), gaya Lorentz pada muatan dan kawat berarus, fluks magnetik, hukum Faraday dan hukum Lenz, induktansi diri, dan transformator.",
                 subbab: [
@@ -992,7 +987,6 @@ const kurikulum = {
             },
             {
                 slug: "rangkaian-arus-bolak-balik-ac",
-                status: "segera",
                 title: "Rangkaian Arus Bolak-Balik (AC)",
                 deskripsi: "Tegangan dan arus sinusoidal, nilai efektif dan maksimum, reaktansi induktif dan kapasitif, impedansi rangkaian RLC seri, diagram fasor, resonansi rangkaian AC, dan faktor daya.",
                 subbab: [
