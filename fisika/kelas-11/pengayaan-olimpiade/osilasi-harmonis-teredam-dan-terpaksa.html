@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osilasi Teredam, Osilasi Terpaksa &amp; Resonansi Mekanik Amplitudo — Fisika Kelas XI</title>
+    <meta name="description" content="Modul Pengayaan OSN Fisika Kelas XI Bab 10: Osilasi harmonis teredam (underdamped, kritis, overdamped), faktor kualitas Q, osilasi terpaksa, dan frekuensi resonansi amplitudo.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-11" data-bab="pengayaan-olimpiade">
+    <div id="header-placeholder"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Bab 10: Pengayaan Olimpiade Sains (OSN Fisika)</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 2 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">2. Osilasi Teredam, Osilasi Terpaksa &amp; Resonansi Mekanik Amplitudo</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">Analisis kuantitatif sistem osilator nyata dengan gaya hambat viskos $-b\dot{x}$ dan gaya pemicu periodik $F_0\cos(\omega t)$, termasuk pergeseran frekuensi resonansi amplitudo.</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span></button>
+                    <div class="flex flex-col items-center gap-1"><span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span><div id="slider-dots" class="flex items-center gap-1.5"></div></div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span></button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Persamaan Gerak Teredam &amp; Terpaksa</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Formulasi ODE</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">Dengan parameter redaman $\gamma = \frac{b}{2m}$ dan frekuensi alami $\omega_0 = \sqrt{\frac{k}{m}}$, persamaan gerak osilator teredam bebas adalah:</p>
+                        <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 text-center">
+                            $$\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">Pada rezim <strong>teredam lemah (underdamped, $\gamma &lt; \omega_0$)</strong>, posisi meluruh secara eksponensial dengan frekuensi teredam $\omega_d = \sqrt{\omega_0^2 - \gamma^2}$ dan faktor kualitas $Q = \frac{\omega_0}{2\gamma}$:</p>
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 text-center">
+                            $$x(t) = A_0 e^{-\gamma t}\cos(\omega_d t + \phi)$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">Bila ditambahkan gaya pemicu periodik $F_0\cos(\omega t)$, amplitudo keadaan tunak (*steady-state*) mencapai puncak pada <strong>frekuensi resonansi amplitudo</strong> $\omega_r = \sqrt{\omega_0^2 - 2\gamma^2}$ (untuk $\omega_0 &gt; \sqrt{2}\gamma$):</p>
+                        <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 text-center">
+                            $$A(\omega) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\gamma\omega)^2}}$$
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Kurva Resonansi Amplitudo terhadap Rasio Frekuensi</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Grafik SVG</span>
+                        </div>
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 720 260" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Axes -->
+                                <line x1="70" y1="220" x2="670" y2="220" stroke="#94a3b8" stroke-width="2"/>
+                                <line x1="70" y1="220" x2="70" y2="25" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="678" y="224" fill="#cbd5e1" font-size="11" font-weight="bold">ω/ω₀</text>
+                                <text x="72" y="20" fill="#cbd5e1" font-size="11" font-weight="bold">A(ω)</text>
+
+                                <!-- Vertical omega_0 line -->
+                                <line x1="340" y1="220" x2="340" y2="35" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+                                <text x="340" y="238" fill="#f8fafc" font-size="11" text-anchor="middle">1.0 (ω = ω₀)</text>
+                                <text x="70" y="238" fill="#94a3b8" font-size="10.5" text-anchor="middle">0</text>
+                                <text x="610" y="238" fill="#94a3b8" font-size="10.5" text-anchor="middle">2.0</text>
+
+                                <!-- High Q (small damping) -->
+                                <path d="M 70 185 Q 250 175 305 110 Q 326 42 332 42 Q 345 45 368 125 Q 420 190 640 212" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                                <circle cx="332" cy="42" r="4.5" fill="#38bdf8"/>
+                                <text x="410" y="55" fill="#38bdf8" font-size="11" font-weight="bold">Redaman kecil (Q tinggi)</text>
+
+                                <!-- Medium Q -->
+                                <path d="M 70 185 Q 220 175 280 130 Q 312 108 325 110 Q 365 130 430 185 Q 520 208 640 214" fill="none" stroke="#facc15" stroke-width="2.5"/>
+                                <circle cx="318" cy="109" r="4" fill="#facc15"/>
+                                <text x="410" y="96" fill="#facc15" font-size="11" font-weight="bold">Redaman sedang (ωᵣ &lt; ω₀)</text>
+
+                                <!-- Large damping -->
+                                <path d="M 70 185 Q 200 182 280 178 Q 370 182 480 204 Q 560 213 640 216" fill="none" stroke="#f87171" stroke-width="2.5"/>
+                                <text x="410" y="138" fill="#f87171" font-size="11" font-weight="bold">Redaman besar (tanpa puncak)</text>
+
+                                <!-- Shift marker -->
+                                <line x1="318" y1="109" x2="318" y2="220" stroke="#facc15" stroke-width="1" stroke-dasharray="3,3"/>
+                                <text x="292" y="252" fill="#facc15" font-size="10" text-anchor="middle">ωᵣ = √(ω₀²−2γ²)</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Klasifikasi 3 Rezim Osilasi Teredam</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Tabel Ringkas</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white"><tr><th class="p-3 font-bold">Rezim Redaman</th><th class="p-3 font-bold">Syarat Parameter</th><th class="p-3 font-bold">Perilaku Fisis</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-blue-700">Underdamped (Lemah)</td><td class="p-3 font-mono">γ &lt; ω₀ (b &lt; 2√km)</td><td class="p-3">Berisolasi dengan amplitudo meluruh $e^{-\gamma t}$ pada $\omega_d = \sqrt{\omega_0^2-\gamma^2}$</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-emerald-700">Critically Damped (Kritis)</td><td class="p-3 font-mono">γ = ω₀ (b = 2√km)</td><td class="p-3">Kembali ke setimbang paling cepat tanpa berosilasi (suspensi mobil ideal)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-rose-700">Overdamped (Kuat)</td><td class="p-3 font-mono">γ &gt; ω₀ (b &gt; 2√km)</td><td class="p-3">Kembali ke setimbang sangat lambat tanpa berosilasi (pintu penutup hidrolik)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Soal Terbimbing OSN</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Frekuensi Osilator Teredam Lemah</span>
+                            <p class="font-semibold text-slate-900">Sebuah osilator memiliki frekuensi sudut alami $\omega_0 = 5\text{ rad/s}$ dan parameter redaman $\gamma = 3\text{ s}^{-1}$. Tentukan frekuensi sudut teredam $\omega_d$ dan periode osilasinya!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Karena $\gamma = 3 &lt; \omega_0 = 5$, sistem berada dalam rezim <em>underdamped</em>.</li>
+                                <li>$\omega_d = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{25 - 9} = \mathbf{4\text{ rad/s}}$.</li>
+                                <li>Periode teredam: $T_d = \frac{2\pi}{\omega_d} = \mathbf{\frac{\pi}{2}\text{ s}}$.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Frekuensi Resonansi Amplitudo</span>
+                            <p class="font-semibold text-slate-900">Osilator terpaksa memiliki $\omega_0 = 10\text{ rad/s}$ dan $\gamma = \sqrt{18}\text{ s}^{-1}$. Tentukan frekuensi pemicu $\omega_r$ agar amplitudo maksimum!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Gunakan syarat minimum penyebut $A(\omega)$: $\omega_r = \sqrt{\omega_0^2 - 2\gamma^2}$.</li>
+                                <li>$\omega_r = \sqrt{100 - 2(18)} = \sqrt{64} = \mathbf{8\text{ rad/s}}$ (lebih kecil dari $\omega_0 = 10\text{ rad/s}$).</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 5. Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 1 &middot; Syarat Redaman Kritis</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sistem pegas-massa $(k, m)$ dengan koefisien redaman $b$ akan mengalami <em>critical damping</em> (kembali ke posisi setimbang tercepat tanpa berosilasi) jika...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q1" value="A" class="accent-blue-600"><span>A. $b = \sqrt{km}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q1" value="B" class="accent-blue-600"><span>B. $b = 4\sqrt{km}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q1" value="C" class="accent-blue-600"><span>C. $b = 2\sqrt{km}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q1" value="D" class="accent-blue-600"><span>D. $b = \frac{1}{2}\sqrt{km}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-2-q1" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 2 &middot; Frekuensi Sudut Teredam</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Jika $\omega_0 = 10\text{ rad/s}$ dan $\gamma = 6\text{ s}^{-1}$, frekuensi sudut osilasi teredam $\omega_d$ adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q2" value="A" class="accent-blue-600"><span>A. $8\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q2" value="B" class="accent-blue-600"><span>B. $4\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q2" value="C" class="accent-blue-600"><span>C. $16\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q2" value="D" class="accent-blue-600"><span>D. $\sqrt{28}\text{ rad/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-2-q2" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 3 &middot; Faktor Kualitas Q</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah osilator memiliki $\omega_0 = 10\text{ rad/s}$ dan parameter redaman $\gamma = 1\text{ s}^{-1}$. Nilai faktor kualitas $Q = \frac{\omega_0}{2\gamma}$ sistem tersebut adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q3" value="A" class="accent-blue-600"><span>A. $10$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q3" value="B" class="accent-blue-600"><span>B. $20$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q3" value="C" class="accent-blue-600"><span>C. $2{,}5$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q3" value="D" class="accent-blue-600"><span>D. $5$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-2-q3" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 4 &middot; Resonansi Amplitudo</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah osilator terpaksa mempunyai $\omega_0 = 10\text{ rad/s}$ dan $\gamma = 3\text{ s}^{-1}$. Resonansi amplitudo terjadi pada frekuensi sudut pemicu...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q4" value="A" class="accent-blue-600"><span>A. $\sqrt{91}\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q4" value="B" class="accent-blue-600"><span>B. $\sqrt{82}\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q4" value="C" class="accent-blue-600"><span>C. $10\text{ rad/s}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-2-q4" value="D" class="accent-blue-600"><span>D. $\sqrt{118}\text{ rad/s}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-2-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-11-10-2-q1": { correct: "C", explanation: "Redaman kritis terjadi saat $\\gamma = \\omega_0 \\implies \\frac{b}{2m} = \\sqrt{\\frac{k}{m}} \\implies b = 2\\sqrt{km}$." },
+                                "fis-11-10-2-q2": { correct: "A", explanation: "$\\omega_d = \\sqrt{\\omega_0^2 - \\gamma^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ rad/s}$." },
+                                "fis-11-10-2-q3": { correct: "D", explanation: "$Q = \\frac{\\omega_0}{2\\gamma} = \\frac{10}{2(1)} = 5$." },
+                                "fis-11-10-2-q4": { correct: "B", explanation: "$\\omega_r = \\sqrt{\\omega_0^2 - 2\\gamma^2} = \\sqrt{100 - 2(9)} = \\sqrt{82}\\text{ rad/s}$." }
+                            };
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span>Poin Sebelumnya</span></button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span></button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1">📚 Sumber Referensi Olimpiade &amp; Standar:</p>
+                    <p><strong>A. P. French.</strong> (1971). <em>Vibrations and Waves</em>. W. W. Norton &amp; Company. Chapters 3–4.</p>
+                    <p><strong>David Morin.</strong> (2008). <em>Introduction to Classical Mechanics</em>. Cambridge University Press. Chapter 4 (Oscillations).</p>
+                    <p><strong>John R. Taylor.</strong> (2005). <em>Classical Mechanics</em>. University Science Books. Chapter 5.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="mekanika-analitik-pengantar-lagrangian.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Sebelumnya: 1. Formulasi Lagrangian</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 2 dari 6</span>
+                    <a href="masalah-dua-benda-dan-massa-tereduksi.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Selanjutnya: 3. Masalah Dua Benda &amp; Massa Tereduksi &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20270102"></script>
+    <script>window.addEventListener('load',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});</script>
+</body>
+</html>

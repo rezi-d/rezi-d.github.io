@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengantar Mekanika Analitik: Formulasi Energi Lagrangian Sederhana — Fisika Kelas XI</title>
+    <meta name="description" content="Modul Pengayaan OSN Fisika Kelas XI Bab 10: Pengantar mekanika analitik, definisi Lagrangian L = T - V, persamaan Euler-Lagrange, koordinat siklik, mesin Atwood, dan bandul sederhana.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f7] text-slate-800 flex flex-col min-h-screen" data-mapel="fisika" data-kelas="fis-11" data-bab="pengayaan-olimpiade">
+    <div id="header-placeholder"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div id="sidebar-placeholder" class="lg:col-span-1"></div>
+        <main class="lg:col-span-3 space-y-6">
+            <article class="space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">Bab 10: Pengayaan Olimpiade Sains (OSN Fisika)</span>
+                        <span class="text-xs text-slate-400 font-medium">Sub-Materi 1 dari 6</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">5 Poin Materi Interaktif</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight leading-tight">1. Pengantar Mekanika Analitik: Formulasi Energi Lagrangian Sederhana</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">Pelajari alternatif elegan atas hukum Newton berbasis fungsi energi skalar $L = T - V$, persamaan Euler-Lagrange, serta simetri koordinat siklik untuk menyelesaikan sistem berkendala di ajang OSN Fisika.</p>
+                </div>
+
+                <div class="sticky top-12 sm:top-14 z-30 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev" onclick="ieltsSlider.prev()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span class="hidden sm:inline">Sebelumnya</span></button>
+                    <div class="flex flex-col items-center gap-1"><span id="slider-counter" class="text-xs font-bold text-slate-700">Poin 1 / 5</span><div id="slider-dots" class="flex items-center gap-1.5"></div></div>
+                    <button id="slider-btn-next" onclick="ieltsSlider.next()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span class="hidden sm:inline">Berikutnya</span> <span>&rarr;</span></button>
+                </div>
+
+                <div id="ielts-slider-container" data-accent="blue" class="space-y-6">
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Fungsi Lagrangian &amp; Persamaan Euler-Lagrange</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Konsep Inti</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">Pada sistem mekanika dengan kendala (*constraints*) seperti tali tak mulur, katrol, atau lintasan melengkung, gaya normal dan tegangan tali tidak perlu dihitung secara eksplisit. Dengan memilih <strong>koordinat umum</strong> $q_i$ (seperti jarak $x$ atau sudut $\theta$) dan kecepatan umum $\dot{q}_i = \frac{dq_i}{dt}$, kita mendefinisikan fungsi skalar <strong>Lagrangian</strong>:</p>
+                        <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 text-center">
+                            $$L(q_i, \dot{q}_i, t) = T - V$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">Dari <em>Prinsip Aksi Terkecil Hamilton</em> ($\delta \int_{t_1}^{t_2} L\,dt = 0$), diperoleh <strong>persamaan Euler-Lagrange</strong> untuk tiap derajat kebebasan $i$:</p>
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 text-center">
+                            $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0$$
+                        </div>
+                        <div class="bg-amber-50/80 border border-amber-200 p-4 rounded-xl text-xs sm:text-sm text-amber-950 space-y-1">
+                            <strong class="block">💡 Koordinat Siklik &amp; Hukum Kekekalan (Teorema Noether)</strong>
+                            <p>Jika $L$ tidak bergantung secara eksplisit pada koordinat $q_i$ (disebut <em>koordinat siklik</em>), maka $\frac{\partial L}{\partial q_i} = 0$ sehingga <strong>momentum kanonik</strong> $p_i = \frac{\partial L}{\partial \dot{q}_i}$ bersifat <strong>kekal (konstan)</strong> sepanjang gerak.</p>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">2</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Diagram Koordinat Umum &amp; Alur Formulasi Lagrangian</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Ilustrasi SVG</span>
+                        </div>
+                        <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 740 260" class="w-full min-w-[580px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="lg-arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/></marker>
+                                </defs>
+                                <!-- Mesin Atwood -->
+                                <text x="115" y="28" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Sistem Atwood (1 DOF: x)</text>
+                                <rect x="65" y="42" width="100" height="8" rx="3" fill="#475569"/>
+                                <line x1="115" y1="50" x2="115" y2="85" stroke="#94a3b8" stroke-width="2.5"/>
+                                <circle cx="115" cy="85" r="24" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+                                <line x1="91" y1="85" x2="91" y2="175" stroke="#cbd5e1" stroke-width="2"/>
+                                <line x1="139" y1="85" x2="139" y2="138" stroke="#cbd5e1" stroke-width="2"/>
+                                <rect x="77" y="175" width="28" height="28" rx="5" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+                                <text x="91" y="193" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">m₁</text>
+                                <rect x="125" y="138" width="28" height="28" rx="5" fill="#10b981" stroke="#d1fae5" stroke-width="1.5"/>
+                                <text x="139" y="156" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">m₂</text>
+                                <line x1="60" y1="85" x2="60" y2="175" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                                <text x="48" y="134" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">x</text>
+                                <text x="115" y="232" fill="#94a3b8" font-size="10.5" text-anchor="middle">Tali tak mulur → tanpa T_tali</text>
+
+                                <!-- Bandul Sederhana -->
+                                <text x="305" y="28" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="middle">Bandul (1 DOF: θ)</text>
+                                <rect x="260" y="42" width="90" height="8" rx="3" fill="#475569"/>
+                                <line x1="305" y1="50" x2="305" y2="195" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                <line x1="305" y1="50" x2="358" y2="176" stroke="#cbd5e1" stroke-width="2.5"/>
+                                <path d="M 305 100 A 50 50 0 0 0 325 96" fill="none" stroke="#facc15" stroke-width="2"/>
+                                <text x="322" y="114" fill="#facc15" font-size="11" font-weight="bold">θ</text>
+                                <text x="342" y="116" fill="#e2e8f0" font-size="11">ℓ</text>
+                                <circle cx="358" cy="176" r="14" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+                                <text x="358" y="180" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">m</text>
+                                <text x="305" y="232" fill="#94a3b8" font-size="10.5" text-anchor="middle">Tanpa tegangan tali di EOM</text>
+
+                                <!-- Alur Lagrangian -->
+                                <text x="570" y="28" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">Algoritma Lagrangian</text>
+                                <rect x="455" y="48" width="230" height="40" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="570" y="72" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">1. Pilih Koordinat Umum qᵢ</text>
+                                <line x1="570" y1="88" x2="570" y2="105" stroke="#38bdf8" stroke-width="2" marker-end="url(#lg-arr)"/>
+
+                                <rect x="455" y="108" width="230" height="40" rx="10" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+                                <text x="570" y="132" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle">2. Tulis L = T(q, q̇) − V(q)</text>
+                                <line x1="570" y1="148" x2="570" y2="165" stroke="#38bdf8" stroke-width="2" marker-end="url(#lg-arr)"/>
+
+                                <rect x="455" y="168" width="230" height="44" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+                                <text x="570" y="194" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">3. d/dt(∂L/∂q̇ᵢ) − ∂L/∂qᵢ = 0</text>
+                                <text x="570" y="232" fill="#94a3b8" font-size="10.5" text-anchor="middle">→ Persamaan gerak (EOM) langsung</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Perbandingan Pendekatan Newtonian vs Lagrangian</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Tabel Komparasi</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead class="bg-slate-800 text-white"><tr><th class="p-3 font-bold">Aspek</th><th class="p-3 font-bold">Newtonian</th><th class="p-3 font-bold">Lagrangian</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">Besaran utama</td><td class="p-3">Vektor gaya $\vec{F}$ &amp; percepatan $\vec{a}$</td><td class="p-3">Skalar energi kinetik $T$ &amp; potensial $V$</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">Gaya kendala ($N, T_{\text{tali}}$)</td><td class="p-3">Wajib digambar &amp; dieliminasi</td><td class="p-3">Otomatis hilang bila kendala holonomik ideal</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">Pilihan koordinat</td><td class="p-3">Umumnya Kartesius/polar standar</td><td class="p-3">Bebas memakai koordinat umum $q_i$</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">Gaya disipatif (gesek)</td><td class="p-3">Mudah dimasukkan langsung</td><td class="p-3">Perlu gaya tergeneralisasi tambahan</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-2">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">4</span><h2 class="text-lg sm:text-xl font-bold text-slate-900">Contoh Soal Terbimbing OSN</h2></div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">2 Studi Kasus</span>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Contoh 1 &middot; Mesin Atwood Ideal</span>
+                            <p class="font-semibold text-slate-900">Dua massa $m_1$ dan $m_2$ ($m_1 &gt; m_2$) dihubungkan tali ringan melalui katrol licin tak bermassa. Tentukan percepatan sistem menggunakan persamaan Euler-Lagrange!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>Pilih koordinat $x$ (jarak vertikal $m_1$ dari poros katrol). Posisi $m_2$ adalah $L_{\text{tali}} - x$, sehingga $\dot{x}_2 = -\dot{x}$.</li>
+                                <li>Energi kinetik dan potensial (acuan $y=0$ di poros katrol): $T = \frac{1}{2}(m_1+m_2)\dot{x}^2$, $V = -m_1 gx - m_2 g(L_{\text{tali}}-x)$.</li>
+                                <li>Lagrangian: $L = \frac{1}{2}(m_1+m_2)\dot{x}^2 + (m_1 - m_2)gx + \text{konstan}$.</li>
+                                <li>Terapkan Euler-Lagrange: $\frac{d}{dt}[(m_1+m_2)\dot{x}] - (m_1-m_2)g = 0 \implies \ddot{x} = \mathbf{\dfrac{m_1 - m_2}{m_1 + m_2}g}$.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Contoh 2 &middot; Bandul Sederhana Sudut Kecil</span>
+                            <p class="font-semibold text-slate-900">Turunkan persamaan gerak sudut bandul bermassa $m$ dengan panjang tali $\ell$ menggunakan Lagrangian!</p>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                <li>$T = \frac{1}{2}m\ell^2\dot{\theta}^2$ dan $V = mg\ell(1 - \cos\theta)$.</li>
+                                <li>$L = \frac{1}{2}m\ell^2\dot{\theta}^2 - mg\ell(1-\cos\theta)$.</li>
+                                <li>Euler-Lagrange: $m\ell^2\ddot{\theta} + mg\ell\sin\theta = 0 \implies \ddot{\theta} + \frac{g}{\ell}\sin\theta = 0$.</li>
+                                <li>Untuk sudut kecil ($\sin\theta \approx \theta$): $\ddot{\theta} + \frac{g}{\ell}\theta = 0 \implies \omega = \mathbf{\sqrt{\dfrac{g}{\ell}}}$.</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="ielts-slide bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5" id="slide-5">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between flex-wrap gap-2">
+                            <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">Poin 5 &middot; Evaluasi Pemahaman Mandiri</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900">📝 5. Latihan Soal Interaktif (Auto-Koreksi)</h2></div>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full font-mono">4 Soal Auto-Check</span>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 1 &middot; Definisi Lagrangian</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Dalam mekanika analitik untuk sistem konservatif dengan energi kinetik $T$ dan energi potensial $V$, fungsi Lagrangian $L$ didefinisikan sebagai...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q1" value="A" class="accent-blue-600"><span>A. $L = T + V$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q1" value="B" class="accent-blue-600"><span>B. $L = T - V$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q1" value="C" class="accent-blue-600"><span>C. $L = V - T$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q1" value="D" class="accent-blue-600"><span>D. $L = T \cdot V$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-1-q1" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 2 &middot; Koordinat Siklik</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Apabila fungsi Lagrangian $L$ tidak bergantung secara eksplisit pada koordinat umum $q_i$ ($\frac{\partial L}{\partial q_i} = 0$), maka besaran yang pasti konstan terhadap waktu adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q2" value="A" class="accent-blue-600"><span>A. Posisi $q_i$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q2" value="B" class="accent-blue-600"><span>B. Percepatan $\ddot{q}_i$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q2" value="C" class="accent-blue-600"><span>C. Energi potensial $V(q_i)$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q2" value="D" class="accent-blue-600"><span>D. Momentum kanonik $p_i = \frac{\partial L}{\partial \dot{q}_i}$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-1-q2" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 3 &middot; Percepatan Mesin Atwood</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Pada mesin Atwood ideal dengan $m_1 = 3\text{ kg}$, $m_2 = 1\text{ kg}$, dan $g = 10\text{ m/s}^2$, besar percepatan $\ddot{x}$ dari persamaan Euler-Lagrange adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q3" value="A" class="accent-blue-600"><span>A. $5\text{ m/s}^2$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q3" value="B" class="accent-blue-600"><span>B. $2{,}5\text{ m/s}^2$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q3" value="C" class="accent-blue-600"><span>C. $7{,}5\text{ m/s}^2$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q3" value="D" class="accent-blue-600"><span>D. $10\text{ m/s}^2$</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-1-q3" class="mt-3"></div>
+                            </div>
+                            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                                <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Soal 4 &middot; Gerak Gaya Sentral</span>
+                                <p class="text-sm text-slate-800 mb-3 font-medium">Sebuah partikel bergerak di bidang di bawah gaya sentral dengan Lagrangian $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - V(r)$. Besaran kekal yang timbul dari koordinat siklik $\theta$ adalah...</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q4" value="A" class="accent-blue-600"><span>A. Kecepatan radial $\dot{r}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q4" value="B" class="accent-blue-600"><span>B. Jari-jari orbit $r$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q4" value="C" class="accent-blue-600"><span>C. Momentum sudut $p_\theta = mr^2\dot{\theta}$</span></label>
+                                    <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-xs sm:text-sm"><input type="radio" name="fis-11-10-1-q4" value="D" class="accent-blue-600"><span>D. Kecepatan sudut $\dot{\theta}$ selalu konstan</span></label>
+                                </div>
+                                <div id="feedback-fis-11-10-1-q4" class="mt-3"></div>
+                            </div>
+                        </div>
+                        <script>
+                        (function() {
+                            const answers = {
+                                "fis-11-10-1-q1": { correct: "B", explanation: "Lagrangian didefinisikan sebagai selisih energi kinetik dan potensial: $L = T - V$ (sedangkan $H = T + V$ adalah Hamiltonian)." },
+                                "fis-11-10-1-q2": { correct: "D", explanation: "Dari $\\frac{d}{dt}(\\frac{\\partial L}{\\partial \\dot{q}_i}) = \\frac{\\partial L}{\\partial q_i} = 0$, momentum kanonik $p_i = \\frac{\\partial L}{\\partial \\dot{q}_i}$ kekal." },
+                                "fis-11-10-1-q3": { correct: "A", explanation: "$\\ddot{x} = \\frac{m_1 - m_2}{m_1 + m_2}g = \\frac{3 - 1}{3 + 1}(10) = 5\\text{ m/s}^2$." },
+                                "fis-11-10-1-q4": { correct: "C", explanation: "Karena $\\frac{\\partial L}{\\partial \\theta} = 0$, maka $p_\\theta = \\frac{\\partial L}{\\partial \\dot{\\theta}} = mr^2\\dot{\\theta}$ konstan (momentum sudut kekal)." }
+                            };
+                            Object.keys(answers).forEach(qName => {
+                                document.querySelectorAll(`input[name="${qName}"]`).forEach(r => {
+                                    r.addEventListener('change', () => {
+                                        const fb = document.getElementById(`feedback-${qName}`);
+                                        if (r.value === answers[qName].correct) {
+                                            fb.innerHTML = `<div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs sm:text-sm font-semibold">✅ Tepat sekali! ${answers[qName].explanation}</div>`;
+                                        } else {
+                                            fb.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-xl border border-rose-200 text-xs sm:text-sm font-semibold">❌ Jawaban belum tepat. Coba telaah kembali materi pada slide sebelumnya!</div>`;
+                                        }
+                                        if (window.renderMathInElement) renderMathInElement(fb, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false });
+                                    });
+                                });
+                            });
+                        })();
+                        </script>
+                    </section>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                    <button id="slider-btn-prev-bottom" onclick="ieltsSlider.prev()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>&larr;</span> <span>Poin Sebelumnya</span></button>
+                    <span id="slider-bottom-counter" class="text-xs font-mono font-bold text-slate-500 hidden sm:inline">1 / 5</span>
+                    <button id="slider-btn-next-bottom" onclick="ieltsSlider.next()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"><span id="slider-btn-next-bottom-text">Poin Selanjutnya &rarr;</span></button>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 text-sm mb-1">📚 Sumber Referensi Olimpiade &amp; Standar:</p>
+                    <p><strong>David Morin.</strong> (2008). <em>Introduction to Classical Mechanics: With Problems and Solutions</em>. Cambridge University Press. Chapter 6 (The Lagrangian Method).</p>
+                    <p><strong>John R. Taylor.</strong> (2005). <em>Classical Mechanics</em>. University Science Books. Chapter 7 (Lagrange's Equations).</p>
+                    <p><strong>Stephen T. Thornton &amp; Jerry B. Marion.</strong> (2004). <em>Classical Dynamics of Particles and Systems</em> (5th ed.). Brooks/Cole.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-slate-200">
+                    <a href="../termodinamika-dan-teori-kinetik-gas/latihan-pemecahan-masalah-termodinamika.html" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition">&larr; Bab 9: 6. Latihan Termodinamika</a>
+                    <span class="text-xs text-slate-400 font-medium">Sub-Materi 1 dari 6</span>
+                    <a href="osilasi-harmonis-teredam-dan-terpaksa.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-xs">Selanjutnya: 2. Osilasi Teredam &amp; Terpaksa &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <div id="spu-placeholder"></div>
+    <script src="/ielts/ielts-slider.js"></script>
+    <script src="/js/mapel-config.js?v=20261112"></script>
+    <script src="/js/curriculum.js"></script>
+    <script src="/js/spu.js"></script>
+    <script src="/js/include.js?v=20270102"></script>
+    <script>window.addEventListener('load',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});</script>
+</body>
+</html>

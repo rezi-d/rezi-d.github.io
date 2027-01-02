@@ -900,7 +900,6 @@ const kurikulum = {
             },
             {
                 slug: "pengayaan-olimpiade",
-                status: "segera",
                 title: "Pengayaan Olimpiade Sains (OSN Fisika)",
                 deskripsi: "Materi tingkat lanjut OSN Fisika Kelas XI: pengantar formulasi Lagrangian, osilasi teredam & terpaksa resonansi, dinamika dua benda berputar, fluida viskos Navier-Stokes sederhana, dan pemodelan gas riil Van der Waals.",
                 subbab: [
