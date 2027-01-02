@@ -64,29 +64,32 @@ for (const [kelasId, dataKelas] of Object.entries(kurikulum)) {
     if (!Array.isArray(dataKelas.bab)) continue;
 
     for (const bab of dataKelas.bab) {
+        if (bab.status === 'segera') continue;
         if (!Array.isArray(bab.subbab)) continue;
 
         for (const sub of bab.subbab) {
+            if (sub.status === 'segera') continue;
             const relPath = `${basePrefix}/${bab.slug}/${sub.file}`;
             const fullUrl = `${DOMAIN}/${relPath}`;
+            const htmlFilePath = path.join(ROOT_DIR, basePrefix, bab.slug, sub.file);
+
+            // Hanya daftarkan URL & suntik SEO jika file HTML sub-bab benar-benar ada di disk
+            if (!fs.existsSync(htmlFilePath)) continue;
+
             urls.push({
                 loc: fullUrl,
                 changefreq: 'monthly',
                 priority: '0.8'
             });
 
-            // Periksa apakah file HTML sub-bab sudah ada di disk
-            const htmlFilePath = path.join(ROOT_DIR, basePrefix, bab.slug, sub.file);
-            if (fs.existsSync(htmlFilePath)) {
-                const changed = ensureHtmlSeoTags(htmlFilePath, {
-                    kelasLabel,
-                    babTitle: bab.title,
-                    babDeskripsi: bab.deskripsi || '',
-                    subTitle: sub.title,
-                    fullUrl
-                });
-                if (changed) updatedHtmlCount++;
-            }
+            const changed = ensureHtmlSeoTags(htmlFilePath, {
+                kelasLabel,
+                babTitle: bab.title,
+                babDeskripsi: bab.deskripsi || '',
+                subTitle: sub.title,
+                fullUrl
+            });
+            if (changed) updatedHtmlCount++;
         }
     }
 }
