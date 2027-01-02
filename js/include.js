@@ -642,15 +642,20 @@ function bangunMenuBeranda() {
         if (adaIsi) {
             let totalSubKelas = 0;
             let doneSubKelas = 0;
+            let aktifBabCount = 0;
             dataKelas.bab.forEach(b => {
-                if (Array.isArray(b.subbab)) {
+                if (b.status === 'segera') return;
+                if (Array.isArray(b.subbab) && b.subbab.length > 0) {
+                    aktifBabCount++;
                     b.subbab.forEach(sb => {
+                        if (sb.status === 'segera') return;
                         totalSubKelas++;
                         if (progres.completed[`${kelasId}/${b.slug}/${sb.file}`]) doneSubKelas++;
                     });
                 }
             });
             const pctKelas = totalSubKelas > 0 ? Math.round((doneSubKelas / totalSubKelas) * 100) : 0;
+            const isBelumRilis = totalSubKelas === 0;
 
             const url = dataKelas.pathPrefix ? `${dataKelas.pathPrefix}/index.html` : `/kelas-${kelasId}/index.html`;
             const namaLabel = dataKelas.mapelNama ? `${dataKelas.mapelNama} ${dataKelas.label}` : dataKelas.label;
@@ -660,19 +665,19 @@ function bangunMenuBeranda() {
                     <div>
                         <div class="flex items-start justify-between mb-4">
                             <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100/80 border border-black/[0.04] text-2xl select-none group-hover:scale-105 transition-transform">${iconKelas}</span>
-                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${pctKelas === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600 border border-black/[0.04]'}">
-                                ${doneSubKelas}/${totalSubKelas} Sub-bab
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${isBelumRilis ? 'bg-amber-50 text-amber-700 border border-amber-200/80' : (pctKelas === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600 border border-black/[0.04]')}">
+                                ${isBelumRilis ? 'Segera Hadir' : `${doneSubKelas}/${totalSubKelas} Sub-bab`}
                             </span>
                         </div>
                         <h2 class="text-xl font-bold tracking-tight text-slate-900 group-hover:text-teal-600 transition-colors mb-1.5">${namaLabel}</h2>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-4">${dataKelas.bab.length} Bab &bull; ${totalSubKelas} Sub-materi interaktif terstruktur</p>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">${isBelumRilis ? `${dataKelas.bab.length} Bab terencana &bull; Materi sedang disiapkan` : `${aktifBabCount} Bab &bull; ${totalSubKelas} Sub-materi interaktif terstruktur`}</p>
                     </div>
                     <div>
                         <div class="w-full h-1.5 bg-black/[0.04] rounded-full overflow-hidden mb-3.5">
                             <div class="h-full bg-teal-500 rounded-full transition-all duration-500" style="width: ${pctKelas}%"></div>
                         </div>
                         <p class="text-xs text-[#0071e3] font-semibold flex items-center gap-1 group-hover:gap-1.5 transition-all">
-                            <span>${doneSubKelas > 0 ? `Lanjutkan belajar (${pctKelas}%)` : 'Mulai belajar materi'}</span>
+                            <span>${isBelumRilis ? 'Lihat silabus rencana' : (doneSubKelas > 0 ? `Lanjutkan belajar (${pctKelas}%)` : 'Mulai belajar materi')}</span>
                             <span class="text-sm leading-none">&rsaquo;</span>
                         </p>
                     </div>
@@ -1482,8 +1487,10 @@ function initGlobalSearch() {
         const pathPrefix = dataKelas.pathPrefix || `/kelas-${kelasId}`;
         if (!Array.isArray(dataKelas.bab)) continue;
         dataKelas.bab.forEach(bab => {
+            if (bab.status === 'segera') return;
             if (!Array.isArray(bab.subbab)) return;
             bab.subbab.forEach((sub, idx) => {
+                if (sub.status === 'segera') return;
                 const subKey = `${kelasId}/${bab.slug}/${sub.file}`;
                 index.push({
                     kelasId,
@@ -2001,7 +2008,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hp.style.top = '0';
         hp.style.zIndex = '50';
     }
-    loadPartial('/partials/header.html?v=20261112', 'header-placeholder', () => {
+    loadPartial('/partials/header.html?v=20270102', 'header-placeholder', () => {
         bangunModulLainNav();
         bangunNavigasiMapel();
         initNavbarInteractivity();

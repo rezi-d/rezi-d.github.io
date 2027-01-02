@@ -900,6 +900,7 @@ const kurikulum = {
             },
             {
                 slug: "pengayaan-olimpiade",
+                status: "segera",
                 title: "Pengayaan Olimpiade Sains (OSN Fisika)",
                 deskripsi: "Materi tingkat lanjut OSN Fisika Kelas XI: pengantar formulasi Lagrangian, osilasi teredam & terpaksa resonansi, dinamika dua benda berputar, fluida viskos Navier-Stokes sederhana, dan pemodelan gas riil Van der Waals.",
                 subbab: [
@@ -922,6 +923,7 @@ const kurikulum = {
         bab: [
             {
                 slug: "gelombang-mekanik-dan-bunyi",
+                status: "segera",
                 title: "Gelombang Mekanik & Bunyi",
                 deskripsi: "Persamaan umum gelombang berjalan dan stasioner, superposisi gelombang, resonansi bunyi pada dawai dan pipa organa, intensitas dan taraf intensitas, serta efek Doppler.",
                 subbab: [
@@ -935,6 +937,7 @@ const kurikulum = {
             },
             {
                 slug: "gelombang-cahaya-dan-optika-fisis",
+                status: "segera",
                 title: "Gelombang Cahaya & Optika Fisis",
                 deskripsi: "Interferensi celah ganda Young, interferensi lapisan tipis, difraksi celah tunggal dan kisi difraksi, daya urai Rayleigh, serta polarisasi cahaya (hukum Brewster dan Malus).",
                 subbab: [
@@ -948,6 +951,7 @@ const kurikulum = {
             },
             {
                 slug: "listrik-statis-dan-kapasitor",
+                status: "segera",
                 title: "Listrik Statis & Kapasitor",
                 deskripsi: "Hukum Coulomb, kuat medan listrik, hukum Gauss, potensial dan energi potensial listrik, kapasitansi kapasitor keping sejajar, rangkaian kapasitor seri-paralel, dan bahan dielektrik.",
                 subbab: [
@@ -961,6 +965,7 @@ const kurikulum = {
             },
             {
                 slug: "listrik-arus-searah-dc",
+                status: "segera",
                 title: "Listrik Arus Searah (DC)",
                 deskripsi: "Arus listrik, hambatan dan hukum Ohm, resistivitas bergantung suhu, rangkaian resistor seri-paralel, hukum I dan II Kirchhoff pada rangkaian multi-loop, jembatan Wheatstone, dan daya listrik.",
                 subbab: [
@@ -974,6 +979,7 @@ const kurikulum = {
             },
             {
                 slug: "medan-magnet-dan-induksi-elektromagnetik",
+                status: "segera",
                 title: "Medan Magnet & Induksi Elektromagnetik",
                 deskripsi: "Medan magnetik kawat berarus (Biot-Savart dan hukum Ampere), gaya Lorentz pada muatan dan kawat berarus, fluks magnetik, hukum Faraday dan hukum Lenz, induktansi diri, dan transformator.",
                 subbab: [
@@ -987,6 +993,7 @@ const kurikulum = {
             },
             {
                 slug: "rangkaian-arus-bolak-balik-ac",
+                status: "segera",
                 title: "Rangkaian Arus Bolak-Balik (AC)",
                 deskripsi: "Tegangan dan arus sinusoidal, nilai efektif dan maksimum, reaktansi induktif dan kapasitif, impedansi rangkaian RLC seri, diagram fasor, resonansi rangkaian AC, dan faktor daya.",
                 subbab: [
@@ -1000,6 +1007,7 @@ const kurikulum = {
             },
             {
                 slug: "gelombang-elektromagnetik-dan-relativitas",
+                status: "segera",
                 title: "Gelombang Elektromagnetik & Relativitas Khusus",
                 deskripsi: "Spektrum gelombang elektromagnetik, energi gelombang elektromagnetik (vektor Poynting), postulat relativitas khusus Einstein, dilatasi waktu, kontraksi panjang, dan kesetaraan massa-energi E=mc².",
                 subbab: [
@@ -1013,6 +1021,7 @@ const kurikulum = {
             },
             {
                 slug: "fisika-kuantum-dan-fisika-inti",
+                status: "segera",
                 title: "Fisika Kuantum & Fisika Inti",
                 deskripsi: "Radiasi benda hitam Planck, efek fotolistrik Einstein, hamburan Compton, panjang gelombang de Broglie, struktur inti atom, defek massa, energi ikat inti, peluruhan radioaktif, dan reaksi fisi-fusi nuklir.",
                 subbab: [
@@ -1026,6 +1035,7 @@ const kurikulum = {
             },
             {
                 slug: "pengayaan-olimpiade",
+                status: "segera",
                 title: "Pengayaan Olimpiade Sains (OSN Fisika)",
                 deskripsi: "Materi tingkat tinggi OSN Fisika Kelas XII: elektrodinamika analitik, sirkuit transien induktif-kapasitif non-linier, persamaan Maxwell diferensial dasar, optika matriks, dan mekanika relativistik 4-vektor.",
                 subbab: [
@@ -1046,7 +1056,7 @@ const modulLain = [
     { slug: "sas-x",         title: "SAS Kimia X",     path: "/kelas-10/ujian-sas-ganjil.html", icon: "🧪", status: "aktif", desc: "Kisi-kisi resmi, bedah 20 butir soal & simulasi CBT SAS Ganjil Kimia Kelas X T.P. 2026/2027.", action: "Buka kisi-kisi & CBT" },
     { slug: "sas-xi",        title: "SAS Kimia XI",    path: "/kelas-11/ujian-sas-ganjil.html", icon: "🧪", status: "aktif", desc: "Kisi-kisi resmi, bedah 45 butir soal (40 PG + 5 Esai) & simulasi CBT SAS Ganjil Kimia Kelas XI T.P. 2026/2027.", action: "Buka kisi-kisi & CBT" },
     { slug: "sas-xii",       title: "SAS Kimia XII",   path: "/kelas-12/ujian-sas-ganjil.html", icon: "⚡", status: "aktif", desc: "Kisi-kisi resmi, bedah 45 butir soal (40 PG + 5 Esai) & simulasi CBT SAS Ganjil Kimia Kelas XII T.P. 2026/2027.", action: "Buka kisi-kisi & CBT" },
-    { slug: "tracker-snbt", title: "Tracker SNBT",    path: "/snbt/tracker.html",      icon: "🎯", status: "aktif", desc: "Study Tracker 7 subtes UTBK SNBT 2026, checklist materi & evaluasi skor try out.", action: "Buka tracker" },
+    { slug: "tracker-snbt", title: "Tracker SNBT",    path: "/snbt/tracker.html",      icon: "🎯", status: "aktif", desc: "Study Tracker 7 subtes UTBK SNBT 2027, checklist materi & evaluasi skor try out.", action: "Buka tracker" },
     { slug: "snbt",         title: "Simulasi SNBT",   path: "/snbt/index.html",        icon: "📚", status: "aktif", desc: "Simulasi Tes Potensi Skolastik (TPS) dan Literasi SNBT resmi interaktif.", action: "Mulai simulasi" },
     { slug: "tka",          title: "Simulasi TKA",    path: "/tka/index.html",         icon: "📝", status: "aktif", desc: "Simulasi CBT 15 mata pelajaran TKA SMA resmi BPPP lengkap dengan timer.", action: "Mulai simulasi" },
     { slug: "prediksi-ptn", title: "Prediksi PTN",    path: "/tka/prediksi-ptn.html",  icon: "🎯", status: "aktif", desc: "Rekomendasi jurusan PTN berdasarkan akumulasi nilai latihan Anda.", action: "Cek prediksi" },

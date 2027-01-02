@@ -65,6 +65,38 @@ function renderHubKelas() {
         }
 
         const deskripsi = bab.deskripsi || (bab.subbab.map(sb => sb.title).join(', ') + '.');
+
+        if (bab.status === 'segera') {
+            const listPlanHtml = bab.subbab.map((sb, sIdx) => `
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-400">
+                    <span class="inline-block w-4 text-slate-300 font-mono text-center shrink-0">${sIdx + 1}.</span>
+                    <span class="truncate">${sb.title}</span>
+                </div>`).join('');
+
+            return `
+                <div class="bg-white/75 p-6 sm:p-7 rounded-2xl sm:rounded-3xl border border-dashed border-black/[0.1] shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h2 class="text-xl font-bold tracking-tight text-slate-500">
+                                Bab ${nomorBab}: ${bab.title}
+                            </h2>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 bg-amber-50 text-amber-700 border border-amber-200/80">
+                                Segera Hadir
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                            ${deskripsi}
+                        </p>
+                        <div class="space-y-1 border-t border-black/[0.05] pt-3 mb-5">
+                            ${listPlanHtml}
+                        </div>
+                    </div>
+                    <div class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-full bg-slate-100 text-slate-400 text-xs font-semibold cursor-not-allowed select-none">
+                        Materi Sedang Disiapkan
+                    </div>
+                </div>`;
+        }
+
         const hrefPertama = `${pathPrefix}/${bab.slug}/${bab.subbab[0].file}`;
 
         const totalSub = bab.subbab.length;
