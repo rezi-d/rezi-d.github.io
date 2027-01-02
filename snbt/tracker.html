@@ -726,6 +726,9 @@
                 pm: normalizeScore(src.pm),
                 avg: ""
             };
+            if (typeof src.syncKey === 'string' && src.syncKey.trim()) {
+                normalized.syncKey = src.syncKey.trim();
+            }
             normalized.avg = computeTryoutAverage(normalized);
             return normalized;
         }
@@ -750,6 +753,11 @@
 
         function loadAllStoredData() {
             try {
+                // Tarik riwayat TO Akbar lama (jika belum pernah disinkronkan sebelumnya)
+                if (window.SnbtTrackerSync && typeof window.SnbtTrackerSync.backfillAkbarResults === 'function') {
+                    window.SnbtTrackerSync.backfillAkbarResults();
+                }
+
                 const storedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
                 if (storedProfile) {
                     profileData = normalizeProfile(JSON.parse(storedProfile));
@@ -1417,7 +1425,8 @@
         }
     </script>
 
-    <!-- LOAD COMPONENT HEADER & FOOTER DENGAN JS/INCLUDE.JS -->
+    <!-- SHARED AUTO-SYNC TRACKER & GLOBAL HEADER/FOOTER -->
+    <script src="/snbt/js/snbt-tracker-sync.js"></script>
     <script src="/js/curriculum.js"></script>
     <script src="/js/include.js"></script>
 

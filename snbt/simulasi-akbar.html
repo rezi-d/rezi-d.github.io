@@ -285,13 +285,19 @@
                     </div>
                 </div>
 
+                <!-- Status Auto-Sync Tracker -->
+                <div id="result-tracker-sync-status" class="hidden px-4 py-2.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span>✅ Skor otomatis tersimpan ke Study Tracker</span>
+                    <a href="/snbt/tracker.html" class="font-extrabold underline hover:text-teal-950 whitespace-nowrap">Lihat Grafik &rarr;</a>
+                </div>
+
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-3 pt-3 flex-col sm:flex-row">
                     <a id="result-btn-pembahasan" href="#" class="w-full sm:w-1/2 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm text-center shadow-md transition">
                         📖 Buka Pembahasan Lengkap
                     </a>
-                    <a href="/snbt/index.html" class="w-full sm:w-1/2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm text-center transition">
-                        Kembali ke Hub SNBT
+                    <a href="/snbt/tracker.html" class="w-full sm:w-1/2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm text-center transition">
+                        📊 Buka Study Tracker
                     </a>
                 </div>
             </div>
@@ -301,6 +307,7 @@
     <!-- SKRIP & DATA -->
     <script src="/snbt/js/snbt-license.js"></script>
     <script src="/snbt/js/snbt-akbar-data.js"></script>
+    <script src="/snbt/js/snbt-tracker-sync.js"></script>
     
     <script>
         // =================================================================
@@ -730,6 +737,19 @@
             try {
                 localStorage.setItem(`snbt_akbar_result_${toId}`, JSON.stringify(sessionData));
             } catch (e) {}
+
+            // Auto-sync seluruh skor 7 subtes ke Study Tracker
+            const syncStatusEl = document.getElementById('result-tracker-sync-status');
+            if (window.SnbtTrackerSync && typeof window.SnbtTrackerSync.syncAkbarExamResult === 'function') {
+                const syncRes = window.SnbtTrackerSync.syncAkbarExamResult({
+                    toId,
+                    subtesScores,
+                    timestamp: sessionData.timestamp
+                });
+                if (syncStatusEl && syncRes && syncRes.ok) {
+                    syncStatusEl.classList.remove('hidden');
+                }
+            }
 
             // Tampilkan Modal Hasil Rapor
             document.getElementById('result-to-title').textContent = toData.judul;

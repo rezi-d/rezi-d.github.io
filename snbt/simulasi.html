@@ -287,6 +287,12 @@
                     </div>
                 </div>
 
+                <!-- Status Auto-Sync Tracker -->
+                <div id="result-tracker-sync-status" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold flex items-center justify-between gap-2">
+                    <span>✅ Skor masuk ke Study Tracker</span>
+                    <a href="/snbt/tracker.html" class="font-extrabold underline hover:text-teal-950 whitespace-nowrap">Lihat &rarr;</a>
+                </div>
+
                 <!-- Aksi Tombol -->
                 <div class="space-y-2.5">
                     <a id="result-btn-pembahasan" href="#" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition shadow-xs flex items-center justify-center gap-2">
@@ -308,6 +314,7 @@
     <!-- SKRIP & DATA -->
     <script src="/snbt/js/snbt-data.js"></script>
     <script src="/snbt/js/snbt-license.js"></script>
+    <script src="/snbt/js/snbt-tracker-sync.js"></script>
     <script>
         // =================================================================
         // LOGIKA ENGINE CBT UNIVERSAL
@@ -686,6 +693,20 @@
                 timestamp: new Date().toISOString()
             };
             sessionStorage.setItem(`snbt_result_${subtesId}_${paketId}`, JSON.stringify(sessionData));
+
+            // Auto-sync skor subtes ke Study Tracker (digabung per paket & tanggal yang sama)
+            const syncStatusEl = document.getElementById('result-tracker-sync-status');
+            if (window.SnbtTrackerSync && typeof window.SnbtTrackerSync.syncSingleSubtesResult === 'function') {
+                const syncRes = window.SnbtTrackerSync.syncSingleSubtesResult({
+                    subtesId,
+                    paketId,
+                    skorUtbk,
+                    timestamp: sessionData.timestamp
+                });
+                if (syncStatusEl && syncRes && syncRes.ok) {
+                    syncStatusEl.classList.remove('hidden');
+                }
+            }
 
             // Tampilkan Modal Hasil
             document.getElementById('result-subtes-label').textContent = `${subtesData.nama} - ${paketData.judul}`;
